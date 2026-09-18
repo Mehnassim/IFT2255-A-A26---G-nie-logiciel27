@@ -89,20 +89,20 @@ var t = e((e => {
         this.refs = v,
         this.updater = n || g
     }
-    var ee = x.prototype = new b;
-    ee.constructor = x,
-    _(ee, y.prototype),
-    ee.isPureReactComponent = !0;
-    var te = Array.isArray;
-    function S() {}
+    var S = x.prototype = new b;
+    S.constructor = x,
+    _(S, y.prototype),
+    S.isPureReactComponent = !0;
+    var ee = Array.isArray;
+    function te() {}
     var C = {
         H: null,
         A: null,
         T: null,
         S: null
     }
-      , ne = Object.prototype.hasOwnProperty;
-    function w(e, n, r) {
+      , w = Object.prototype.hasOwnProperty;
+    function T(e, n, r) {
         var i = r.ref;
         return {
             $$typeof: t,
@@ -112,13 +112,13 @@ var t = e((e => {
             props: r
         }
     }
-    function re(e, t) {
-        return w(e.type, t, e.props)
+    function E(e, t) {
+        return T(e.type, t, e.props)
     }
-    function ie(e) {
+    function ne(e) {
         return typeof e == `object` && !!e && e.$$typeof === t
     }
-    function ae(e) {
+    function re(e) {
         var t = {
             "=": `=0`,
             ":": `=2`
@@ -127,18 +127,18 @@ var t = e((e => {
             return t[e]
         })
     }
-    var oe = /\/+/g;
-    function se(e, t) {
-        return typeof e == `object` && e && e.key != null ? ae(`` + e.key) : t.toString(36)
+    var ie = /\/+/g;
+    function D(e, t) {
+        return typeof e == `object` && e && e.key != null ? re(`` + e.key) : t.toString(36)
     }
-    function ce(e) {
+    function ae(e) {
         switch (e.status) {
         case `fulfilled`:
             return e.value;
         case `rejected`:
             throw e.reason;
         default:
-            switch (typeof e.status == `string` ? e.then(S, S) : (e.status = `pending`,
+            switch (typeof e.status == `string` ? e.then(te, te) : (e.status = `pending`,
             e.then(function(t) {
                 e.status === `pending` && (e.status = `fulfilled`,
                 e.value = t)
@@ -155,7 +155,7 @@ var t = e((e => {
         }
         throw e
     }
-    function le(e, r, i, a, o) {
+    function oe(e, r, i, a, o) {
         var s = typeof e;
         (s === `undefined` || s === `boolean`) && (e = null);
         var c = !1;
@@ -176,52 +176,52 @@ var t = e((e => {
                     break;
                 case d:
                     return c = e._init,
-                    le(c(e._payload), r, i, a, o)
+                    oe(c(e._payload), r, i, a, o)
                 }
             }
         if (c)
             return o = o(e),
-            c = a === `` ? `.` + se(e, 0) : a,
-            te(o) ? (i = ``,
-            c != null && (i = c.replace(oe, `$&/`) + `/`),
-            le(o, r, i, ``, function(e) {
+            c = a === `` ? `.` + D(e, 0) : a,
+            ee(o) ? (i = ``,
+            c != null && (i = c.replace(ie, `$&/`) + `/`),
+            oe(o, r, i, ``, function(e) {
                 return e
-            })) : o != null && (ie(o) && (o = re(o, i + (o.key == null || e && e.key === o.key ? `` : (`` + o.key).replace(oe, `$&/`) + `/`) + c)),
+            })) : o != null && (ne(o) && (o = E(o, i + (o.key == null || e && e.key === o.key ? `` : (`` + o.key).replace(ie, `$&/`) + `/`) + c)),
             r.push(o)),
             1;
         c = 0;
         var l = a === `` ? `.` : a + `:`;
-        if (te(e))
+        if (ee(e))
             for (var u = 0; u < e.length; u++)
                 a = e[u],
-                s = l + se(a, u),
-                c += le(a, r, i, s, o);
+                s = l + D(a, u),
+                c += oe(a, r, i, s, o);
         else if (u = h(e),
         typeof u == `function`)
             for (e = u.call(e),
             u = 0; !(a = e.next()).done; )
                 a = a.value,
-                s = l + se(a, u++),
-                c += le(a, r, i, s, o);
+                s = l + D(a, u++),
+                c += oe(a, r, i, s, o);
         else if (s === `object`) {
             if (typeof e.then == `function`)
-                return le(ce(e), r, i, a, o);
+                return oe(ae(e), r, i, a, o);
             throw r = String(e),
             Error(`Objects are not valid as a React child (found: ` + (r === `[object Object]` ? `object with keys {` + Object.keys(e).join(`, `) + `}` : r) + `). If you meant to render a collection of children, use an array instead.`)
         }
         return c
     }
-    function T(e, t, n) {
+    function se(e, t, n) {
         if (e == null)
             return e;
         var r = []
           , i = 0;
-        return le(e, r, ``, ``, function(e) {
+        return oe(e, r, ``, ``, function(e) {
             return t.call(n, e, i++)
         }),
         r
     }
-    function ue(e) {
+    function O(e) {
         if (e._status === -1) {
             var t = e._result
               , n = t();
@@ -243,7 +243,7 @@ var t = e((e => {
             return e._result.default;
         throw e._result
     }
-    var E = typeof reportError == `function` ? reportError : function(e) {
+    var ce = typeof reportError == `function` ? reportError : function(e) {
         if (typeof window == `object` && typeof window.ErrorEvent == `function`) {
             var t = new window.ErrorEvent(`error`,{
                 bubbles: !0,
@@ -260,7 +260,7 @@ var t = e((e => {
         console.error(e)
     }
     ;
-    function de(e) {
+    function k(e) {
         var t = C.T
           , n = {};
         n.types = t === null ? null : t.types,
@@ -269,49 +269,49 @@ var t = e((e => {
             var r = e()
               , i = C.S;
             i !== null && i(n, r),
-            typeof r == `object` && r && typeof r.then == `function` && r.then(S, E)
+            typeof r == `object` && r && typeof r.then == `function` && r.then(te, ce)
         } catch (e) {
-            E(e)
+            ce(e)
         } finally {
             t !== null && n.types !== null && (t.types = n.types),
             C.T = t
         }
     }
-    function fe(e) {
+    function A(e) {
         var t = C.T;
         if (t !== null) {
             var n = t.types;
             n === null ? t.types = [e] : n.indexOf(e) === -1 && n.push(e)
         } else
-            de(fe.bind(null, e))
+            k(A.bind(null, e))
     }
-    var pe = {
-        map: T,
+    var le = {
+        map: se,
         forEach: function(e, t, n) {
-            T(e, function() {
+            se(e, function() {
                 t.apply(this, arguments)
             }, n)
         },
         count: function(e) {
             var t = 0;
-            return T(e, function() {
+            return se(e, function() {
                 t++
             }),
             t
         },
         toArray: function(e) {
-            return T(e, function(e) {
+            return se(e, function(e) {
                 return e
             }) || []
         },
         only: function(e) {
-            if (!ie(e))
+            if (!ne(e))
                 throw Error(`React.Children.only expected to receive a single React element child.`);
             return e
         }
     };
     e.Activity = f,
-    e.Children = pe,
+    e.Children = le,
     e.Component = y,
     e.Fragment = r,
     e.Profiler = a,
@@ -326,7 +326,7 @@ var t = e((e => {
             return C.H.useMemoCache(e)
         }
     },
-    e.addTransitionType = fe,
+    e.addTransitionType = A,
     e.cache = function(e) {
         return function() {
             return e.apply(null, arguments)
@@ -345,7 +345,7 @@ var t = e((e => {
         if (t != null)
             for (a in t.key !== void 0 && (i = `` + t.key),
             t)
-                !ne.call(t, a) || a === `key` || a === `__self` || a === `__source` || a === `ref` && t.ref === void 0 || (r[a] = t[a]);
+                !w.call(t, a) || a === `key` || a === `__self` || a === `__source` || a === `ref` && t.ref === void 0 || (r[a] = t[a]);
         var a = arguments.length - 2;
         if (a === 1)
             r.children = n;
@@ -354,7 +354,7 @@ var t = e((e => {
                 o[s] = arguments[s + 2];
             r.children = o
         }
-        return w(e.type, i, r)
+        return T(e.type, i, r)
     }
     ,
     e.createContext = function(e) {
@@ -379,7 +379,7 @@ var t = e((e => {
         if (t != null)
             for (r in t.key !== void 0 && (a = `` + t.key),
             t)
-                ne.call(t, r) && r !== `key` && r !== `__self` && r !== `__source` && (i[r] = t[r]);
+                w.call(t, r) && r !== `key` && r !== `__self` && r !== `__source` && (i[r] = t[r]);
         var o = arguments.length - 2;
         if (o === 1)
             i.children = n;
@@ -392,7 +392,7 @@ var t = e((e => {
             for (r in o = e.defaultProps,
             o)
                 i[r] === void 0 && (i[r] = o[r]);
-        return w(e, a, i)
+        return T(e, a, i)
     }
     ,
     e.createRef = function() {
@@ -408,7 +408,7 @@ var t = e((e => {
         }
     }
     ,
-    e.isValidElement = ie,
+    e.isValidElement = ne,
     e.lazy = function(e) {
         return {
             $$typeof: d,
@@ -416,7 +416,7 @@ var t = e((e => {
                 _status: -1,
                 _result: e
             },
-            _init: ue
+            _init: O
         }
     }
     ,
@@ -428,7 +428,7 @@ var t = e((e => {
         }
     }
     ,
-    e.startTransition = de,
+    e.startTransition = k,
     e.unstable_useCacheRefresh = function() {
         return C.H.useCacheRefresh()
     }
@@ -608,24 +608,24 @@ var t = e((e => {
         !m) {
             if (n(c) !== null)
                 m = !0,
-                ee || (ee = !0,
-                re());
+                S || (S = !0,
+                E());
             else {
                 var t = n(l);
-                t !== null && oe(x, t.startTime - e)
+                t !== null && ie(x, t.startTime - e)
             }
         }
     }
-    var ee = !1
-      , te = -1
-      , S = 5
+    var S = !1
+      , ee = -1
+      , te = 5
       , C = -1;
-    function ne() {
-        return g ? !0 : !(e.unstable_now() - C < S)
-    }
     function w() {
+        return g ? !0 : !(e.unstable_now() - C < te)
+    }
+    function T() {
         if (g = !1,
-        ee) {
+        S) {
             var t = e.unstable_now();
             C = t;
             var i = !0;
@@ -633,14 +633,14 @@ var t = e((e => {
                 a: {
                     m = !1,
                     h && (h = !1,
-                    v(te),
-                    te = -1),
+                    v(ee),
+                    ee = -1),
                     p = !0;
                     var a = f;
                     try {
                         b: {
                             for (b(t),
-                            d = n(c); d !== null && !(d.expirationTime > t && ne()); ) {
+                            d = n(c); d !== null && !(d.expirationTime > t && w()); ) {
                                 var o = d.callback;
                                 if (typeof o == `function`) {
                                     d.callback = null,
@@ -663,7 +663,7 @@ var t = e((e => {
                                 i = !0;
                             else {
                                 var u = n(l);
-                                u !== null && oe(x, u.startTime - t),
+                                u !== null && ie(x, u.startTime - t),
                                 i = !1
                             }
                         }
@@ -676,30 +676,30 @@ var t = e((e => {
                     i = void 0
                 }
             } finally {
-                i ? re() : ee = !1
+                i ? E() : S = !1
             }
         }
     }
-    var re;
+    var E;
     if (typeof y == `function`)
-        re = function() {
-            y(w)
+        E = function() {
+            y(T)
         }
         ;
     else if (typeof MessageChannel < `u`) {
-        var ie = new MessageChannel
-          , ae = ie.port2;
-        ie.port1.onmessage = w,
-        re = function() {
-            ae.postMessage(null)
+        var ne = new MessageChannel
+          , re = ne.port2;
+        ne.port1.onmessage = T,
+        E = function() {
+            re.postMessage(null)
         }
     } else
-        re = function() {
-            _(w, 0)
+        E = function() {
+            _(T, 0)
         }
         ;
-    function oe(t, n) {
-        te = _(function() {
+    function ie(t, n) {
+        ee = _(function() {
             t(e.unstable_now())
         }, n)
     }
@@ -714,7 +714,7 @@ var t = e((e => {
     }
     ,
     e.unstable_forceFrameRate = function(e) {
-        0 > e || 125 < e ? console.error(`forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported`) : S = 0 < e ? Math.floor(1e3 / e) : 5
+        0 > e || 125 < e ? console.error(`forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported`) : te = 0 < e ? Math.floor(1e3 / e) : 5
     }
     ,
     e.unstable_getCurrentPriorityLevel = function() {
@@ -795,17 +795,17 @@ var t = e((e => {
         },
         a > o ? (r.sortIndex = a,
         t(l, r),
-        n(c) === null && r === n(l) && (h ? (v(te),
-        te = -1) : h = !0,
-        oe(x, a - o))) : (r.sortIndex = s,
+        n(c) === null && r === n(l) && (h ? (v(ee),
+        ee = -1) : h = !0,
+        ie(x, a - o))) : (r.sortIndex = s,
         t(c, r),
         m || p || (m = !0,
-        ee || (ee = !0,
-        re()))),
+        S || (S = !0,
+        E()))),
         r
     }
     ,
-    e.unstable_shouldYield = ne,
+    e.unstable_shouldYield = w,
     e.unstable_wrapCallback = function(e) {
         var t = f;
         return function() {
@@ -1214,14 +1214,14 @@ var t = e((e => {
         }
     }
     var x = null
-      , ee = null;
-    function te(e, t, n) {
+      , S = null;
+    function ee(e, t, n) {
         return e === n || e === t && (x = e,
         !0)
     }
-    function S(e, t, n) {
-        return e === n ? (ee = e,
-        !1) : e === t && (ee !== null && (x = e),
+    function te(e, t, n) {
+        return e === n ? (S = e,
+        !1) : e === t && (S !== null && (x = e),
         !0)
     }
     function C(e) {
@@ -1232,7 +1232,7 @@ var t = e((e => {
         while (e && e.tag !== 5 && e.tag !== 27 && e.tag !== 3);
         return e || null
     }
-    function ne(e, t, n) {
+    function w(e, t, n) {
         for (var r = 0, i = e; i; i = n(i))
             r++;
         i = 0;
@@ -1252,114 +1252,114 @@ var t = e((e => {
         }
         return null
     }
-    var w = Object.assign
-      , re = Symbol.for(`react.element`)
-      , ie = Symbol.for(`react.transitional.element`)
-      , ae = Symbol.for(`react.portal`)
-      , oe = Symbol.for(`react.fragment`)
-      , se = Symbol.for(`react.strict_mode`)
-      , ce = Symbol.for(`react.profiler`)
-      , le = Symbol.for(`react.consumer`)
-      , T = Symbol.for(`react.context`)
-      , ue = Symbol.for(`react.forward_ref`)
-      , E = Symbol.for(`react.suspense`)
-      , de = Symbol.for(`react.suspense_list`)
-      , fe = Symbol.for(`react.memo`)
-      , pe = Symbol.for(`react.lazy`)
-      , D = Symbol.for(`react.activity`)
-      , O = Symbol.for(`react.legacy_hidden`)
-      , me = Symbol.for(`react.memo_cache_sentinel`)
-      , he = Symbol.for(`react.view_transition`)
-      , ge = Symbol.for(`react.recoverable`)
-      , _e = Symbol.iterator;
-    function ve(e) {
-        return typeof e != `object` || !e ? null : (e = _e && e[_e] || e[`@@iterator`],
+    var T = Object.assign
+      , E = Symbol.for(`react.element`)
+      , ne = Symbol.for(`react.transitional.element`)
+      , re = Symbol.for(`react.portal`)
+      , ie = Symbol.for(`react.fragment`)
+      , D = Symbol.for(`react.strict_mode`)
+      , ae = Symbol.for(`react.profiler`)
+      , oe = Symbol.for(`react.consumer`)
+      , se = Symbol.for(`react.context`)
+      , O = Symbol.for(`react.forward_ref`)
+      , ce = Symbol.for(`react.suspense`)
+      , k = Symbol.for(`react.suspense_list`)
+      , A = Symbol.for(`react.memo`)
+      , le = Symbol.for(`react.lazy`)
+      , ue = Symbol.for(`react.activity`)
+      , de = Symbol.for(`react.legacy_hidden`)
+      , fe = Symbol.for(`react.memo_cache_sentinel`)
+      , pe = Symbol.for(`react.view_transition`)
+      , me = Symbol.for(`react.recoverable`)
+      , he = Symbol.iterator;
+    function ge(e) {
+        return typeof e != `object` || !e ? null : (e = he && e[he] || e[`@@iterator`],
         typeof e == `function` ? e : null)
     }
-    var ye = Symbol.for(`react.client.reference`);
-    function be(e) {
+    var _e = Symbol.for(`react.client.reference`);
+    function ve(e) {
         if (e == null)
             return null;
         if (typeof e == `function`)
-            return e.$$typeof === ye ? null : e.displayName || e.name || null;
+            return e.$$typeof === _e ? null : e.displayName || e.name || null;
         if (typeof e == `string`)
             return e;
         switch (e) {
-        case oe:
+        case ie:
             return `Fragment`;
-        case ce:
+        case ae:
             return `Profiler`;
-        case se:
-            return `StrictMode`;
-        case E:
-            return `Suspense`;
-        case de:
-            return `SuspenseList`;
         case D:
+            return `StrictMode`;
+        case ce:
+            return `Suspense`;
+        case k:
+            return `SuspenseList`;
+        case ue:
             return `Activity`;
-        case he:
+        case pe:
             return `ViewTransition`
         }
         if (typeof e == `object`)
             switch (e.$$typeof) {
-            case ae:
+            case re:
                 return `Portal`;
-            case T:
+            case se:
                 return e.displayName || `Context`;
-            case le:
+            case oe:
                 return (e._context.displayName || `Context`) + `.Consumer`;
-            case ue:
+            case O:
                 var t = e.render;
                 return e = e.displayName,
                 e ||= (e = t.displayName || t.name || ``,
                 e === `` ? `ForwardRef` : `ForwardRef(` + e + `)`),
                 e;
-            case fe:
+            case A:
                 return t = e.displayName || null,
-                t === null ? be(e.type) || `Memo` : t;
-            case pe:
+                t === null ? ve(e.type) || `Memo` : t;
+            case le:
                 t = e._payload,
                 e = e._init;
                 try {
-                    return be(e(t))
+                    return ve(e(t))
                 } catch {}
             }
         return null
     }
-    var xe = Array.isArray
-      , k = r.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE
-      , A = a.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE
-      , Se = {
+    var ye = Array.isArray
+      , j = r.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE
+      , M = a.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE
+      , be = {
         pending: !1,
         data: null,
         method: null,
         action: null
     }
-      , Ce = []
-      , we = -1;
-    function Te(e) {
+      , xe = []
+      , Se = -1;
+    function Ce(e) {
         return {
             current: e
         }
     }
-    function j(e) {
-        0 > we || (e.current = Ce[we],
-        Ce[we] = null,
-        we--)
+    function we(e) {
+        0 > Se || (e.current = xe[Se],
+        xe[Se] = null,
+        Se--)
     }
-    function M(e, t) {
-        we++,
-        Ce[we] = e.current,
+    function N(e, t) {
+        Se++,
+        xe[Se] = e.current,
         e.current = t
     }
-    var Ee = Te(null)
-      , De = Te(null)
-      , Oe = Te(null)
-      , ke = Te(null);
-    function Ae(e, t) {
-        switch (M(Oe, t),
-        M(De, e),
-        M(Ee, null),
+    var Te = Ce(null)
+      , Ee = Ce(null)
+      , De = Ce(null)
+      , Oe = Ce(null);
+    function ke(e, t) {
+        switch (N(De, t),
+        N(Ee, e),
+        N(Te, null),
         t.nodeType) {
         case 9:
         case 11:
@@ -1382,48 +1382,48 @@ var t = e((e => {
                     e = 0
                 }
         }
-        j(Ee),
-        M(Ee, e)
+        we(Te),
+        N(Te, e)
     }
-    function je() {
-        j(Ee),
-        j(De),
-        j(Oe)
+    function Ae() {
+        we(Te),
+        we(Ee),
+        we(De)
     }
-    function Me(e) {
+    function je(e) {
         var t = e.memoizedState;
         t !== null && (sh._currentValue = t.memoizedState,
-        M(ke, e)),
-        t = Ee.current;
+        N(Oe, e)),
+        t = Te.current;
         var n = dp(t, e.type);
-        t !== n && (M(De, e),
-        M(Ee, n))
+        t !== n && (N(Ee, e),
+        N(Te, n))
     }
-    function Ne(e) {
-        De.current === e && (j(Ee),
-        j(De)),
-        ke.current === e && (j(ke),
-        sh._currentValue = Se)
+    function Me(e) {
+        Ee.current === e && (we(Te),
+        we(Ee)),
+        Oe.current === e && (we(Oe),
+        sh._currentValue = be)
     }
-    var Pe, Fe;
-    function Ie(e) {
-        if (Pe === void 0)
+    var Ne, Pe;
+    function Fe(e) {
+        if (Ne === void 0)
             try {
                 throw Error()
             } catch (e) {
                 var t = e.stack.trim().match(/\n( *(at )?)/);
-                Pe = t && t[1] || ``,
-                Fe = -1 < e.stack.indexOf(`
+                Ne = t && t[1] || ``,
+                Pe = -1 < e.stack.indexOf(`
     at`) ? ` (<anonymous>)` : -1 < e.stack.indexOf(`@`) ? `@unknown:0:0` : ``
             }
         return `
-` + Pe + e + Fe
+` + Ne + e + Pe
     }
-    var Le = !1;
-    function Re(e, t) {
-        if (!e || Le)
+    var Ie = !1;
+    function Le(e, t) {
+        if (!e || Ie)
             return ``;
-        Le = !0;
+        Ie = !0;
         var n = Error.prepareStackTrace;
         Error.prepareStackTrace = void 0;
         try {
@@ -1521,44 +1521,44 @@ var t = e((e => {
                     }
             }
         } finally {
-            Le = !1,
+            Ie = !1,
             Error.prepareStackTrace = n
         }
-        return (n = e ? e.displayName || e.name : ``) ? Ie(n) : ``
+        return (n = e ? e.displayName || e.name : ``) ? Fe(n) : ``
     }
-    function ze(e, t) {
+    function Re(e, t) {
         switch (e.tag) {
         case 26:
         case 27:
         case 5:
-            return Ie(e.type);
+            return Fe(e.type);
         case 16:
-            return Ie(`Lazy`);
+            return Fe(`Lazy`);
         case 13:
-            return e.child !== t && t !== null ? Ie(`Suspense Fallback`) : Ie(`Suspense`);
+            return e.child !== t && t !== null ? Fe(`Suspense Fallback`) : Fe(`Suspense`);
         case 19:
-            return Ie(`SuspenseList`);
+            return Fe(`SuspenseList`);
         case 0:
         case 15:
-            return Re(e.type, !1);
+            return Le(e.type, !1);
         case 11:
-            return Re(e.type.render, !1);
+            return Le(e.type.render, !1);
         case 1:
-            return Re(e.type, !0);
+            return Le(e.type, !0);
         case 31:
-            return Ie(`Activity`);
+            return Fe(`Activity`);
         case 30:
-            return Ie(`ViewTransition`);
+            return Fe(`ViewTransition`);
         default:
             return ``
         }
     }
-    function Be(e) {
+    function ze(e) {
         try {
             var t = ``
               , n = null;
             do
-                t += ze(e, n),
+                t += Re(e, n),
                 n = e,
                 e = e.return;
             while (e);
@@ -1569,7 +1569,7 @@ Error generating stack: ` + e.message + `
 ` + e.stack
         }
     }
-    var N = Object.prototype.hasOwnProperty
+    var Be = Object.prototype.hasOwnProperty
       , Ve = t.unstable_scheduleCallback
       , He = t.unstable_cancelCallback
       , Ue = t.unstable_shouldYield
@@ -1846,17 +1846,17 @@ Error generating stack: ` + e.message + `
         2 < e ? 8 < e ? e & 134217727 ? 32 : 268435456 : 8 : 2
     }
     function wt() {
-        var e = A.p;
+        var e = M.p;
         return e === 0 ? (e = window.event,
         e === void 0 ? 32 : Ch(e.type)) : e
     }
     function Tt(e, t) {
-        var n = A.p;
+        var n = M.p;
         try {
-            return A.p = e,
+            return M.p = e,
             t()
         } finally {
-            A.p = n
+            M.p = n
         }
     }
     var Et = Math.random().toString(36).slice(2)
@@ -1938,7 +1938,7 @@ Error generating stack: ` + e.message + `
       , Jt = {}
       , Yt = {};
     function Xt(e) {
-        return N.call(Yt, e) ? !0 : N.call(Jt, e) ? !1 : qt.test(e) ? Yt[e] = !0 : (Jt[e] = !0,
+        return Be.call(Yt, e) ? !0 : Be.call(Jt, e) ? !1 : qt.test(e) ? Yt[e] = !0 : (Jt[e] = !0,
         !1)
     }
     var P = !1;
@@ -2143,7 +2143,7 @@ Error generating stack: ` + e.message + `
             if (r != null) {
                 if (n != null)
                     throw Error(s(92));
-                if (xe(r)) {
+                if (ye(r)) {
                     if (1 < r.length)
                         throw Error(s(93));
                     r = r[0]
@@ -2366,7 +2366,7 @@ Error generating stack: ` + e.message + `
             this.isPropagationStopped = Vn,
             this
         }
-        return w(t.prototype, {
+        return T(t.prototype, {
             preventDefault: function() {
                 this.defaultPrevented = !0;
                 var e = this.nativeEvent;
@@ -2392,10 +2392,10 @@ Error generating stack: ` + e.message + `
         },
         defaultPrevented: 0,
         isTrusted: 0
-    }, Wn = Hn(Un), Gn = w({}, Un, {
+    }, Wn = Hn(Un), Gn = T({}, Un, {
         view: 0,
         detail: 0
-    }), Kn = Hn(Gn), qn, Jn, Yn, Xn = w({}, Gn, {
+    }), Kn = Hn(Gn), qn, Jn, Yn, Xn = T({}, Gn, {
         screenX: 0,
         screenY: 0,
         clientX: 0,
@@ -2421,19 +2421,19 @@ Error generating stack: ` + e.message + `
         movementY: function(e) {
             return `movementY` in e ? e.movementY : Jn
         }
-    }), Zn = Hn(Xn), Qn = Hn(w({}, Xn, {
+    }), Zn = Hn(Xn), Qn = Hn(T({}, Xn, {
         dataTransfer: 0
-    })), $n = Hn(w({}, Gn, {
+    })), $n = Hn(T({}, Gn, {
         relatedTarget: 0
-    })), er = Hn(w({}, Un, {
+    })), er = Hn(T({}, Un, {
         animationName: 0,
         elapsedTime: 0,
         pseudoElement: 0
-    })), tr = Hn(w({}, Un, {
+    })), tr = Hn(T({}, Un, {
         clipboardData: function(e) {
             return `clipboardData` in e ? e.clipboardData : window.clipboardData
         }
-    })), nr = Hn(w({}, Un, {
+    })), nr = Hn(T({}, Un, {
         data: 0
     })), rr = {
         Esc: `Escape`,
@@ -2498,7 +2498,7 @@ Error generating stack: ` + e.message + `
     function sr() {
         return or
     }
-    var cr = Hn(w({}, Gn, {
+    var cr = Hn(T({}, Gn, {
         key: function(e) {
             if (e.key) {
                 var t = rr[e.key] || e.key;
@@ -2527,7 +2527,7 @@ Error generating stack: ` + e.message + `
             return e.type === `keypress` ? zn(e) : e.type === `keydown` || e.type === `keyup` ? e.keyCode : 0
         }
     }))
-      , lr = Hn(w({}, Xn, {
+      , lr = Hn(T({}, Xn, {
         pointerId: 0,
         width: 0,
         height: 0,
@@ -2539,10 +2539,10 @@ Error generating stack: ` + e.message + `
         pointerType: 0,
         isPrimary: 0
     }))
-      , ur = Hn(w({}, Un, {
+      , ur = Hn(T({}, Un, {
         submitter: 0
     }))
-      , dr = Hn(w({}, Gn, {
+      , dr = Hn(T({}, Gn, {
         touches: 0,
         targetTouches: 0,
         changedTouches: 0,
@@ -2552,12 +2552,12 @@ Error generating stack: ` + e.message + `
         shiftKey: 0,
         getModifierState: sr
     }))
-      , fr = Hn(w({}, Un, {
+      , fr = Hn(T({}, Un, {
         propertyName: 0,
         elapsedTime: 0,
         pseudoElement: 0
     }))
-      , pr = Hn(w({}, Xn, {
+      , pr = Hn(T({}, Xn, {
         deltaX: function(e) {
             return `deltaX` in e ? e.deltaX : `wheelDeltaX` in e ? -e.wheelDeltaX : 0
         },
@@ -2567,7 +2567,7 @@ Error generating stack: ` + e.message + `
         deltaZ: 0,
         deltaMode: 0
     }))
-      , mr = Hn(w({}, Un, {
+      , mr = Hn(T({}, Un, {
         newState: 0,
         oldState: 0,
         source: 0
@@ -2738,7 +2738,7 @@ Error generating stack: ` + e.message + `
             return !1;
         for (r = 0; r < n.length; r++) {
             var i = n[r];
-            if (!N.call(t, i) || !Kr(e[i], t[i]))
+            if (!Be.call(t, i) || !Kr(e[i], t[i]))
                 return !1
         }
         return !0
@@ -3085,40 +3085,40 @@ Error generating stack: ` + e.message + `
         typeof r == `function`)
             Ri(r) && (o = 1);
         else if (typeof r == `string`)
-            o = qm(e, n, Ee.current) ? 26 : e === `html` || e === `head` || e === `body` ? 27 : 5;
+            o = qm(e, n, Te.current) ? 26 : e === `html` || e === `head` || e === `body` ? 27 : 5;
         else
             a: switch (r) {
-            case D:
+            case ue:
                 return e = Li(31, n, t, i),
-                e.elementType = D,
+                e.elementType = ue,
                 e.lanes = a,
                 e;
-            case oe:
+            case ie:
                 return Hi(n.children, i, a, t);
-            case se:
+            case D:
                 o = 8,
                 i |= 24;
                 break;
-            case ce:
+            case ae:
                 return e = Li(12, n, t, i | 2),
+                e.elementType = ae,
+                e.lanes = a,
+                e;
+            case ce:
+                return e = Li(13, n, t, i),
                 e.elementType = ce,
                 e.lanes = a,
                 e;
-            case E:
-                return e = Li(13, n, t, i),
-                e.elementType = E,
+            case k:
+                return e = Li(19, n, t, i),
+                e.elementType = k,
                 e.lanes = a,
                 e;
             case de:
-                return e = Li(19, n, t, i),
-                e.elementType = de,
-                e.lanes = a,
-                e;
-            case O:
-            case he:
+            case pe:
                 return e = i | 32,
                 e = Li(30, n, t, e),
-                e.elementType = he,
+                e.elementType = pe,
                 e.lanes = a,
                 e.stateNode = {
                     autoName: null,
@@ -3130,19 +3130,19 @@ Error generating stack: ` + e.message + `
             default:
                 if (typeof r == `object` && r)
                     switch (r.$$typeof) {
-                    case T:
+                    case se:
                         o = 10;
                         break a;
-                    case le:
+                    case oe:
                         o = 9;
                         break a;
-                    case ue:
+                    case O:
                         o = 11;
                         break a;
-                    case fe:
+                    case A:
                         o = 14;
                         break a;
-                    case pe:
+                    case le:
                         o = 16,
                         r = null;
                         break a
@@ -3189,7 +3189,7 @@ Error generating stack: ` + e.message + `
             return n === void 0 ? (t = {
                 value: e,
                 source: t,
-                stack: Be(t)
+                stack: ze(t)
             },
             Ki.set(e, t),
             t) : n
@@ -3197,7 +3197,7 @@ Error generating stack: ` + e.message + `
         return {
             value: e,
             source: t,
-            stack: Be(t)
+            stack: ze(t)
         }
     }
     var Ji = []
@@ -3387,16 +3387,16 @@ Error generating stack: ` + e.message + `
     function va(e) {
         la === null ? la = [e] : la.push(e)
     }
-    var ya = Te(null)
+    var ya = Ce(null)
       , ba = null
       , xa = null;
     function Sa(e, t, n) {
-        M(ya, t._currentValue),
+        N(ya, t._currentValue),
         t._currentValue = n
     }
     function Ca(e) {
         e._currentValue = ya.current,
-        j(ya)
+        we(ya)
     }
     function wa(e, t, n) {
         for (; e !== null; ) {
@@ -3482,7 +3482,7 @@ Error generating stack: ` + e.message + `
                     var c = i.type;
                     Kr(i.pendingProps.value, o.value) || (e === null ? e = [c] : e.push(c))
                 }
-            } else if (i === ke.current) {
+            } else if (i === Oe.current) {
                 if (o = i.alternate,
                 o === null)
                     throw Error(s(387));
@@ -3553,7 +3553,7 @@ Error generating stack: ` + e.message + `
       , Na = t.unstable_scheduleCallback
       , Pa = t.unstable_NormalPriority
       , Fa = {
-        $$typeof: T,
+        $$typeof: se,
         Consumer: null,
         Provider: null,
         _currentValue: null,
@@ -3648,8 +3648,8 @@ Error generating stack: ` + e.message + `
         }),
         r
     }
-    var Ja = k.S;
-    k.S = function(e, t) {
+    var Ja = j.S;
+    j.S = function(e, t) {
         if (gd = Ge(),
         typeof t == `object` && t && typeof t.then == `function` && Ga(e, t),
         za !== null)
@@ -3673,13 +3673,13 @@ Error generating stack: ` + e.message + `
         Ja !== null && Ja(e, t)
     }
     ;
-    var Ya = Te(null);
+    var Ya = Ce(null);
     function Xa() {
         var e = Ya.current;
         return e === null ? G.pooledCache : e
     }
     function Za(e, t) {
-        t === null ? M(Ya, Ya.current) : M(Ya, t.pool)
+        t === null ? N(Ya, Ya.current) : N(Ya, t.pool)
     }
     function Qa() {
         var e = Xa();
@@ -3778,7 +3778,7 @@ Error generating stack: ` + e.message + `
         e.ref = t === void 0 ? null : t
     }
     function mo(e, t) {
-        throw t.$$typeof === re ? Error(s(525)) : (e = Object.prototype.toString.call(t),
+        throw t.$$typeof === E ? Error(s(525)) : (e = Object.prototype.toString.call(t),
         Error(s(31, e === `[object Object]` ? `object with keys {` + Object.keys(t).join(`, `) + `}` : e)))
     }
     function ho(e) {
@@ -3831,9 +3831,9 @@ Error generating stack: ` + e.message + `
         }
         function l(e, t, n, r) {
             var a = n.type;
-            return a === oe ? (e = d(e, t, n.props.children, r, n.key),
+            return a === ie ? (e = d(e, t, n.props.children, r, n.key),
             po(e, n),
-            e) : t !== null && (t.elementType === a || typeof a == `object` && a && a.$$typeof === pe && ao(a) === t.type) ? (t = i(t, n.props),
+            e) : t !== null && (t.elementType === a || typeof a == `object` && a && a.$$typeof === le && ao(a) === t.type) ? (t = i(t, n.props),
             po(t, n),
             t.return = e,
             t) : (t = Vi(n.type, n.key, n.props, null, e.mode, r),
@@ -3862,26 +3862,26 @@ Error generating stack: ` + e.message + `
                 t;
             if (typeof t == `object` && t) {
                 switch (t.$$typeof) {
-                case ie:
+                case ne:
                     return n = Vi(t.type, t.key, t.props, null, e.mode, n),
                     po(n, t),
                     n.return = e,
                     n;
-                case ae:
+                case re:
                     return t = Gi(t, e.mode, n),
                     t.return = e,
                     t;
-                case pe:
+                case le:
                     return t = ao(t),
                     f(e, t, n)
                 }
-                if (xe(t) || ve(t))
+                if (ye(t) || ge(t))
                     return t = Hi(t, e.mode, n, null),
                     t.return = e,
                     t;
                 if (typeof t.then == `function`)
                     return f(e, fo(t), n);
-                if (t.$$typeof === T)
+                if (t.$$typeof === se)
                     return f(e, Aa(e, t), n);
                 mo(e, t)
             }
@@ -3893,19 +3893,19 @@ Error generating stack: ` + e.message + `
                 return i === null ? c(e, t, `` + n, r) : null;
             if (typeof n == `object` && n) {
                 switch (n.$$typeof) {
-                case ie:
+                case ne:
                     return n.key === i ? l(e, t, n, r) : null;
-                case ae:
+                case re:
                     return n.key === i ? u(e, t, n, r) : null;
-                case pe:
+                case le:
                     return n = ao(n),
                     p(e, t, n, r)
                 }
-                if (xe(n) || ve(n))
+                if (ye(n) || ge(n))
                     return i === null ? d(e, t, n, r, null) : null;
                 if (typeof n.then == `function`)
                     return p(e, t, fo(n), r);
-                if (n.$$typeof === T)
+                if (n.$$typeof === se)
                     return p(e, t, Aa(e, n), r);
                 mo(e, n)
             }
@@ -3917,22 +3917,22 @@ Error generating stack: ` + e.message + `
                 c(t, e, `` + r, i);
             if (typeof r == `object` && r) {
                 switch (r.$$typeof) {
-                case ie:
+                case ne:
                     return e = e.get(r.key === null ? n : r.key) || null,
                     l(t, e, r, i);
-                case ae:
+                case re:
                     return e = e.get(r.key === null ? n : r.key) || null,
                     u(t, e, r, i);
-                case pe:
+                case le:
                     return r = ao(r),
                     m(e, t, n, r, i)
                 }
-                if (xe(r) || ve(r))
+                if (ye(r) || ge(r))
                     return e = e.get(n) || null,
                     d(t, e, r, i, null);
                 if (typeof r.then == `function`)
                     return m(e, t, n, fo(r), i);
-                if (r.$$typeof === T)
+                if (r.$$typeof === se)
                     return m(e, t, n, Aa(t, r), i);
                 mo(t, r)
             }
@@ -4026,15 +4026,15 @@ Error generating stack: ` + e.message + `
             u
         }
         function _(e, r, a, c) {
-            if (typeof a == `object` && a && a.type === oe && a.key === null && a.props.ref === void 0 && (a = a.props.children),
+            if (typeof a == `object` && a && a.type === ie && a.key === null && a.props.ref === void 0 && (a = a.props.children),
             typeof a == `object` && a) {
                 switch (a.$$typeof) {
-                case ie:
+                case ne:
                     a: {
                         for (var l = a.key; r !== null; ) {
                             if (r.key === l) {
                                 if (l = a.type,
-                                l === oe) {
+                                l === ie) {
                                     if (r.tag === 7) {
                                         n(e, r.sibling),
                                         c = i(r, a.props.children),
@@ -4043,7 +4043,7 @@ Error generating stack: ` + e.message + `
                                         e = c;
                                         break a
                                     }
-                                } else if (r.elementType === l || typeof l == `object` && l && l.$$typeof === pe && ao(l) === r.type) {
+                                } else if (r.elementType === l || typeof l == `object` && l && l.$$typeof === le && ao(l) === r.type) {
                                     n(e, r.sibling),
                                     c = i(r, a.props),
                                     po(c, a),
@@ -4057,7 +4057,7 @@ Error generating stack: ` + e.message + `
                             t(e, r),
                             r = r.sibling
                         }
-                        a.type === oe ? (c = Hi(a.props.children, e.mode, c, a.key),
+                        a.type === ie ? (c = Hi(a.props.children, e.mode, c, a.key),
                         po(c, a),
                         c.return = e,
                         e = c) : (c = Vi(a.type, a.key, a.props, null, e.mode, c),
@@ -4066,7 +4066,7 @@ Error generating stack: ` + e.message + `
                         e = c)
                     }
                     return o(e);
-                case ae:
+                case re:
                     a: {
                         for (l = a.key; r !== null; ) {
                             if (r.key === l) {
@@ -4088,14 +4088,14 @@ Error generating stack: ` + e.message + `
                         e = c
                     }
                     return o(e);
-                case pe:
+                case le:
                     return a = ao(a),
                     _(e, r, a, c)
                 }
-                if (xe(a))
+                if (ye(a))
                     return h(e, r, a, c);
-                if (ve(a)) {
-                    if (l = ve(a),
+                if (ge(a)) {
+                    if (l = ge(a),
                     typeof l != `function`)
                         throw Error(s(150));
                     return a = l.call(a),
@@ -4103,7 +4103,7 @@ Error generating stack: ` + e.message + `
                 }
                 if (typeof a.then == `function`)
                     return _(e, r, fo(a), c);
-                if (a.$$typeof === T)
+                if (a.$$typeof === se)
                     return _(e, r, Aa(e, a), c);
                 mo(e, a)
             }
@@ -4299,7 +4299,7 @@ Error generating stack: ` + e.message + `
                             f = typeof m == `function` ? m.call(g, d, f) : m,
                             f == null)
                                 break a;
-                            d = w({}, d, f);
+                            d = T({}, d, f);
                             break a;
                         case 2:
                             vo = !0
@@ -4355,58 +4355,58 @@ Error generating stack: ` + e.message + `
             e = 0; e < n.length; e++)
                 Oo(n[e], t)
     }
-    var Ao = Te(null)
-      , jo = Te(0);
+    var Ao = Ce(null)
+      , jo = Ce(0);
     function Mo(e, t) {
         e = od,
-        M(jo, e),
-        M(Ao, t),
+        N(jo, e),
+        N(Ao, t),
         od = e | t.baseLanes
     }
     function No() {
-        M(jo, od),
-        M(Ao, Ao.current)
+        N(jo, od),
+        N(Ao, Ao.current)
     }
     function Po() {
         od = jo.current,
-        j(Ao),
-        j(jo)
+        we(Ao),
+        we(jo)
     }
-    var Fo = Te(null)
+    var Fo = Ce(null)
       , Io = null;
     function Lo(e) {
         var t = e.alternate;
-        M(Ho, Ho.current & 1),
-        M(Fo, e),
+        N(Ho, Ho.current & 1),
+        N(Fo, e),
         Io === null && (t === null || Ao.current !== null || t.memoizedState !== null) && (Io = e)
     }
     function Ro(e) {
-        M(Ho, Ho.current),
-        M(Fo, e),
+        N(Ho, Ho.current),
+        N(Fo, e),
         Io === null && (Io = e)
     }
     function zo(e) {
-        e.tag === 22 ? (M(Ho, Ho.current),
-        M(Fo, e),
+        e.tag === 22 ? (N(Ho, Ho.current),
+        N(Fo, e),
         Io === null && (Io = e)) : Bo()
     }
     function Bo() {
-        M(Ho, Ho.current),
-        M(Fo, Fo.current)
+        N(Ho, Ho.current),
+        N(Fo, Fo.current)
     }
     function Vo(e) {
-        j(Fo),
+        we(Fo),
         Io === e && (Io = null),
-        j(Ho)
+        we(Ho)
     }
-    var Ho = Te(0);
+    var Ho = Ce(0);
     function Uo(e, t) {
-        M(Fo, Fo.current),
-        M(Ho, t)
+        N(Fo, Fo.current),
+        N(Ho, t)
     }
     function Wo(e) {
-        j(Ho),
-        j(Fo),
+        we(Ho),
+        we(Fo),
         Io === e && (Io = null)
     }
     function Go(e) {
@@ -4464,7 +4464,7 @@ Error generating stack: ` + e.message + `
         t.memoizedState = null,
         t.updateQueue = null,
         t.lanes = 0,
-        k.H = e === null || e.memoizedState === null ? vc : yc,
+        j.H = e === null || e.memoizedState === null ? vc : yc,
         Xo = !1,
         a = n(r, i),
         Xo = !1,
@@ -4473,7 +4473,7 @@ Error generating stack: ` + e.message + `
         a
     }
     function rs(e) {
-        k.H = _c;
+        j.H = _c;
         var t = R !== null && R.next !== null;
         if (Ko = 0,
         qo = R = L = null,
@@ -4503,13 +4503,13 @@ Error generating stack: ` + e.message + `
                 a.stores = null,
                 a.memoCache != null && (a.memoCache.index = 0)
             }
-            k.H = bc,
+            j.H = bc,
             a = t(n, r)
         } while (Yo);
         return a
     }
     function as() {
-        var e = k.H
+        var e = j.H
           , t = e.useState()[0];
         return t = typeof t.then == `function` ? ds(t) : t,
         e = e.useState()[0],
@@ -4592,16 +4592,16 @@ Error generating stack: ` + e.message + `
         e = io($o, e, t),
         t = L,
         (qo === null ? t.memoizedState : qo.next) === null && (t = t.alternate,
-        k.H = t === null || t.memoizedState === null ? vc : yc),
+        j.H = t === null || t.memoizedState === null ? vc : yc),
         e
     }
     function fs(e) {
         if (typeof e == `object` && e) {
             if (typeof e.then == `function`)
                 return ds(e);
-            if (e.$$typeof === ge)
+            if (e.$$typeof === me)
                 return;
-            if (e.$$typeof === T)
+            if (e.$$typeof === se)
                 return ka(e)
         }
         throw Error(s(438, String(e)))
@@ -4632,7 +4632,7 @@ Error generating stack: ` + e.message + `
         n === void 0)
             for (n = t.data[t.index] = Array(e),
             r = 0; r < e; r++)
-                n[r] = me;
+                n[r] = fe;
         return t.index++,
         n
     }
@@ -4864,7 +4864,7 @@ Error generating stack: ` + e.message + `
                     a.listeners.push(e)
                 }
             };
-            k.T === null ? a.isTransition = !1 : n(!0),
+            j.T === null ? a.isTransition = !1 : n(!0),
             r(a),
             n = t.pending,
             n === null ? (a.next = t.pending = a,
@@ -4877,20 +4877,20 @@ Error generating stack: ` + e.message + `
           , r = t.payload
           , i = e.state;
         if (t.isTransition) {
-            var a = k.T
+            var a = j.T
               , o = {};
             o.types = a === null ? null : a.types,
-            k.T = o;
+            j.T = o;
             try {
                 var s = n(i, r)
-                  , c = k.S;
+                  , c = j.S;
                 c !== null && c(o, s),
                 Os(e, t, s)
             } catch (n) {
                 As(e, t, n)
             } finally {
                 a !== null && o.types !== null && (a.types = o.types),
-                k.T = a
+                j.T = a
             }
         } else
             try {
@@ -5175,16 +5175,16 @@ Error generating stack: ` + e.message + `
         e)
     }
     function tc(e, t, n, r, i) {
-        var a = A.p;
-        A.p = a !== 0 && 8 > a ? a : 8;
-        var o = k.T
+        var a = M.p;
+        M.p = a !== 0 && 8 > a ? a : 8;
+        var o = j.T
           , s = {};
         s.types = o === null ? null : o.types,
-        k.T = s,
+        j.T = s,
         pc(e, !1, t, n);
         try {
             var c = i()
-              , l = k.S;
+              , l = j.S;
             l !== null && l(s, c),
             typeof c == `object` && c && typeof c.then == `function` ? fc(e, t, qa(c, r), jd(e)) : fc(e, t, r, jd(e))
         } catch (n) {
@@ -5194,9 +5194,9 @@ Error generating stack: ` + e.message + `
                 reason: n
             }, jd())
         } finally {
-            A.p = a,
+            M.p = a,
             o !== null && s.types !== null && (o.types = s.types),
-            k.T = o
+            j.T = o
         }
     }
     function nc() {}
@@ -5204,7 +5204,7 @@ Error generating stack: ` + e.message + `
         if (e.tag !== 5)
             throw Error(s(476));
         var i = ic(e).queue;
-        tc(e, i, t, Se, n === null ? nc : function() {
+        tc(e, i, t, be, n === null ? nc : function() {
             return ac(e),
             n(r)
         }
@@ -5215,15 +5215,15 @@ Error generating stack: ` + e.message + `
         if (t !== null)
             return t;
         t = {
-            memoizedState: Se,
-            baseState: Se,
+            memoizedState: be,
+            baseState: be,
             baseQueue: null,
             queue: {
                 pending: null,
                 lanes: 0,
                 dispatch: null,
                 lastRenderedReducer: ms,
-                lastRenderedState: Se
+                lastRenderedState: be
             },
             next: null
         };
@@ -5633,7 +5633,7 @@ Error generating stack: ` + e.message + `
     function xc(e, t, n, r) {
         t = e.memoizedState,
         n = n(r, t),
-        n = n == null ? t : w({}, t, n),
+        n = n == null ? t : T({}, t, n),
         e.memoizedState = n,
         e.lanes === 0 && (e.updateQueue.baseState = n)
     }
@@ -5687,7 +5687,7 @@ Error generating stack: ` + e.message + `
             t)
                 r !== `ref` && (n[r] = t[r]);
         if (e = e.defaultProps)
-            for (var i in n === t && (n = w({}, n)),
+            for (var i in n === t && (n = T({}, n)),
             e)
                 n[i] === void 0 && (n[i] = e[i]);
         return n
@@ -6618,16 +6618,16 @@ Error generating stack: ` + e.message + `
     function ml(e, t, n) {
         switch (t.tag) {
         case 3:
-            Ae(t, t.stateNode.containerInfo),
+            ke(t, t.stateNode.containerInfo),
             Sa(t, Fa, e.memoizedState.cache),
             ga();
             break;
         case 27:
         case 5:
-            Me(t);
+            je(t);
             break;
         case 4:
-            Ae(t, t.stateNode.containerInfo);
+            ke(t, t.stateNode.containerInfo);
             break;
         case 10:
             Sa(t, t.type, t.memoizedProps.value);
@@ -6709,24 +6709,24 @@ Error generating stack: ` + e.message + `
                 else {
                     if (e != null) {
                         var i = e.$$typeof;
-                        if (i === ue) {
+                        if (i === O) {
                             t.tag = 11,
                             t = Rc(null, t, e, r, n);
                             break a
                         }
-                        if (i === fe) {
+                        if (i === A) {
                             t.tag = 14,
                             t = zc(null, t, e, r, n);
                             break a
                         }
-                        if (i === T) {
+                        if (i === se) {
                             t.tag = 10,
                             t.type = e,
                             t = dl(null, t, n);
                             break a
                         }
                     }
-                    throw t = be(e) || e,
+                    throw t = ve(e) || e,
                     Error(s(306, t, ``))
                 }
             }
@@ -6739,7 +6739,7 @@ Error generating stack: ` + e.message + `
             Xc(e, t, r, i, n);
         case 3:
             a: {
-                if (Ae(t, t.stateNode.containerInfo),
+                if (ke(t, t.stateNode.containerInfo),
                 e === null)
                     throw Error(s(387));
                 r = t.pendingProps;
@@ -6801,11 +6801,11 @@ Error generating stack: ` + e.message + `
             return t;
         case 26:
             return qc(e, t),
-            e === null ? (n = Nm(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : I || (t.stateNode = fp(t.type, t.pendingProps, Oe.current, t)) : t.memoizedState = Nm(t.type, e.memoizedProps, t.pendingProps, e.memoizedState),
+            e === null ? (n = Nm(t.type, null, t.pendingProps, null)) ? t.memoizedState = n : I || (t.stateNode = fp(t.type, t.pendingProps, De.current, t)) : t.memoizedState = Nm(t.type, e.memoizedProps, t.pendingProps, e.memoizedState),
             null;
         case 27:
-            return Me(t),
-            e === null && I && (r = t.stateNode = hm(t.type, t.pendingProps, Oe.current),
+            return je(t),
+            e === null && I && (r = t.stateNode = hm(t.type, t.pendingProps, De.current),
             ca = t,
             ua = !0,
             i = F,
@@ -6823,7 +6823,7 @@ Error generating stack: ` + e.message + `
             ua = !1,
             i = !0)),
             i || fa(t)),
-            Me(t),
+            je(t),
             i = t.type,
             a = t.pendingProps,
             o = e === null ? null : e.memoizedProps,
@@ -6845,7 +6845,7 @@ Error generating stack: ` + e.message + `
         case 13:
             return tl(e, t, n);
         case 4:
-            return Ae(t, t.stateNode.containerInfo),
+            return ke(t, t.stateNode.containerInfo),
             r = t.pendingProps,
             e === null ? t.child = go(t, null, r, n) : Lc(e, t, r, n),
             t.child;
@@ -7034,7 +7034,7 @@ Error generating stack: ` + e.message + `
             e !== null && (r = e.memoizedState.cache),
             t.memoizedState.cache !== r && (t.flags |= 2048),
             Ca(Fa),
-            je(),
+            Ae(),
             n.pendingContext && (n.context = n.pendingContext,
             n.pendingContext = null),
             (e === null || e.child === null) && (ha(t) ? gl(t) : e === null || e.memoizedState.isDehydrated && !(t.flags & 256) || (t.flags |= 1024,
@@ -7056,8 +7056,8 @@ Error generating stack: ` + e.message + `
             _l(t, i, e, r, n)),
             null;
         case 27:
-            if (Ne(t),
-            n = Oe.current,
+            if (Me(t),
+            n = De.current,
             i = t.type,
             e !== null && t.stateNode != null)
                 e.memoizedProps !== r && gl(t);
@@ -7069,7 +7069,7 @@ Error generating stack: ` + e.message + `
                     t.subtreeFlags &= -33554433,
                     null
                 }
-                e = Ee.current,
+                e = Te.current,
                 ha(t) ? pa(t, e) : (e = hm(i, r, n),
                 t.stateNode = e,
                 gl(t))
@@ -7078,7 +7078,7 @@ Error generating stack: ` + e.message + `
             t.subtreeFlags &= -33554433,
             null;
         case 5:
-            if (Ne(t),
+            if (Me(t),
             i = t.type,
             e !== null && t.stateNode != null)
                 e.memoizedProps !== r && gl(t);
@@ -7090,11 +7090,11 @@ Error generating stack: ` + e.message + `
                     t.subtreeFlags &= -33554433,
                     null
                 }
-                if (a = Ee.current,
+                if (a = Te.current,
                 ha(t))
                     pa(t, a);
                 else {
-                    var o = lp(Oe.current);
+                    var o = lp(De.current);
                     switch (a) {
                     case 1:
                         a = o.createElementNS(`http://www.w3.org/2000/svg`, i);
@@ -7175,7 +7175,7 @@ Error generating stack: ` + e.message + `
             else {
                 if (typeof r != `string` && t.stateNode === null)
                     throw Error(s(166));
-                if (e = Oe.current,
+                if (e = De.current,
                 ha(t)) {
                     if (e = t.stateNode,
                     n = t.memoizedProps,
@@ -7272,7 +7272,7 @@ Error generating stack: ` + e.message + `
             V(t),
             null);
         case 4:
-            return je(),
+            return Ae(),
             e === null && Wf(t.stateNode.containerInfo),
             t.flags |= 67108864,
             V(t),
@@ -7361,8 +7361,8 @@ Error generating stack: ` + e.message + `
                 a = Ho.current,
                 a = i ? a & 1 | 2 : a & 1,
                 r.tailMode === `visible` || r.tailMode === `collapsed` || !n || I ? Uo(t, a) : (n = a,
-                M(Fo, t),
-                M(Ho, n),
+                N(Fo, t),
+                N(Ho, n),
                 Io === null && (Io = t)),
                 I && ra(t, r.treeForkCount),
                 e
@@ -7384,7 +7384,7 @@ Error generating stack: ` + e.message + `
             r = null,
             t.memoizedState !== null && t.memoizedState.cachePool !== null && (r = t.memoizedState.cachePool.pool),
             r !== n && (t.flags |= 2048),
-            e !== null && j(Ya),
+            e !== null && we(Ya),
             null;
         case 24:
             return n = null,
@@ -7411,14 +7411,14 @@ Error generating stack: ` + e.message + `
             t) : null;
         case 3:
             return Ca(Fa),
-            je(),
+            Ae(),
             e = t.flags,
             e & 65536 && !(e & 128) ? (t.flags = e & -65537 | 128,
             t) : null;
         case 26:
         case 27:
         case 5:
-            return Ne(t),
+            return Me(t),
             null;
         case 31:
             if (t.memoizedState !== null) {
@@ -7451,7 +7451,7 @@ Error generating stack: ` + e.message + `
             t.flags |= 4,
             t) : null;
         case 4:
-            return je(),
+            return Ae(),
             null;
         case 10:
             return Ca(t.type),
@@ -7460,7 +7460,7 @@ Error generating stack: ` + e.message + `
         case 23:
             return Vo(t),
             Po(),
-            e !== null && j(Ya),
+            e !== null && we(Ya),
             e = t.flags,
             e & 65536 ? (t.flags = e & -65537 | 128,
             t) : null;
@@ -7478,15 +7478,15 @@ Error generating stack: ` + e.message + `
         t.tag) {
         case 3:
             Ca(Fa),
-            je();
+            Ae();
             break;
         case 26:
         case 27:
         case 5:
-            Ne(t);
+            Me(t);
             break;
         case 4:
-            je();
+            Ae();
             break;
         case 31:
             t.memoizedState !== null && Vo(t);
@@ -7504,7 +7504,7 @@ Error generating stack: ` + e.message + `
         case 23:
             Vo(t),
             Po(),
-            e !== null && j(Ya);
+            e !== null && we(Ya);
             break;
         case 24:
             Ca(Fa)
@@ -9479,7 +9479,7 @@ Error generating stack: ` + e.message + `
       , kd = 0
       , Ad = null;
     function jd() {
-        return W & 2 && q !== 0 ? q & -q : k.T === null ? wt() : Pf()
+        return W & 2 && q !== 0 ? q & -q : j.T === null ? wt() : Pf()
     }
     function Md() {
         if (ud === 0) {
@@ -9736,7 +9736,7 @@ Error generating stack: ` + e.message + `
     }
     function Hd(e, t) {
         L = null,
-        k.H = _c,
+        j.H = _c,
         t === $a || t === to ? (t = so(),
         J = 3) : t === eo ? (t = so(),
         J = 4) : J = t === Fc ? 8 : typeof t == `object` && t && typeof t.then == `function` ? 6 : 1,
@@ -9749,13 +9749,13 @@ Error generating stack: ` + e.message + `
         return e === null ? !0 : (q & 4194048) === q ? Io === null : (q & 62914560) === q || q & 536870912 ? e === Io : !1
     }
     function Wd() {
-        var e = k.H;
-        return k.H = _c,
+        var e = j.H;
+        return j.H = _c,
         e === null ? _c : e
     }
     function Gd() {
-        var e = k.A;
-        return k.A = ed,
+        var e = j.A;
+        return j.A = ed,
         e
     }
     function Kd() {
@@ -9813,8 +9813,8 @@ Error generating stack: ` + e.message + `
         return t && e.shellSuspendCounter++,
         xa = ba = null,
         W = r,
-        k.H = i,
-        k.A = a,
+        j.H = i,
+        j.A = a,
         K === null && (G = null,
         q = 0,
         ki()),
@@ -9917,8 +9917,8 @@ Error generating stack: ` + e.message + `
             }
         while (1);
         return xa = ba = null,
-        k.H = r,
-        k.A = i,
+        j.H = r,
+        j.A = i,
         W = n,
         K === null ? (G = null,
         q = 0,
@@ -10069,18 +10069,18 @@ Error generating stack: ` + e.message + `
         Hl = !1,
         r = !!(t.flags & 13878),
         t.subtreeFlags & 13878 || r) {
-            r = k.T,
-            k.T = null,
-            i = A.p,
-            A.p = 2,
+            r = j.T,
+            j.T = null,
+            i = M.p,
+            M.p = 2,
             a = W,
             W |= 4;
             try {
                 gu(e, t, n)
             } finally {
                 W = a,
-                A.p = i,
-                k.T = r
+                M.p = i,
+                j.T = r
             }
         }
         X = 1,
@@ -10109,10 +10109,10 @@ Error generating stack: ` + e.message + `
               , n = Sd
               , r = !!(t.flags & 13878);
             if (t.subtreeFlags & 13878 || r) {
-                r = k.T,
-                k.T = null;
-                var i = A.p;
-                A.p = 2;
+                r = j.T,
+                j.T = null;
+                var i = M.p;
+                M.p = 2;
                 var a = W;
                 W |= 4;
                 try {
@@ -10172,8 +10172,8 @@ Error generating stack: ` + e.message + `
                     cp = sp = null
                 } finally {
                     W = a,
-                    A.p = i,
-                    k.T = r
+                    M.p = i,
+                    j.T = r
                 }
             }
             e.current = t,
@@ -10187,18 +10187,18 @@ Error generating stack: ` + e.message + `
               , t = xd
               , n = !!(t.flags & 8772);
             if (t.subtreeFlags & 8772 || n) {
-                n = k.T,
-                k.T = null;
-                var r = A.p;
-                A.p = 2;
+                n = j.T,
+                j.T = null;
+                var r = M.p;
+                M.p = 2;
                 var i = W;
                 W |= 4;
                 try {
                     vu(e, t.alternate, t)
                 } finally {
                     W = i,
-                    A.p = r,
-                    k.T = n
+                    M.p = r,
+                    j.T = n
                 }
             }
             X = 3
@@ -10227,10 +10227,10 @@ Error generating stack: ` + e.message + `
                     tt.onCommitFiberRoot(et, n, void 0, (n.current.flags & 128) == 128)
                 } catch {}
             if (i !== null) {
-                n = k.T,
-                a = A.p,
-                A.p = 2,
-                k.T = null;
+                n = j.T,
+                a = M.p,
+                M.p = 2,
+                j.T = null;
                 try {
                     for (var o = t.onRecoverableError, s = 0; s < i.length; s++) {
                         var c = i[s];
@@ -10239,8 +10239,8 @@ Error generating stack: ` + e.message + `
                         })
                     }
                 } finally {
-                    k.T = n,
-                    A.p = a
+                    j.T = n,
+                    M.p = a
                 }
             }
             if (i = Dd,
@@ -10282,11 +10282,11 @@ Error generating stack: ` + e.message + `
           , t = Cd;
         Cd = 0;
         var n = Ct(Sd)
-          , r = k.T
-          , i = A.p;
+          , r = j.T
+          , i = M.p;
         try {
-            A.p = 32 > n ? 32 : n,
-            k.T = null,
+            M.p = 32 > n ? 32 : n,
+            j.T = null,
             n = wd,
             wd = null;
             var a = bd
@@ -10308,8 +10308,8 @@ Error generating stack: ` + e.message + `
                 } catch {}
             return !0
         } finally {
-            A.p = i,
-            k.T = r,
+            M.p = i,
+            j.T = r,
             uf(e, t)
         }
     }
@@ -10887,7 +10887,7 @@ Error generating stack: ` + e.message + `
                     d.relatedTarget = f,
                     g = d),
                     f = g,
-                    d = s && c ? ne(s, c, Yf) : null,
+                    d = s && c ? w(s, c, Yf) : null,
                     s !== null && Xf(o, u, s, d, !1),
                     c !== null && f !== null && Xf(o, f, c, d, !0)))
                 }
@@ -12070,7 +12070,7 @@ Error generating stack: ` + e.message + `
     Np.prototype.animate = function(e, t) {
         return t = typeof t == `number` ? {
             duration: t
-        } : w({}, t),
+        } : T({}, t),
         t.pseudoElement = this._selector,
         this._scope.animate(e, t)
     }
@@ -12383,15 +12383,15 @@ Error generating stack: ` + e.message + `
             }
             return a
         }
-        return e & Node.DOCUMENT_POSITION_PRECEDING ? ((t = !!a) && !(t = a === n) && (t = ne(n, a, C),
-        t === null ? t = !1 : (h(t, !0, te, a, n),
+        return e & Node.DOCUMENT_POSITION_PRECEDING ? ((t = !!a) && !(t = a === n) && (t = w(n, a, C),
+        t === null ? t = !1 : (h(t, !0, ee, a, n),
         a = x,
         x = null,
         t = a !== null)),
-        t) : e & Node.DOCUMENT_POSITION_FOLLOWING ? ((t = !!a) && !(t = a === r) && (t = ne(r, a, C),
-        t === null ? t = !1 : (h(t, !0, S, a, r),
+        t) : e & Node.DOCUMENT_POSITION_FOLLOWING ? ((t = !!a) && !(t = a === r) && (t = w(r, a, C),
+        t === null ? t = !1 : (h(t, !0, te, a, r),
         a = x,
-        ee = x = null,
+        S = x = null,
         t = a !== null)),
         t) : !1
     }
@@ -12692,8 +12692,8 @@ Error generating stack: ` + e.message + `
         }
         return e.nodeType === 9 ? e : e.ownerDocument
     }
-    var xm = A.d;
-    A.d = {
+    var xm = M.d;
+    M.d = {
         f: Sm,
         r: Cm,
         D: Em,
@@ -12755,7 +12755,7 @@ Error generating stack: ` + e.message + `
             case `script`:
                 a = Rm(e)
             }
-            if (!(vm.has(a) || (e = w({
+            if (!(vm.has(a) || (e = T({
                 rel: `preload`,
                 href: t === `image` && n && n.imageSrcSet ? void 0 : e,
                 as: t
@@ -12790,7 +12790,7 @@ Error generating stack: ` + e.message + `
             case `script`:
                 a = Rm(e)
             }
-            if (!vm.has(a) && (e = w({
+            if (!vm.has(a) && (e = T({
                 rel: `modulepreload`,
                 href: e
             }, t),
@@ -12829,7 +12829,7 @@ Error generating stack: ` + e.message + `
                 if (o = r.querySelector(Fm(a)))
                     s.loading = 5;
                 else {
-                    e = w({
+                    e = T({
                         rel: `stylesheet`,
                         href: e,
                         "data-precedence": t
@@ -12870,7 +12870,7 @@ Error generating stack: ` + e.message + `
               , i = Rm(e)
               , a = r.get(i);
             a || (a = n.querySelector(zm(i)),
-            a || (e = w({
+            a || (e = T({
                 src: e,
                 async: !0
             }, t),
@@ -12896,7 +12896,7 @@ Error generating stack: ` + e.message + `
               , i = Rm(e)
               , a = r.get(i);
             a || (a = n.querySelector(zm(i)),
-            a || (e = w({
+            a || (e = T({
                 src: e,
                 async: !0,
                 type: `module`
@@ -12916,7 +12916,7 @@ Error generating stack: ` + e.message + `
         }
     }
     function Nm(e, t, n, r) {
-        var i = (i = Oe.current) ? bm(i) : null;
+        var i = (i = De.current) ? bm(i) : null;
         if (!i)
             throw Error(s(446));
         switch (e) {
@@ -13007,7 +13007,7 @@ Error generating stack: ` + e.message + `
         return `link[rel="stylesheet"][` + e + `]`
     }
     function Im(e) {
-        return w({}, e, {
+        return T({}, e, {
             "data-precedence": e.precedence,
             precedence: null
         })
@@ -13049,7 +13049,7 @@ Error generating stack: ` + e.message + `
                     return t.instance = r,
                     Vt(r),
                     r;
-                var i = w({}, n, {
+                var i = T({}, n, {
                     "data-href": n.href,
                     "data-precedence": n.precedence,
                     href: null,
@@ -13087,7 +13087,7 @@ Error generating stack: ` + e.message + `
                 (i = e.querySelector(zm(a))) ? (t.instance = i,
                 Vt(i),
                 i) : (r = n,
-                (i = vm.get(a)) && (r = w({}, n),
+                (i = vm.get(a)) && (r = T({}, n),
                 Um(r, i)),
                 e = e.ownerDocument || e,
                 i = e.createElement(`script`),
@@ -13326,11 +13326,11 @@ Error generating stack: ` + e.message + `
         }
     }
     var sh = {
-        $$typeof: T,
+        $$typeof: se,
         Provider: null,
         Consumer: null,
-        _currentValue: Se,
-        _currentValue2: Se,
+        _currentValue: be,
+        _currentValue2: be,
         _threadCount: 0
     };
     function ch(e, t, n, r, i, a, o, s, c) {
@@ -13419,27 +13419,27 @@ Error generating stack: ` + e.message + `
     }
     var gh = !0;
     function _h(e, t, n, r) {
-        var i = k.T;
-        k.T = null;
-        var a = A.p;
+        var i = j.T;
+        j.T = null;
+        var a = M.p;
         try {
-            A.p = 2,
+            M.p = 2,
             yh(e, t, n, r)
         } finally {
-            A.p = a,
-            k.T = i
+            M.p = a,
+            j.T = i
         }
     }
     function vh(e, t, n, r) {
-        var i = k.T;
-        k.T = null;
-        var a = A.p;
+        var i = j.T;
+        j.T = null;
+        var a = M.p;
         try {
-            A.p = 8,
+            M.p = 8,
             yh(e, t, n, r)
         } finally {
-            A.p = a,
-            k.T = i
+            M.p = a,
+            j.T = i
         }
     }
     function yh(e, t, n, r) {
@@ -13912,7 +13912,7 @@ Error generating stack: ` + e.message + `
     var Kh = r.version;
     if (Kh !== `19.3.0`)
         throw Error(s(527, Kh, `19.3.0`));
-    A.findDOMNode = function(e) {
+    M.findDOMNode = function(e) {
         var t = e._reactInternals;
         if (t === void 0)
             throw typeof e.render == `function` ? Error(s(188)) : (e = Object.keys(e).join(`,`),
@@ -13927,7 +13927,7 @@ Error generating stack: ` + e.message + `
         bundleType: 0,
         version: `19.3.0`,
         rendererPackageName: `react-dom`,
-        currentDispatcherRef: k,
+        currentDispatcherRef: j,
         reconcilerVersion: `19.3.0`
     };
     if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ < `u`) {
@@ -13973,12 +13973,149 @@ Error generating stack: ` + e.message + `
 ))
   , l = n()
   , u = c()
-  , d = [`Lavoie`, `Okonkwo`, `Bhattacharya`, `Tremblay`, `Nasser`, `Roy`, `Sokolova`, `Mendes`, `Chen`, `Boucher`]
+  , d = [`Lavoie`, `Okonkwo`, `Bhattacharya`, `Tremblay`, `Nasser`, `Roy`, `Sokolova`, `Mendes`, `Chen`, `Boucher`, `Haddad`, `Kowalski`, `Girard`]
   , f = [`Laboratoire Kessel`, `Atelier Nord`, `Groupe Rivard`]
   , p = [`Coopérative Volta`, `Studio Mirage`, `Clinique Beaumont`, `Fondation Arpent`]
-  , m = [`software`, `data`, `robotics`, `health`, `energy`, `design`, `systems`, `society`]
-  , h = new Date(`2026-09-01T00:00:00`)
-  , g = [{
+  , m = [`software`, `systems`, `data`, `psycho`, `gestion`, `economie`, `linguistique`, `biologie`, `health`, `robotics`, `energy`, `design`, `society`]
+  , h = [{
+    field: `software`,
+    code: `IFT1015`,
+    name: `Programmation 1`
+}, {
+    field: `software`,
+    code: `IFT1025`,
+    name: `Programmation 2`
+}, {
+    field: `software`,
+    code: `IFT2255`,
+    name: `Génie logiciel`
+}, {
+    field: `systems`,
+    code: `IFT2245`,
+    name: `Introduction aux systèmes d'exploitation`
+}, {
+    field: `systems`,
+    code: `IFT1227`,
+    name: `Architecture des ordinateurs`
+}, {
+    field: `systems`,
+    code: `IFT3325`,
+    name: `Introduction aux réseaux informatiques`
+}, {
+    field: `data`,
+    code: `IFT2015`,
+    name: `Structures de données`
+}, {
+    field: `data`,
+    code: `IFT3395`,
+    name: `Fondements de l'apprentissage machine`
+}, {
+    field: `data`,
+    code: `STT1700`,
+    name: `Introduction à la statistique`
+}, {
+    field: `psycho`,
+    code: `PSY1075`,
+    name: `Psychologie sociale`
+}, {
+    field: `psycho`,
+    code: `PSY1095`,
+    name: `Psychologie du développement`
+}, {
+    field: `psycho`,
+    code: `PSY2065`,
+    name: `Processus cognitifs 1`
+}, {
+    field: `gestion`,
+    code: `COMP10903`,
+    name: `Comptabilité financière`
+}, {
+    field: `gestion`,
+    code: `MARK10100`,
+    name: `Introduction au marketing`
+}, {
+    field: `gestion`,
+    code: `FINA10200`,
+    name: `Finance`
+}, {
+    field: `economie`,
+    code: `ECN1000`,
+    name: `Principes d'économie`
+}, {
+    field: `economie`,
+    code: `ECON10803`,
+    name: `Décisions microéconomiques de l'entreprise`
+}, {
+    field: `economie`,
+    code: `ECN1050`,
+    name: `Introduction à la microéconomie`
+}, {
+    field: `linguistique`,
+    code: `LNG1080`,
+    name: `Notions de lexicologie, morphologie et sémantique`
+}, {
+    field: `linguistique`,
+    code: `LNG1070`,
+    name: `Phonétique et phonologie`
+}, {
+    field: `linguistique`,
+    code: `LNG2050`,
+    name: `Syntaxe`
+}, {
+    field: `biologie`,
+    code: `BIO1153`,
+    name: `Biologie cellulaire`
+}, {
+    field: `biologie`,
+    code: `BIO1203`,
+    name: `Introduction à la génétique`
+}, {
+    field: `biologie`,
+    code: `BIO1803`,
+    name: `Écologie et environnement`
+}, {
+    field: `health`,
+    code: `SBM1000`,
+    name: `Introduction aux sciences biomédicales`
+}, {
+    field: `health`,
+    code: `NUT1000`,
+    name: `Nutrition et métabolisme`
+}, {
+    field: `robotics`,
+    code: `ELE8200`,
+    name: `Systèmes robotiques`
+}, {
+    field: `robotics`,
+    code: `MEC1310`,
+    name: `Mécanique des systèmes`
+}, {
+    field: `energy`,
+    code: `PHY1441`,
+    name: `Thermodynamique`
+}, {
+    field: `energy`,
+    code: `PHY1620`,
+    name: `Électricité et magnétisme`
+}, {
+    field: `design`,
+    code: `DIN1104`,
+    name: `Atelier de design 1`
+}, {
+    field: `design`,
+    code: `AME1100`,
+    name: `Fondements de l'aménagement`
+}, {
+    field: `society`,
+    code: `COM1500`,
+    name: `Communication et technologies`
+}, {
+    field: `society`,
+    code: `SOL1010`,
+    name: `Sociologie des sciences et des techniques`
+}]
+  , g = new Date(`2026-09-01T00:00:00`)
+  , _ = [{
     id: `c1`,
     date: `2026-09-01`,
     type: `rentree`,
@@ -14073,7 +14210,7 @@ Error generating stack: ` + e.message + `
         label: `University holidays — Year-end break`
     }
 }];
-function _(e) {
+function v(e) {
     let t = e >>> 0;
     return () => {
         t += 1831565813;
@@ -14083,80 +14220,82 @@ function _(e) {
         ((e ^ e >>> 14) >>> 0) / 4294967296
     }
 }
-var v = () => Math.random().toString(36).slice(2, 9)
-  , y = (e, t, n) => t + Math.floor(e() * (n - t + 1))
-  , b = (e, t, n, r=2) => +(t + e() * (n - t)).toFixed(r)
-  , x = (e, t) => t[y(e, 0, t.length - 1)];
+var y = () => Math.random().toString(36).slice(2, 9)
+  , b = (e, t, n) => t + Math.floor(e() * (n - t + 1))
+  , x = (e, t, n, r=2) => +(t + e() * (n - t)).toFixed(r)
+  , S = (e, t) => t[b(e, 0, t.length - 1)];
 function ee() {
-    let e = _(Math.random() * 1e9 | 0)
+    let e = v(Math.random() * 1e9 | 0)
       , t = [];
     d.forEach( (n, r) => t.push({
         id: `pr` + r,
         name: `Prof. ${n}`,
         type: `person`,
         field: m[r % m.length],
-        trait: y(e, 0, 2),
-        availability: b(e, .35, .95),
-        activityBase: b(e, .5, .95),
+        trait: b(e, 0, 2),
+        availability: x(e, .35, .95),
+        activityBase: x(e, .5, .95),
         activity: 0,
-        respRate: y(e, 2, 5),
+        respRate: b(e, 2, 5),
         backlog: 0,
         credit: 0,
-        renown: b(e, .15, 1)
+        renown: x(e, .15, 1)
     })),
     f.forEach( (n, r) => t.push({
         id: `lb` + r,
         name: n,
         type: `lab`,
-        field: x(e, m),
-        trait: y(e, 0, 2),
-        availability: b(e, .4, .9),
-        activityBase: b(e, .45, .9),
+        field: S(e, m),
+        trait: b(e, 0, 2),
+        availability: x(e, .4, .9),
+        activityBase: x(e, .45, .9),
         activity: 0,
-        respRate: y(e, 3, 6),
+        respRate: b(e, 3, 6),
         backlog: 0,
         credit: 0,
-        renown: b(e, .3, 1)
+        renown: x(e, .3, 1)
     })),
     p.forEach( (n, r) => t.push({
         id: `og` + r,
         name: n,
         type: `org`,
-        field: x(e, m),
-        trait: y(e, 0, 2),
-        availability: b(e, .25, .7),
-        activityBase: b(e, .35, .8),
+        field: S(e, m),
+        trait: b(e, 0, 2),
+        availability: x(e, .25, .7),
+        activityBase: x(e, .35, .8),
         activity: 0,
-        respRate: y(e, 1, 4),
+        respRate: b(e, 1, 4),
         backlog: 0,
         credit: 0,
-        renown: b(e, .4, 1)
+        renown: x(e, .4, 1)
     })),
     t.forEach(e => e.activity = e.activityBase);
     let n = []
       , r = e => n.push({
-        id: v(),
+        id: y(),
         taken: 0,
         held: 0,
         accepted: 0,
         pending: [],
         ...e
     });
-    return m.forEach(t => [`course`, `course2`, `course3`].forEach( (n, i) => r({
+    return h.forEach( (t, n) => r({
         kind: `course`,
-        titleKey: n,
-        field: t,
+        titleKey: `course`,
+        code: t.code,
+        name: t.name,
+        field: t.field,
         provider: null,
-        slots: y(e, 22, 34),
-        opensWeek: i === 2 ? y(e, 1, 3) : 1
-    }))),
+        slots: b(e, 22, 40),
+        opensWeek: n % 7 == 6 ? b(e, 1, 3) : 1
+    })),
     t.filter(e => e.type === `person`).forEach(t => r({
         kind: `project`,
         titleKey: `project`,
         field: t.field,
         provider: t.id,
         providerName: t.name,
-        slots: y(e, 2, 4),
+        slots: b(e, 2, 4),
         opensWeek: 1
     })),
     t.filter(e => e.type === `lab`).forEach(t => r({
@@ -14165,8 +14304,8 @@ function ee() {
         field: t.field,
         provider: t.id,
         providerName: t.name,
-        slots: y(e, 2, 5),
-        opensWeek: y(e, 1, 4)
+        slots: b(e, 2, 5),
+        opensWeek: b(e, 1, 4)
     })),
     t.filter(e => e.type === `org`).forEach(t => r({
         kind: `internship`,
@@ -14174,28 +14313,28 @@ function ee() {
         field: t.field,
         provider: t.id,
         providerName: t.name,
-        slots: y(e, 1, 4),
-        opensWeek: y(e, 3, 7)
+        slots: b(e, 1, 4),
+        opensWeek: b(e, 3, 7)
     })),
     [`reading`, `workshop`, `visit`].forEach(t => r({
         kind: `seminar`,
         titleKey: t,
-        field: x(e, m),
+        field: S(e, m),
         provider: null,
-        slots: y(e, 8, 18),
-        opensWeek: y(e, 1, 6)
+        slots: b(e, 8, 18),
+        opensWeek: b(e, 1, 6)
     })),
     [`sprint`, `challenge`].forEach(t => r({
         kind: `competition`,
         titleKey: t,
-        field: x(e, m),
+        field: S(e, m),
         provider: null,
-        slots: y(e, 6, 14),
-        opensWeek: y(e, 2, 8)
+        slots: b(e, 6, 14),
+        opensWeek: b(e, 2, 8)
     })),
     {
         t: 0,
-        running: !0,
+        running: !1,
         speed: 1,
         finished: !1,
         providers: t,
@@ -14203,13 +14342,13 @@ function ee() {
         others: Array.from({
             length: 88
         }, (t, n) => {
-            let r = x(e, m)
-              , i = x(e, m);
+            let r = S(e, m)
+              , i = S(e, m);
             return i === r && (i = m[(m.indexOf(r) + 1) % m.length]),
             {
                 id: `o` + n,
                 tags: [r, i],
-                needCourses: y(e, 2, 4),
+                needCourses: b(e, 2, 4),
                 needSup: +(e() < .55),
                 needAct: +(e() < .4),
                 courses: 0,
@@ -14217,16 +14356,16 @@ function ee() {
                 act: 0,
                 pending: null,
                 held: [],
-                cooldown: b(e, 0, 1.5)
+                cooldown: x(e, 0, 1.5)
             }
         }
         ),
         adminCredit: 0,
-        adminCapacity: y(e, 26, 34),
+        adminCapacity: b(e, 26, 34),
         me: null,
         calSeen: {},
-        calendar: g,
-        termStart: h,
+        calendar: _,
+        termStart: g,
         terms: [{
             id: `t0`,
             live: !0,
@@ -14265,10 +14404,10 @@ function ee() {
             intents: []
         }],
         tuning: {
-            disengageBacklog: y(e, 5, 10),
-            disengageDepth: b(e, .5, .75),
-            popularityGain: b(e, 1.4, 2.2),
-            adminShare: b(e, .7, .88)
+            disengageBacklog: b(e, 5, 10),
+            disengageDepth: x(e, .5, .75),
+            popularityGain: x(e, 1.4, 2.2),
+            adminShare: x(e, .7, .88)
         },
         _seen: {}
     }
@@ -14300,11 +14439,11 @@ var te = e((e => {
     e.jsxs = r
 }
 ))
-  , S = e(( (e, t) => {
+  , C = e(( (e, t) => {
     t.exports = te()
 }
 ))()
-  , C = {
+  , w = {
     paper: `#F5F5F5`,
     card: `#FFFFFF`,
     rule: `#D8D8D8`,
@@ -14322,8 +14461,8 @@ var te = e((e => {
     indigo: `#3A4C9E`,
     plum: `#6B4C9E`
 }
-  , ne = `@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');`
-  , w = {
+  , T = `@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');`
+  , E = {
     fr: {
         appName: `Mon cheminement`,
         planTitle: `Mon plan`,
@@ -14348,6 +14487,18 @@ var te = e((e => {
         inProgressCr: `en cours`,
         plannedCr: `planifié`,
         remaining: `restant`,
+        exportBtn: `Exporter`,
+        restoreBtn: `Restaurer`,
+        importSection: `Importer vos données`,
+        calLoaded: e => `${e} dates au calendrier`,
+        resumeTitle: `Reprendre où vous étiez`,
+        resumeLead: `Ouvrez un fichier de session exporté pour retrouver votre plan, vos demandes et vos intentions.`,
+        newSession: `Ou commencer une nouvelle session`,
+        exported: `Session exportée.`,
+        restored: e => `Session restaurée à la semaine ${e}.`,
+        restoreBad: `Ce fichier n'est pas une session Mon cheminement.`,
+        restoreOld: `Ce fichier provient d'une version différente et n'a pas pu être relu.`,
+        orRestore: `Ou reprendre une session exportée`,
         importBtn: `Relevé`,
         importCal: `Calendrier`,
         replay: `Rejouer la session`,
@@ -14398,9 +14549,18 @@ var te = e((e => {
         pendingN: e => `${e} demande${e > 1 ? `s` : ``} en attente`,
         capReached: `Aucune case libre pour ce type dans votre plan — ajoutez-en une d'abord`,
         multiHint: `Vous pouvez avoir plusieurs demandes en attente, une par case libre de votre plan.`,
-        pause: `Pause`,
-        resume: `Reprendre`,
+        pause: `Mettre en pause`,
+        resume: `Laisser avancer`,
         paused: `En pause`,
+        simTitle: `Le temps qui passe`,
+        simHint: `La session avance d'elle-même. Les places se remplissent, les gens répondent ou non, les échéances arrivent.`,
+        simPaused: `Le monde est figé. Rien ne se remplit, personne ne répond.`,
+        simStart: `La session est en pause. Avancez semaine par semaine, ou laissez-la courir.`,
+        stepWeek: `Avancer d'une semaine`,
+        stepDeadline: `Jusqu'à la prochaine échéance`,
+        noDeadline: `Plus aucune échéance d'ici la fin de la session`,
+        nothingHappened: `Rien de notable pendant ce saut.`,
+        andMore: e => ` (+${e} autres)`,
         requested: `Demandée`,
         reqSince: e => `depuis ${e} sem.`,
         waitingOn: `En attente de`,
@@ -14472,12 +14632,17 @@ var te = e((e => {
         termOver: `Session terminée`,
         fields: {
             software: `Logiciel`,
+            systems: `Systèmes et réseaux`,
             data: `Données et IA`,
-            robotics: `Robotique`,
+            psycho: `Psychologie`,
+            gestion: `Gestion`,
+            economie: `Économie`,
+            linguistique: `Linguistique`,
+            biologie: `Biologie`,
             health: `Santé`,
+            robotics: `Robotique`,
             energy: `Énergie`,
             design: `Design`,
-            systems: `Systèmes`,
             society: `Technologie et société`
         },
         kinds: {
@@ -14543,6 +14708,7 @@ var te = e((e => {
             maxCredits: e => `Maximum ${e} crédits par session`,
             maxHours: e => `Charge de ${e} h/semaine ou moins`,
             minSupervised: `Au moins un projet supervisé ou stage dans le programme`,
+            fullTime: `12 crédits ou plus pour le statut de temps plein`,
             state: (e, t) => `${e} sur ${t}`
         }
     },
@@ -14570,6 +14736,18 @@ var te = e((e => {
         inProgressCr: `in progress`,
         plannedCr: `planned`,
         remaining: `remaining`,
+        exportBtn: `Export`,
+        restoreBtn: `Restore`,
+        importSection: `Import your data`,
+        calLoaded: e => `${e} calendar dates`,
+        resumeTitle: `Pick up where you left off`,
+        resumeLead: `Open an exported session file to get back your plan, requests and intentions.`,
+        newSession: `Or start a new session`,
+        exported: `Session exported.`,
+        restored: e => `Session restored at week ${e}.`,
+        restoreBad: `This file is not a Mon cheminement session.`,
+        restoreOld: `This file comes from a different version and could not be read.`,
+        orRestore: `Or resume an exported session`,
         importBtn: `Transcript`,
         importCal: `Calendar`,
         replay: `Replay term`,
@@ -14621,8 +14799,17 @@ var te = e((e => {
         capReached: `No free slot of this type in your plan — add one first`,
         multiHint: `You can have several requests pending, one per open slot in your plan.`,
         pause: `Pause`,
-        resume: `Resume`,
+        resume: `Let it run`,
         paused: `Paused`,
+        simTitle: `Time passing`,
+        simHint: `The term moves on its own. Places fill, people answer or do not, deadlines arrive. Pause to look at your plan while the world holds still.`,
+        simPaused: `The world is frozen. Nothing fills, nobody answers.`,
+        simStart: `The term is paused. Step forward a week at a time, or let it run.`,
+        stepWeek: `Advance one week`,
+        stepDeadline: `To the next deadline`,
+        noDeadline: `No deadline left before the end of term`,
+        nothingHappened: `Nothing notable during that jump.`,
+        andMore: e => ` (+${e} more)`,
         requested: `Requested`,
         reqSince: e => `${e} wk ago`,
         waitingOn: `Waiting on`,
@@ -14694,12 +14881,17 @@ var te = e((e => {
         termOver: `Term over`,
         fields: {
             software: `Software`,
+            systems: `Systems & networks`,
             data: `Data & AI`,
-            robotics: `Robotics`,
+            psycho: `Psychology`,
+            gestion: `Management`,
+            economie: `Economics`,
+            linguistique: `Linguistics`,
+            biologie: `Biology`,
             health: `Health`,
+            robotics: `Robotics`,
             energy: `Energy`,
             design: `Design`,
-            systems: `Systems`,
             society: `Tech & society`
         },
         kinds: {
@@ -14765,17 +14957,18 @@ var te = e((e => {
             maxCredits: e => `Maximum ${e} credits per term`,
             maxHours: e => `A load of ${e} h/week or less`,
             minSupervised: `At least one supervised project or placement in the programme`,
+            fullTime: `12 credits or more for full-time status`,
             state: (e, t) => `${e} of ${t}`
         }
     }
 }
-  , re = {
+  , ne = {
     fr: [`Exploration`, `Choix`, `Expérimentation et réalisation`, `Intégration`],
     en: [`Exploration`, `Selection`, `Experimentation and delivery`, `Integration`]
 }
-  , ie = 15
-  , ae = 4
-  , oe = [{
+  , re = 15
+  , ie = 4
+  , D = [{
     from: 1,
     to: 2,
     i: 0,
@@ -14796,43 +14989,63 @@ var te = e((e => {
     i: 3,
     tone: `#E1DCEC`
 }]
-  , se = e => oe.find(t => e >= t.from && e <= t.to) || oe[4]
-  , ce = [`software`, `data`, `robotics`, `health`, `energy`, `design`, `systems`, `society`]
-  , le = {
+  , ae = e => D.find(t => e >= t.from && e <= t.to) || D[4]
+  , oe = [`software`, `systems`, `data`, `psycho`, `gestion`, `economie`, `linguistique`, `biologie`, `health`, `robotics`, `energy`, `design`, `society`]
+  , se = {
     software: {
-        fr: `Département d'informatique et de recherche opérationnelle`,
-        en: `Department of Computer Science and Operations Research`
+        fr: `DIRO · Faculté des arts et des sciences`,
+        en: `DIRO · Faculty of Arts and Sciences`
+    },
+    systems: {
+        fr: `DIRO · Faculté des arts et des sciences`,
+        en: `DIRO · Faculty of Arts and Sciences`
     },
     data: {
-        fr: `DIRO · Institut de valorisation des données`,
-        en: `DIRO · Data Valorization Institute`
+        fr: `DIRO · Faculté des arts et des sciences`,
+        en: `DIRO · Faculty of Arts and Sciences`
     },
-    robotics: {
-        fr: `Département de génie · Faculté des sciences appliquées`,
-        en: `Department of Engineering · Faculty of Applied Sciences`
+    psycho: {
+        fr: `Département de psychologie · Faculté des arts et des sciences`,
+        en: `Department of Psychology · Faculty of Arts and Sciences`
+    },
+    gestion: {
+        fr: `HEC Montréal`,
+        en: `HEC Montréal`
+    },
+    economie: {
+        fr: `Département de sciences économiques · Faculté des arts et des sciences`,
+        en: `Department of Economics · Faculty of Arts and Sciences`
+    },
+    linguistique: {
+        fr: `Département de linguistique et de traduction · Faculté des arts et des sciences`,
+        en: `Department of Linguistics and Translation · Faculty of Arts and Sciences`
+    },
+    biologie: {
+        fr: `Département de sciences biologiques · Faculté des arts et des sciences`,
+        en: `Department of Biological Sciences · Faculty of Arts and Sciences`
     },
     health: {
         fr: `Faculté de médecine`,
         en: `Faculty of Medicine`
     },
+    robotics: {
+        fr: `Polytechnique Montréal`,
+        en: `Polytechnique Montréal`
+    },
     energy: {
-        fr: `Département de physique`,
-        en: `Department of Physics`
+        fr: `Département de physique · Faculté des arts et des sciences`,
+        en: `Department of Physics · Faculty of Arts and Sciences`
     },
     design: {
         fr: `Faculté de l'aménagement`,
         en: `Faculty of Environmental Design`
-    },
-    systems: {
-        fr: `DIRO · Faculté des arts et des sciences`,
-        en: `DIRO · Faculty of Arts and Sciences`
     },
     society: {
         fr: `Département de communication · Faculté des arts et des sciences`,
         en: `Department of Communication · Faculty of Arts and Sciences`
     }
 }
-  , T = {
+  , O = {
     course: {
         ink: `#3A4C9E`,
         approval: `admin`,
@@ -14876,17 +15089,17 @@ var te = e((e => {
         applied: .9
     }
 }
-  , ue = (e, t, n) => Math.max(t, Math.min(n, e))
-  , E = new Date(`2026-09-01T00:00:00`)
-  , de = {
+  , ce = (e, t, n) => Math.max(t, Math.min(n, e))
+  , k = new Date(`2026-09-01T00:00:00`)
+  , A = {
     rentree: `#3A4C9E`,
     conge: `#5C6870`,
     limite: `#C93E68`,
     periode: `#B57F12`,
     fin: `#18242B`
 }
-  , fe = (e, t) => ue(Math.floor((new Date(e + `T00:00:00`) - (t || E)) / 6048e5) + 1, 1, ie)
-  , pe = {
+  , le = (e, t) => ce(Math.floor((new Date(e + `T00:00:00`) - (t || k)) / 6048e5) + 1, 1, re)
+  , ue = {
     janvier: 1,
     février: 2,
     fevrier: 2,
@@ -14915,7 +15128,7 @@ var te = e((e => {
     november: 11,
     december: 12
 };
-function D(e, t, n) {
+function de(e, t, n) {
     let r = e.match(/(\d{4})-(\d{2})-(\d{2})/);
     if (r)
         return {
@@ -14927,8 +15140,8 @@ function D(e, t, n) {
     if (!i)
         return null;
     let a = null;
-    Object.keys(pe).forEach(t => {
-        a === null && RegExp(`\\b` + t + `\\b`, `i`).test(e) && (a = pe[t])
+    Object.keys(ue).forEach(t => {
+        a === null && RegExp(`\\b` + t + `\\b`, `i`).test(e) && (a = ue[t])
     }
     );
     let o = (e.match(/\b(20\d{2})\b/) || [])[1];
@@ -14938,13 +15151,13 @@ function D(e, t, n) {
         d: +i[1]
     }
 }
-var O = e => e && e.y && e.m && e.d ? `${e.y}-${String(e.m).padStart(2, `0`)}-${String(e.d).padStart(2, `0`)}` : null;
-function me(e) {
+var fe = e => e && e.y && e.m && e.d ? `${e.y}-${String(e.m).padStart(2, `0`)}-${String(e.d).padStart(2, `0`)}` : null;
+function pe(e) {
     let t = e.toLowerCase();
     return /date limite|deadline|abandon|withdraw/.test(t) ? `limite` : /cong|holiday|fêtes|fetes|break/.test(t) ? `conge` : /rentrée|rentree|start of term|début/.test(t) ? `rentree` : /fin du trimestre|end of term/.test(t) ? `fin` : (/période|periode|semaine|week|activités libres/.test(t),
     `periode`)
 }
-function he(e) {
+function me(e) {
     let t = [];
     return e.split(/\r?\n/).forEach(e => {
         let n = e.trim();
@@ -14979,18 +15192,18 @@ function he(e) {
           , s = null
           , c = null;
         if (o) {
-            let e = D(o[2], null, null);
-            s = O(D(o[1], e && e.m, e && e.y)),
-            c = O(e)
+            let e = de(o[2], null, null);
+            s = fe(de(o[1], e && e.m, e && e.y)),
+            c = fe(e)
         } else
-            s = O(D(r, null, null));
+            s = fe(de(r, null, null));
         s && t.push({
-            id: ve(),
+            id: _e(),
             date: s,
             ...c ? {
                 end: c
             } : {},
-            type: me(i),
+            type: pe(i),
             fr: {
                 label: i
             },
@@ -15002,25 +15215,25 @@ function he(e) {
     ),
     t.sort( (e, t) => e.date.localeCompare(t.date))
 }
-var ge = (e, t) => new Date(t + `T00:00:00`).toLocaleDateString(e === `fr` ? `fr-CA` : `en-CA`, {
+var he = (e, t) => new Date(t + `T00:00:00`).toLocaleDateString(e === `fr` ? `fr-CA` : `en-CA`, {
     weekday: `long`,
     day: `numeric`,
     month: `long`,
     year: `numeric`
 })
-  , _e = (e, t) => t.end ? e === `fr` ? `Du ${ge(e, t.date)} au ${ge(e, t.end)}` : `${ge(e, t.date)} to ${ge(e, t.end)}` : ge(e, t.date)
-  , ve = () => Math.random().toString(36).slice(2, 9)
-  , ye = e => w[e]
-  , be = (e, t) => w[e].fields[t]
-  , xe = (e, t) => w[e].kinds[t]
-  , k = (e, t) => w[e].titles[t.titleKey](be(e, t.field), t.providerName || ``)
-  , A = (e, t) => w[e].blurbs[t.kind]
-  , Se = (e, t) => re[e][se(t).i]
-  , Ce = (e, t) => w[e].terms[t]
-  , we = e => Math.min(ie, Math.floor(e.t / ae) + 1)
-  , Te = (e, t) => we(e) >= t.opensWeek
-  , j = e => e.slots - e.taken - e.held
-  , M = (e, t) => e[0] === t.field ? 1 : e.includes(t.field) ? .75 : .3
+  , ge = (e, t) => t.end ? e === `fr` ? `Du ${he(e, t.date)} au ${he(e, t.end)}` : `${he(e, t.date)} to ${he(e, t.end)}` : he(e, t.date)
+  , _e = () => Math.random().toString(36).slice(2, 9)
+  , ve = e => E[e]
+  , ye = (e, t) => E[e].fields[t]
+  , j = (e, t) => E[e].kinds[t]
+  , M = (e, t) => t.code ? `${t.code} — ${t.name}` : E[e].titles[t.titleKey](ye(e, t.field), t.providerName || ``)
+  , be = (e, t) => E[e].blurbs[t.kind]
+  , xe = (e, t) => ne[e][ae(t).i]
+  , Se = (e, t) => E[e].terms[t]
+  , Ce = e => Math.min(re, Math.floor(e.t / ie) + 1)
+  , we = (e, t) => Ce(e) >= t.opensWeek
+  , N = e => e.slots - e.taken - e.held
+  , Te = (e, t) => e[0] === t.field ? 1 : e.includes(t.field) ? .75 : .3
   , Ee = e => e && e.courses >= e.needCourses && e.sup >= e.needSup && e.act >= e.needAct;
 function De(e) {
     let t = Object.fromEntries(e.acts.map(e => [e.id, e]));
@@ -15032,14 +15245,14 @@ function De(e) {
         settled: !1
     }))].filter(e => e.a)
 }
-var Oe = e => e.reduce( (e, t) => e + T[t.a.kind].credits, 0)
-  , ke = e => e.reduce( (e, t) => e + T[t.a.kind].hours, 0);
+var Oe = e => e.reduce( (e, t) => e + O[t.a.kind].credits, 0)
+  , ke = e => e.reduce( (e, t) => e + O[t.a.kind].hours, 0);
 function Ae(e) {
     let t = e.me
       , n = t.transcript.reduce( (e, t) => e + (t.credits || 0), 0)
       , r = Object.fromEntries(e.acts.map(e => [e.id, e]))
-      , i = t.confirmed.reduce( (e, t) => e + (r[t.oid] ? T[r[t.oid].kind].credits : 0), 0)
-      , a = e.terms.filter(e => !e.live).reduce( (e, t) => e + t.intents.reduce( (e, t) => e + T[t.kind].credits, 0), 0)
+      , i = t.confirmed.reduce( (e, t) => e + (r[t.oid] ? O[r[t.oid].kind].credits : 0), 0)
+      , a = e.terms.filter(e => !e.live).reduce( (e, t) => e + t.intents.reduce( (e, t) => e + O[t.kind].credits, 0), 0)
       , o = t.programCredits;
     return {
         acquired: n,
@@ -15081,16 +15294,16 @@ function je(e) {
 }
 function Me(e, t) {
     let n = e.me
-      , r = ye(t).rules
+      , r = ve(t).rules
       , i = De(e)
-      , a = we(e) >= 12
+      , a = Ce(e) >= 12
       , o = i.filter(e => e.a.kind === `course`)
       , s = o.filter(e => e.a.field === n.tags[0]).length
       , c = i.filter(e => !n.tags.includes(e.a.field)).length
       , l = Oe(i)
       , u = ke(i)
       , d = n.profile.hours >= 30 ? 18 : 15
-      , f = n.sup + e.terms.filter(e => !e.live).reduce( (e, t) => e + t.intents.filter(e => T[e.kind].approval === `person`).length, 0)
+      , f = n.sup + e.terms.filter(e => !e.live).reduce( (e, t) => e + t.intents.filter(e => O[e.kind].approval === `person`).length, 0)
       , p = Math.min(2, n.needCourses)
       , m = (e, t, n, i, o) => {
         let s;
@@ -15104,8 +15317,8 @@ function Me(e, t) {
             need: i
         }
     }
-      , h = [m(`minCourses`, r.minCourses(n.needCourses), o.length, n.needCourses, `min`), m(`maxCredits`, r.maxCredits(d), l, d, `max`), m(`maxHours`, r.maxHours(n.profile.hours), u, n.profile.hours, `max`), m(`maxOutside`, r.maxOutside(1), c, 1, `max`)];
-    return n.needCourses >= 2 && h.splice(1, 0, m(`minConcentration`, r.minConcentration(p, be(t, n.tags[0])), s, p, `min`)),
+      , h = [m(`minCourses`, r.minCourses(n.needCourses), o.length, n.needCourses, `min`), m(`fullTime`, r.fullTime, l, 12, `min`), m(`maxCredits`, r.maxCredits(d), l, d, `max`), m(`maxHours`, r.maxHours(n.profile.hours), u, n.profile.hours, `max`), m(`maxOutside`, r.maxOutside(1), c, 1, `max`)];
+    return n.needCourses >= 2 && h.splice(1, 0, m(`minConcentration`, r.minConcentration(p, ye(t, n.tags[0])), s, p, `min`)),
     (n.needSup > 0 || f > 0) && h.push({
         id: `minSupervised`,
         label: r.minSupervised,
@@ -15124,25 +15337,25 @@ function Me(e, t) {
 }
 function Ne(e, t, n) {
     let r = e.me
-      , i = ye(n)
+      , i = ve(n)
       , a = De(e)
       , o = []
       , s = r.profile.hours >= 30 ? 18 : 15;
-    return Oe(a) + T[t.kind].credits > s && o.push(i.breachCredits),
-    ke(a) + T[t.kind].hours > r.profile.hours && o.push(i.breachHours),
+    return Oe(a) + O[t.kind].credits > s && o.push(i.breachCredits),
+    ke(a) + O[t.kind].hours > r.profile.hours && o.push(i.breachHours),
     !r.tags.includes(t.field) && a.filter(e => !r.tags.includes(e.a.field)).length + 1 > 1 && o.push(i.breachOutside),
     o
 }
 function Pe(e, t) {
     let n = e.me.profile
-      , r = M(e.me.tags, t)
+      , r = Te(e.me.tags, t)
       , i = n.focus / 100
       , a = n.applied / 100
       , o = n.work / 100
       , s = i * r + (1 - i) * (.55 + r * .3)
-      , c = 1 - Math.abs(T[t.kind].applied - a)
+      , c = 1 - Math.abs(O[t.kind].applied - a)
       , l = t.kind === `internship` || t.kind === `lab`
-      , u = T[t.kind].hours > n.hours * .6 ? .14 : 0
+      , u = O[t.kind].hours > n.hours * .6 ? .14 : 0
       , d = (e.me.affinity.fields[t.field] || 0) + (e.me.affinity.kinds[t.kind] || 0);
     return s * .48 + c * .3 + (l ? o * .3 : 0) - u + d
 }
@@ -15153,14 +15366,14 @@ function Fe(e, t, n, r) {
         heavy: r
     };
     let a = n === `good` ? .12 : n === `bad` ? -.12 : 0;
-    i.affinity.fields[t.field] = ue((i.affinity.fields[t.field] || 0) + a, -.3, .3),
-    i.affinity.kinds[t.kind] = ue((i.affinity.kinds[t.kind] || 0) + a, -.3, .3),
+    i.affinity.fields[t.field] = ce((i.affinity.fields[t.field] || 0) + a, -.3, .3),
+    i.affinity.kinds[t.kind] = ce((i.affinity.kinds[t.kind] || 0) + a, -.3, .3),
     r ? i.profile = {
         ...i.profile,
-        hours: ue(i.profile.hours - 2, 8, 40)
+        hours: ce(i.profile.hours - 2, 8, 40)
     } : n === `good` && (i.profile = {
         ...i.profile,
-        applied: ue(Math.round(i.profile.applied + (T[t.kind].applied > .5 ? 4 : -4)), 0, 100)
+        applied: ce(Math.round(i.profile.applied + (O[t.kind].applied > .5 ? 4 : -4)), 0, 100)
     })
 }
 function Ie(e) {
@@ -15175,7 +15388,7 @@ function Le(e, t, n) {
     if (i >= 0)
         r.confirmed.splice(i, 1),
         t.taken = Math.max(0, t.taken - 1),
-        t.kind === `course` ? r.courses = Math.max(0, r.courses - 1) : T[t.kind].approval === `person` ? r.sup = Math.max(0, r.sup - 1) : r.act = Math.max(0, r.act - 1);
+        t.kind === `course` ? r.courses = Math.max(0, r.courses - 1) : O[t.kind].approval === `person` ? r.sup = Math.max(0, r.sup - 1) : r.act = Math.max(0, r.act - 1);
     else if (a >= 0)
         r.held.splice(a, 1),
         t.held = Math.max(0, t.held - 1);
@@ -15188,7 +15401,7 @@ function Le(e, t, n) {
         }
     } else
         return !1;
-    return n(`drop`, (e, n) => e.feed.dropped(k(n, t))),
+    return n(`drop`, (e, n) => e.feed.dropped(M(n, t))),
     !0
 }
 function Re(e) {
@@ -15198,47 +15411,47 @@ function Re(e) {
 }
 var ze = e => {
     let t = e.calendar.filter(e => e.type === `limite`).slice(-1)[0];
-    return t ? fe(t.date, e.termStart) : null
+    return t ? le(t.date, e.termStart) : null
 }
 ;
 function Be(e, t, n) {
     if (e.finished || !e.me)
         return;
     let r = e.tuning
-      , i = we(e);
+      , i = Ce(e);
     e.t += t;
-    let a = we(e)
-      , o = t / ae
+    let a = Ce(e)
+      , o = t / ie
       , s = Object.fromEntries(e.acts.map(e => [e.id, e]))
       , c = Object.fromEntries(e.providers.map(e => [e.id, e]));
-    if (a !== i && (n(`phase`, e => e.feed.phase(a, re[e === w.fr ? `fr` : `en`][se(a).i])),
-    e.calendar.filter(t => fe(t.date, e.termStart) === a && !e.calSeen[t.id]).forEach(t => {
+    if (a !== i && (n(`phase`, e => e.feed.phase(a, ne[e === E.fr ? `fr` : `en`][ae(a).i])),
+    e.calendar.filter(t => le(t.date, e.termStart) === a && !e.calSeen[t.id]).forEach(t => {
         e.calSeen[t.id] = !0,
         n(t.type === `limite` ? `limite` : `cal`, (e, n) => t.type === `limite` ? e.feed.deadline(t[n].label) : e.feed.cal(t[n].label))
     }
     ),
-    e.acts.filter(e => e.opensWeek === a).forEach(e => n(`open`, (t, n) => t.feed.open(k(n, e), e.providerName || ``, e.slots)))),
+    e.acts.filter(e => e.opensWeek === a).forEach(e => n(`open`, (t, n) => t.feed.open(M(n, e), e.providerName || ``, e.slots)))),
     e.t >= 60) {
         e.finished = !0,
         e.running = !1,
         n(`phase`, t => Ee(e.me) ? t.feed.closedDone : t.feed.closedNot);
         return
     }
-    let l = e.me.pending.filter(t => e.t - t.at > ae * 2.4);
+    let l = e.me.pending.filter(t => e.t - t.at > ie * 2.4);
     l.length && (e.me.pending = e.me.pending.filter(e => !l.includes(e)),
     l.forEach(t => {
         let r = s[t.oid];
         r.pending = r.pending.filter(e => e.sid !== `me`),
         r.provider && (c[r.provider].backlog = Math.max(0, c[r.provider].backlog - 1)),
         e.me.lapses++,
-        n(`lapse`, (e, t) => e.feed.lapse(r.providerName || e.feed.registrar, k(t, r)))
+        n(`lapse`, (e, t) => e.feed.lapse(r.providerName || e.feed.registrar, M(t, r)))
     }
     )),
     e.others.forEach(n => {
         if (n.courses >= n.needCourses && n.sup >= n.needSup && n.act >= n.needAct)
             return;
         if (n.pending) {
-            if (e.t - n.pending.at > ae * 2.2) {
+            if (e.t - n.pending.at > ie * 2.2) {
                 let e = s[n.pending.oid];
                 e.pending = e.pending.filter(e => e.sid !== n.id),
                 e.provider && (c[e.provider].backlog = Math.max(0, c[e.provider].backlog - 1)),
@@ -15251,15 +15464,15 @@ function Be(e, t, n) {
             return;
         n.cooldown = .5 + Math.random() * .7;
         let i = n.sup < n.needSup
-          , a = e.acts.filter(t => Te(e, t) && j(t) > 0 && !n.held.includes(t.id) && (t.kind === `course` ? n.courses < n.needCourses : T[t.kind].approval === `person` ? i : n.act < n.needAct));
+          , a = e.acts.filter(t => we(e, t) && N(t) > 0 && !n.held.includes(t.id) && (t.kind === `course` ? n.courses < n.needCourses : O[t.kind].approval === `person` ? i : n.act < n.needAct));
         if (!a.length)
             return;
         let o = null
           , l = -1;
         a.forEach(e => {
             let t = e.provider ? c[e.provider] : null
-              , i = ue(e.accepted / 6 * (t ? .4 + t.renown : .45) * r.popularityGain, 0, 1.3)
-              , a = M(n.tags, e) * .7 + i * .3 + Math.random() * .12;
+              , i = ce(e.accepted / 6 * (t ? .4 + t.renown : .45) * r.popularityGain, 0, 1.3)
+              , a = Te(n.tags, e) * .7 + i * .3 + Math.random() * .12;
             a > l && (l = a,
             o = e)
         }
@@ -15276,8 +15489,8 @@ function Be(e, t, n) {
     }
     ),
     e.providers.forEach(i => {
-        let a = ue(i.backlog / r.disengageBacklog, 0, 1);
-        i.activity += (ue(i.activityBase * (1 - a * r.disengageDepth), .05, 1) - i.activity) * t * .8,
+        let a = ce(i.backlog / r.disengageBacklog, 0, 1);
+        i.activity += (ce(i.activityBase * (1 - a * r.disengageDepth), .05, 1) - i.activity) * t * .8,
         i.credit += i.respRate * i.availability * i.activity * o;
         let s = e.acts.filter(e => e.provider === i.id)
           , c = 0;
@@ -15287,7 +15500,7 @@ function Be(e, t, n) {
                 break;
             --i.credit,
             i.backlog = Math.max(0, i.backlog - 1),
-            N(e, t, i, n)
+            Ve(e, t, i, n)
         }
         i.backlog >= r.disengageBacklog && !e._seen[`d` + i.id] && (e._seen[`d` + i.id] = !0,
         n(`slow`, e => e.feed.slow(i.name, i.backlog)))
@@ -15300,11 +15513,11 @@ function Be(e, t, n) {
         if (!t)
             break;
         --e.adminCredit,
-        N(e, t, null, n)
+        Ve(e, t, null, n)
     }
-    e.acts.filter(e => T[e.kind].approval === `open` && e.pending.length).forEach(t => {
-        for (; t.pending.length && j(t) > 0; )
-            N(e, t, null, n);
+    e.acts.filter(e => O[e.kind].approval === `open` && e.pending.length).forEach(t => {
+        for (; t.pending.length && N(t) > 0; )
+            Ve(e, t, null, n);
         t.pending = []
     }
     );
@@ -15316,7 +15529,7 @@ function Be(e, t, n) {
             let n = s[i(t)];
             if (!n)
                 return !1;
-            let r = T[n.kind].approval;
+            let r = O[n.kind].approval;
             return n.kind === `course` ? e.courses < e.needCourses : r === `person` ? e.sup < e.needSup : e.act < e.needAct
         }
         );
@@ -15327,7 +15540,7 @@ function Be(e, t, n) {
             e.held.splice(o, 1);
             return
         }
-        let u = T[l.kind].approval
+        let u = O[l.kind].approval
           , d = l.kind === `course` ? e.courses < e.needCourses : u === `person` ? e.sup < e.needSup : e.act < e.needAct;
         e.held.splice(o, 1),
         l.held = Math.max(0, l.held - 1),
@@ -15337,26 +15550,26 @@ function Be(e, t, n) {
             oid: l.id,
             wk: a
         }),
-        n(`confirm`, (e, t) => e.feed.confirm(k(t, l))),
+        n(`confirm`, (e, t) => e.feed.confirm(M(t, l))),
         Ee(e) && n(`confirm`, e => e.feed.allMet)))
     }
     ;
     d(e.me, !0),
     e.others.forEach(e => d(e, !1)),
     e.acts.forEach(t => {
-        Te(e, t) && (j(t) <= 0 && !e._seen[`f` + t.id] ? (e._seen[`f` + t.id] = !0,
-        n(`full`, (e, n) => e.feed.full(k(n, t)))) : j(t) <= 2 && j(t) > 0 && !e._seen[`n` + t.id] && (e._seen[`n` + t.id] = !0,
-        n(`filling`, (e, n) => e.feed.filling(k(n, t), j(t)))))
+        we(e, t) && (N(t) <= 0 && !e._seen[`f` + t.id] ? (e._seen[`f` + t.id] = !0,
+        n(`full`, (e, n) => e.feed.full(M(n, t)))) : N(t) <= 2 && N(t) > 0 && !e._seen[`n` + t.id] && (e._seen[`n` + t.id] = !0,
+        n(`filling`, (e, n) => e.feed.filling(M(n, t), N(t)))))
     }
     )
 }
-function N(e, t, n, r) {
+function Ve(e, t, n, r) {
     let i = t.pending.shift();
     if (i) {
-        if (j(t) <= 0) {
+        if (N(t) <= 0) {
             if (i.sid === `me`)
                 e.me.pending = e.me.pending.filter(e => e.oid !== t.id),
-                r(`decline`, (e, n) => e.feed.decline(k(n, t)));
+                r(`decline`, (e, n) => e.feed.decline(M(n, t)));
             else {
                 let t = e.others.find(e => e.id === i.sid);
                 t && (t.pending = null)
@@ -15369,9 +15582,9 @@ function N(e, t, n, r) {
             e.me.pending = e.me.pending.filter(e => e.oid !== t.id),
             e.me.held.push({
                 oid: t.id,
-                wk: we(e)
+                wk: Ce(e)
             }),
-            r(`offer`, (e, r) => e.feed.offer(n ? n.name : e.feed.registrar, k(r, t)));
+            r(`offer`, (e, r) => e.feed.offer(n ? n.name : e.feed.registrar, M(r, t)));
         else {
             let n = e.others.find(e => e.id === i.sid);
             n && (n.pending = null,
@@ -15379,27 +15592,27 @@ function N(e, t, n, r) {
         }
     }
 }
-function Ve(e) {
+function He(e) {
     let t = e.me
       , n = Math.max(0, t.needCourses - t.courses) + Math.max(0, t.needSup - t.sup) + Math.max(0, t.needAct - t.act);
     return Math.max(1, n + 2)
 }
-var He = e => e.me.pending.length + e.me.held.length
-  , Ue = e => e.kind === `course` ? `course` : T[e.kind].approval === `person` ? `sup` : `act`;
-function We(e, t) {
+var Ue = e => e.me.pending.length + e.me.held.length
+  , We = e => e.kind === `course` ? `course` : O[e.kind].approval === `person` ? `sup` : `act`;
+function Ge(e, t) {
     let n = e.me
-      , r = Ue(t)
+      , r = We(t)
       , i = Object.fromEntries(e.acts.map(e => [e.id, e]))
-      , a = e => i[e] && Ue(i[e]) === r
+      , a = e => i[e] && We(i[e]) === r
       , o = r === `course` ? n.needCourses : r === `sup` ? n.needSup : n.needAct;
     return (r === `course` ? n.courses : r === `sup` ? n.sup : n.act) + n.held.filter(e => a(e.oid)).length + n.pending.filter(e => a(e.oid)).length < o
 }
-var Ge = (e, t) => e.me.pending.some(e => e.oid === t.id) || e.me.held.some(e => e.oid === t.id) || e.me.confirmed.some(e => e.oid === t.id);
-function Ke(e, t) {
-    return Te(e, t) && j(t) > 0 && !Ge(e, t) && We(e, t) && He(e) < Ve(e)
+var Ke = (e, t) => e.me.pending.some(e => e.oid === t.id) || e.me.held.some(e => e.oid === t.id) || e.me.confirmed.some(e => e.oid === t.id);
+function qe(e, t) {
+    return we(e, t) && N(t) > 0 && !Ke(e, t) && Ge(e, t) && Ue(e) < He(e)
 }
-function qe(e, t, n) {
-    if (Ke(e, t)) {
+function Je(e, t, n) {
+    if (qe(e, t)) {
         if (e.me.tries++,
         e.me.pending.push({
             oid: t.id,
@@ -15413,206 +15626,349 @@ function qe(e, t, n) {
             let n = e.providers.find(e => e.id === t.provider);
             n && n.backlog++
         }
-        n(`request`, (e, n) => e.feed.request(k(n, t)))
+        n(`request`, (e, n) => e.feed.request(M(n, t)))
     }
 }
-var Je = (e, t) => le[t][e]
-  , Ye = (e, t) => ye(e).provDesc[t.type][t.trait](be(e, t.field))
-  , Xe = (e=``) => `
+function Ye(e, t, n) {
+    if (e.finished)
+        return;
+    let r = Math.min(60, e.t + t * ie)
+      , i = 0;
+    for (; e.t < r && !e.finished && i++ < 6e3; )
+        Be(e, Math.min(.05, r - e.t), n)
+}
+function Xe(e) {
+    let t = Ce(e)
+      , n = e.calendar.filter(e => e.type === `limite`).map(t => le(t.date, e.termStart)).filter(e => e > t).sort( (e, t) => e - t)[0];
+    return n === void 0 ? null : n
+}
+var Ze = `mon-cheminement/v1`;
+function Qe(e, t) {
+    let n = Object.fromEntries(e.acts.map(e => [e.id, e]))
+      , r = e.me
+      , i = Ae(e)
+      , a = e => n[e] ? M(t, n[e]) : `—`
+      , o = {
+        session: Se(t, `t0`),
+        semaine: Ce(e),
+        phase: xe(t, Ce(e)),
+        interets: r.tags.map(e => ye(t, e)),
+        exigences: {
+            cours: r.needCourses,
+            supervise: r.needSup,
+            activites: r.needAct,
+            creditsProgramme: r.programCredits
+        },
+        profil: r.profile,
+        credits: i,
+        plan: {
+            confirmes: r.confirmed.map(e => a(e.oid)),
+            offresRecues: r.held.map(e => a(e.oid)),
+            demandesEnCours: r.pending.map(e => a(e.oid)),
+            demandesEnvoyees: r.tries,
+            demandesExpirees: r.lapses
+        },
+        appreciations: Object.entries(r.feedback).map( ([e,t]) => ({
+            activite: a(e),
+            verdict: t.verdict,
+            chargeTropLourde: !!t.heavy
+        })),
+        sessionsSuivantes: e.terms.filter(e => !e.live).map(e => ({
+            session: Se(t, e.id),
+            exigences: e.req,
+            intentions: e.intents.map(e => M(t, e))
+        }))
+    };
+    return {
+        format: Ze,
+        exporteLe: new Date().toISOString(),
+        langue: t,
+        resume: o,
+        etat: {
+            ...e,
+            termStart: e.termStart.toISOString()
+        }
+    }
+}
+function $e(e) {
+    if (!e || e.format !== Ze)
+        return {
+            error: `bad`
+        };
+    let t = e.etat;
+    if (!t || !t.me || !Array.isArray(t.acts) || !Array.isArray(t.providers))
+        return {
+            error: `old`
+        };
+    let n = {
+        ...t,
+        termStart: new Date(t.termStart),
+        running: !1
+    };
+    return n.me.pending = n.me.pending || [],
+    n.me.held = n.me.held || [],
+    n.me.confirmed = n.me.confirmed || [],
+    n.me.transcript = n.me.transcript || [],
+    n.me.feedback = n.me.feedback || {},
+    n.me.affinity = n.me.affinity || {
+        fields: {},
+        kinds: {}
+    },
+    n.calendar = n.calendar || CALENDAR,
+    n.calSeen = n.calSeen || {},
+    n._seen = n._seen || {},
+    {
+        world: n
+    }
+}
+function et(e, t) {
+    let n = new Blob([JSON.stringify(Qe(e, t), null, 2)],{
+        type: `application/json`
+    })
+      , r = document.createElement(`a`);
+    r.href = URL.createObjectURL(n),
+    r.download = `mon-cheminement-s${String(Ce(e)).padStart(2, `0`)}-${new Date().toISOString().slice(0, 10)}.json`,
+    r.click(),
+    URL.revokeObjectURL(r.href)
+}
+var tt = (e, t) => se[t][e]
+  , nt = (e, t) => ve(e).provDesc[t.type][t.trait](ye(e, t.field))
+  , rt = (e=``) => `
   *{box-sizing:border-box}
   ::-webkit-scrollbar{width:10px;height:10px}
-  ::-webkit-scrollbar-thumb{background:${C.rule};border-radius:5px}
-  ::-webkit-scrollbar-thumb:hover{background:${C.inkFaint}}
+  ::-webkit-scrollbar-thumb{background:${w.rule};border-radius:5px}
+  ::-webkit-scrollbar-thumb:hover{background:${w.inkFaint}}
   .mono{font-family:'DM Mono',monospace}
   button{font-family:inherit}
-  button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid ${C.blue};outline-offset:2px;border-radius:3px}
-  .btn{background:${C.card};border:1px solid ${C.rule};color:${C.ink};border-radius:4px;padding:7px 12px;font-size:13px;font-weight:500;cursor:pointer;transition:border-color .12s,background .12s}
-  .btn:hover:not(:disabled){border-color:${C.ink};background:#FAFAFA}
-  .btn:disabled{cursor:not-allowed;color:${C.inkFaint};border-color:${C.ruleSoft}}
-  .btn-primary{background:${C.blue};border-color:${C.blue};color:#fff}
-  .btn-primary:hover:not(:disabled){background:${C.blueDark};border-color:${C.blueDark}}
-  .btn-dark{background:${C.ink};border-color:${C.ink};color:#fff}
+  button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid ${w.blue};outline-offset:2px;border-radius:3px}
+  .btn{background:${w.card};border:1px solid ${w.rule};color:${w.ink};border-radius:4px;padding:7px 12px;font-size:12.5px;font-weight:500;cursor:pointer;transition:border-color .12s,background .12s}
+  .btn:hover:not(:disabled){border-color:${w.ink};background:#FAFAFA}
+  .btn:disabled{cursor:not-allowed;color:${w.inkFaint};border-color:${w.ruleSoft}}
+  .btn-primary{background:${w.blue};border-color:${w.blue};color:#fff}
+  .btn-primary:hover:not(:disabled){background:${w.blueDark};border-color:${w.blueDark}}
+  .btn-dark{background:${w.ink};border-color:${w.ink};color:#fff}
   .btn-dark:hover:not(:disabled){background:#000;border-color:#000}
-  .lbl{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:${C.inkSoft};font-weight:600}
-  .card{background:${C.card};border:1px solid ${C.ruleSoft};border-radius:6px}
-  input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:${C.rule};border-radius:2px;outline:none}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:${C.card};border:2px solid ${C.blue};cursor:pointer}
+  .lbl{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:${w.inkSoft};font-weight:600}
+  .card{background:${w.card};border:1px solid ${w.ruleSoft};border-radius:6px}
+  input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:${w.rule};border-radius:2px;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:${w.card};border:2px solid ${w.blue};cursor:pointer}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
   ${e}
-`
-  , Ze = ({lang: e, setLang: t}) => (0,
-S.jsx)(`div`, {
+`;
+function it({lang: e, onLoaded: t, className: n, label: r}) {
+    let i = ve(e)
+      , a = (0,
+    l.useRef)(null);
+    return (0,
+    C.jsxs)(C.Fragment, {
+        children: [(0,
+        C.jsx)(`input`, {
+            ref: a,
+            type: `file`,
+            accept: `.json,application/json`,
+            className: `sr`,
+            "aria-label": r || i.restoreBtn,
+            onChange: e => {
+                let n = e.target.files && e.target.files[0];
+                if (!n)
+                    return;
+                let r = new FileReader;
+                r.onload = () => {
+                    let e = null;
+                    try {
+                        e = JSON.parse(String(r.result || ``))
+                    } catch {
+                        e = null
+                    }
+                    t($e(e))
+                }
+                ,
+                r.readAsText(n),
+                e.target.value = ``
+            }
+        }), (0,
+        C.jsxs)(`button`, {
+            className: n || `btn`,
+            onClick: () => a.current?.click(),
+            children: [`⭱ `, r || i.restoreBtn]
+        })]
+    })
+}
+var at = ({lang: e, setLang: t}) => (0,
+C.jsx)(`div`, {
     role: `group`,
     "aria-label": e === `fr` ? `Langue` : `Language`,
     style: {
         display: `flex`,
-        border: `1px solid ${C.ink}`,
+        border: `1px solid ${w.ink}`,
         borderRadius: 4,
         overflow: `hidden`
     },
     children: [`fr`, `en`].map(n => (0,
-    S.jsx)(`button`, {
+    C.jsx)(`button`, {
         onClick: () => t(n),
         "aria-pressed": e === n,
         style: {
             border: `none`,
             padding: `6px 11px`,
-            fontSize: 12,
+            fontSize: 11.5,
             cursor: `pointer`,
             fontWeight: e === n ? 600 : 400,
-            background: e === n ? C.ink : `transparent`,
-            color: e === n ? `#fff` : C.ink
+            background: e === n ? w.ink : `transparent`,
+            color: e === n ? `#fff` : w.ink
         },
         children: n.toUpperCase()
     }, n))
 });
-function Qe({lang: e, setLang: t, initial: n, onSubmit: r, onCancel: i, embedded: a}) {
-    let o = ye(e)
-      , [s,c] = (0,
+function ot({lang: e, setLang: t, initial: n, onSubmit: r, onCancel: i, embedded: a, onRestore: o}) {
+    let s = ve(e)
+      , [c,u] = (0,
+    l.useState)(null)
+      , [d,f] = (0,
     l.useState)(n.interests)
-      , [u,d] = (0,
+      , [p,m] = (0,
     l.useState)({
         ...n.needs
     })
-      , [f,p] = (0,
+      , [h,g] = (0,
     l.useState)({
         ...n.profile
     })
-      , m = s.length >= 1
-      , h = e => c(t => t.includes(e) ? t.filter(t => t !== e) : t.length < 3 ? [...t, e] : [t[1], t[2], e].filter(Boolean))
-      , g = (0,
-    S.jsxs)(S.Fragment, {
+      , _ = d.length >= 1
+      , v = e => f(t => t.includes(e) ? t.filter(t => t !== e) : t.length < 3 ? [...t, e] : [t[1], t[2], e].filter(Boolean))
+      , y = (0,
+    C.jsxs)(C.Fragment, {
         children: [(0,
-        S.jsx)($e, {
-            title: o.interestsQ,
-            hint: o.interestsHint,
+        C.jsx)(st, {
+            title: s.interestsQ,
+            hint: s.interestsHint,
             children: (0,
-            S.jsx)(`div`, {
+            C.jsx)(`div`, {
                 style: {
                     display: `flex`,
                     flexWrap: `wrap`,
                     gap: 7
                 },
                 role: `group`,
-                "aria-label": o.interestsQ,
-                children: ce.map(t => {
-                    let n = s.indexOf(t);
+                "aria-label": s.interestsQ,
+                children: oe.map(t => {
+                    let n = d.indexOf(t);
                     return (0,
-                    S.jsxs)(`button`, {
-                        onClick: () => h(t),
+                    C.jsxs)(`button`, {
+                        onClick: () => v(t),
                         "aria-pressed": n >= 0,
                         style: {
                             padding: `8px 14px`,
                             borderRadius: 18,
-                            fontSize: 14,
+                            fontSize: 12.5,
                             cursor: `pointer`,
-                            border: `1px solid ${n >= 0 ? C.blue : C.rule}`,
-                            background: n >= 0 ? C.blue : C.card,
-                            color: n >= 0 ? `#fff` : C.ink,
+                            border: `1px solid ${n >= 0 ? w.blue : w.rule}`,
+                            background: n >= 0 ? w.blue : w.card,
+                            color: n >= 0 ? `#fff` : w.ink,
                             fontWeight: n === 0 ? 600 : 400
                         },
-                        children: [be(e, t), n === 0 ? ` · ${o.main}` : ``]
+                        children: [ye(e, t), n === 0 ? ` · ${s.main}` : ``]
                     }, t)
                 }
                 )
             })
         }), (0,
-        S.jsxs)($e, {
-            title: o.reqQ,
-            hint: o.reqHint,
+        C.jsxs)(st, {
+            title: s.reqQ,
+            hint: s.reqHint,
             children: [(0,
-            S.jsxs)(`div`, {
+            C.jsxs)(`div`, {
                 style: {
                     display: `flex`,
                     alignItems: `center`,
                     justifyContent: `space-between`,
                     padding: `0 0 12px`,
-                    borderBottom: `1px solid ${C.ruleSoft}`
+                    borderBottom: `1px solid ${w.ruleSoft}`
                 },
                 children: [(0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     style: {
-                        fontSize: 14,
+                        fontSize: 12.5,
                         fontWeight: 600
                     },
-                    children: o.progCredits
+                    children: s.progCredits
                 }), (0,
-                S.jsx)(et, {
-                    value: u.programCredits,
-                    onChange: e => d(t => ({
+                C.jsx)(ct, {
+                    value: p.programCredits,
+                    onChange: e => m(t => ({
                         ...t,
-                        programCredits: ue(t.programCredits + e * 3, 30, 150)
+                        programCredits: ce(t.programCredits + e * 3, 30, 150)
                     })),
-                    label: o.progCredits,
+                    label: s.progCredits,
                     width: 30
                 })]
             }), (0,
-            S.jsx)(`div`, {
+            C.jsx)(`div`, {
                 className: `lbl`,
                 style: {
                     margin: `12px 0 4px`
                 },
-                children: o.perTerm
-            }), [[`courses`, o.reqCourses, 1, 6], [`supervised`, o.reqSup, 0, 2], [`activities`, o.reqAct, 0, 3]].map( ([e,t,n,r]) => (0,
-            S.jsxs)(`div`, {
+                children: s.perTerm
+            }), [[`courses`, s.reqCourses, 1, 6], [`supervised`, s.reqSup, 0, 2], [`activities`, s.reqAct, 0, 3]].map( ([e,t,n,r]) => (0,
+            C.jsxs)(`div`, {
                 style: {
                     display: `flex`,
                     alignItems: `center`,
                     justifyContent: `space-between`,
                     padding: `9px 0`,
-                    borderBottom: `1px solid ${C.ruleSoft}`
+                    borderBottom: `1px solid ${w.ruleSoft}`
                 },
                 children: [(0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     style: {
-                        fontSize: 14
+                        fontSize: 12.5
                     },
                     children: t
                 }), (0,
-                S.jsx)(et, {
-                    value: u[e],
-                    onChange: t => d(i => ({
+                C.jsx)(ct, {
+                    value: p[e],
+                    onChange: t => m(i => ({
                         ...i,
-                        [e]: ue(i[e] + t, n, r)
+                        [e]: ce(i[e] + t, n, r)
                     })),
                     label: t
                 })]
             }, e))]
         }), (0,
-        S.jsx)($e, {
-            title: o.profileQ,
-            hint: o.profileHint,
+        C.jsx)(st, {
+            title: s.profileQ,
+            hint: s.profileHint,
             children: (0,
-            S.jsx)(tt, {
+            C.jsx)(lt, {
                 lang: e,
-                profile: f,
-                setProfile: p
+                profile: h,
+                setProfile: g
             })
         }), (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 display: `flex`,
                 gap: 9,
                 marginTop: 16
             },
             children: [i && (0,
-            S.jsx)(`button`, {
+            C.jsx)(`button`, {
                 className: `btn`,
                 onClick: i,
                 style: {
                     flex: `0 0 auto`,
                     padding: `13px 20px`
                 },
-                children: o.cancel
+                children: s.cancel
             }), (0,
-            S.jsx)(`button`, {
-                className: m ? `btn btn-primary` : `btn`,
-                disabled: !m,
-                onClick: () => m && r({
-                    interests: s,
-                    needs: u,
-                    profile: f
+            C.jsx)(`button`, {
+                className: _ ? `btn btn-primary` : `btn`,
+                disabled: !_,
+                onClick: () => _ && r({
+                    interests: d,
+                    needs: p,
+                    profile: h
                 }),
                 style: {
                     flex: 1,
@@ -15620,30 +15976,91 @@ function Qe({lang: e, setLang: t, initial: n, onSubmit: r, onCancel: i, embedded
                     fontWeight: 600,
                     fontSize: 14
                 },
-                children: m ? a ? o.saveConfig : o.start : o.startBlocked
+                children: _ ? a ? s.saveConfig : s.start : s.startBlocked
             })]
         })]
     });
-    return a ? g : (0,
-    S.jsxs)(`div`, {
+    if (a)
+        return y;
+    let b = o ? (0,
+    C.jsxs)(`section`, {
+        style: {
+            background: w.ink,
+            color: `#fff`,
+            borderRadius: 8,
+            padding: `20px 22px`,
+            marginBottom: 26,
+            display: `flex`,
+            alignItems: `center`,
+            justifyContent: `space-between`,
+            gap: 18,
+            flexWrap: `wrap`
+        },
+        children: [(0,
+        C.jsxs)(`div`, {
+            style: {
+                minWidth: 200,
+                flex: 1
+            },
+            children: [(0,
+            C.jsx)(`div`, {
+                style: {
+                    fontFamily: `'Bricolage Grotesque',sans-serif`,
+                    fontWeight: 700,
+                    fontSize: 18,
+                    letterSpacing: `-0.02em`
+                },
+                children: s.resumeTitle
+            }), (0,
+            C.jsx)(`p`, {
+                style: {
+                    fontSize: 12.5,
+                    color: `#C7CDD3`,
+                    margin: `5px 0 0`,
+                    lineHeight: 1.5
+                },
+                children: s.resumeLead
+            }), c && (0,
+            C.jsx)(`p`, {
+                style: {
+                    fontSize: 12.5,
+                    color: `#FFB3C4`,
+                    margin: `8px 0 0`
+                },
+                children: c === `bad` ? s.restoreBad : s.restoreOld
+            })]
+        }), (0,
+        C.jsx)(it, {
+            lang: e,
+            className: `btn`,
+            label: s.restoreBtn,
+            onLoaded: e => {
+                e.error ? u(e.error) : (u(null),
+                e.world.__k = _e(),
+                o(e.world))
+            }
+        })]
+    }) : null;
+    return (0,
+    C.jsxs)(`div`, {
         style: {
             minHeight: `100vh`,
-            background: C.paper,
-            color: C.ink,
+            background: w.paper,
+            color: w.ink,
             fontFamily: `'Public Sans',system-ui,sans-serif`,
             padding: `40px 24px`
         },
         children: [(0,
-        S.jsxs)(`style`, {
-            children: [ne, Xe()]
+        C.jsxs)(`style`, {
+            children: [T, rt()]
         }), (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 maxWidth: 660,
                 margin: `0 auto`
             },
             children: [(0,
-            S.jsxs)(`div`, {
+            C.jsxs)(`div`, {
                 style: {
                     display: `flex`,
                     justifyContent: `space-between`,
@@ -15651,9 +16068,9 @@ function Qe({lang: e, setLang: t, initial: n, onSubmit: r, onCancel: i, embedded
                     gap: 16
                 },
                 children: [(0,
-                S.jsx)(`div`, {
+                C.jsx)(`div`, {
                     children: (0,
-                    S.jsx)(`div`, {
+                    C.jsx)(`div`, {
                         style: {
                             fontFamily: `'Bricolage Grotesque',sans-serif`,
                             fontWeight: 700,
@@ -15661,35 +16078,62 @@ function Qe({lang: e, setLang: t, initial: n, onSubmit: r, onCancel: i, embedded
                             letterSpacing: `-0.03em`,
                             lineHeight: 1.04
                         },
-                        children: o.setupTitle
+                        children: s.setupTitle
                     })
                 }), (0,
-                S.jsx)(Ze, {
+                C.jsx)(at, {
                     lang: e,
                     setLang: t
                 })]
             }), (0,
-            S.jsx)(`p`, {
+            C.jsx)(`p`, {
                 style: {
                     fontSize: 14,
-                    color: C.inkSoft,
+                    color: w.inkSoft,
                     lineHeight: 1.65,
-                    margin: `10px 0 26px`
+                    margin: `10px 0 24px`
                 },
-                children: o.setupLead
-            }), g]
+                children: s.setupLead
+            }), b, b && (0,
+            C.jsxs)(`div`, {
+                style: {
+                    display: `flex`,
+                    alignItems: `center`,
+                    gap: 12,
+                    margin: `0 0 16px`
+                },
+                children: [(0,
+                C.jsx)(`div`, {
+                    style: {
+                        flex: 1,
+                        height: 1,
+                        background: w.rule
+                    }
+                }), (0,
+                C.jsx)(`span`, {
+                    className: `lbl`,
+                    children: s.newSession
+                }), (0,
+                C.jsx)(`div`, {
+                    style: {
+                        flex: 1,
+                        height: 1,
+                        background: w.rule
+                    }
+                })]
+            }), y]
         })]
     })
 }
-var $e = ({title: e, hint: t, children: n}) => (0,
-S.jsxs)(`section`, {
+var st = ({title: e, hint: t, children: n}) => (0,
+C.jsxs)(`section`, {
     className: `card`,
     style: {
         padding: 20,
         marginBottom: 12
     },
     children: [(0,
-    S.jsx)(`h2`, {
+    C.jsx)(`h2`, {
         style: {
             fontSize: 14,
             fontWeight: 600,
@@ -15697,25 +16141,25 @@ S.jsxs)(`section`, {
         },
         children: e
     }), t && (0,
-    S.jsx)(`p`, {
+    C.jsx)(`p`, {
         style: {
             fontSize: 12,
-            color: C.inkSoft,
+            color: w.inkSoft,
             margin: `4px 0 14px`,
             lineHeight: 1.5
         },
         children: t
     }), n]
 })
-  , et = ({value: e, onChange: t, label: n, width: r=16}) => (0,
-S.jsxs)(`div`, {
+  , ct = ({value: e, onChange: t, label: n, width: r=16}) => (0,
+C.jsxs)(`div`, {
     style: {
         display: `flex`,
         alignItems: `center`,
         gap: 9
     },
     children: [(0,
-    S.jsx)(`button`, {
+    C.jsx)(`button`, {
         className: `btn`,
         onClick: () => t(-1),
         "aria-label": `− ${n}`,
@@ -15728,7 +16172,7 @@ S.jsxs)(`div`, {
         },
         children: `−`
     }), (0,
-    S.jsx)(`span`, {
+    C.jsx)(`span`, {
         className: `mono`,
         style: {
             fontSize: 14,
@@ -15738,7 +16182,7 @@ S.jsxs)(`div`, {
         "aria-live": `polite`,
         children: e
     }), (0,
-    S.jsx)(`button`, {
+    C.jsx)(`button`, {
         className: `btn`,
         onClick: () => t(1),
         "aria-label": `+ ${n}`,
@@ -15752,20 +16196,20 @@ S.jsxs)(`div`, {
         children: `+`
     })]
 });
-function tt({lang: e, profile: t, setProfile: n}) {
-    let r = ye(e)
+function lt({lang: e, profile: t, setProfile: n}) {
+    let r = ve(e)
       , i = [[`focus`, r.focusLabel, r.focusLeft, r.focusRight], [`applied`, r.appliedLabel, r.appliedLeft, r.appliedRight], [`work`, r.workLabel, r.workLeft, r.workRight]];
     return (0,
-    S.jsxs)(S.Fragment, {
+    C.jsxs)(C.Fragment, {
         children: [i.map( ([e,r,i,a]) => (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 marginBottom: 17
             },
             children: [(0,
-            S.jsx)(`label`, {
+            C.jsx)(`label`, {
                 style: {
-                    fontSize: 14,
+                    fontSize: 12.5,
                     fontWeight: 600,
                     marginBottom: 7,
                     display: `block`
@@ -15773,7 +16217,7 @@ function tt({lang: e, profile: t, setProfile: n}) {
                 htmlFor: `sl-` + e,
                 children: r
             }), (0,
-            S.jsx)(`input`, {
+            C.jsx)(`input`, {
                 id: `sl-` + e,
                 type: `range`,
                 min: 0,
@@ -15785,55 +16229,55 @@ function tt({lang: e, profile: t, setProfile: n}) {
                     [e]: +t.target.value
                 }))
             }), (0,
-            S.jsxs)(`div`, {
+            C.jsxs)(`div`, {
                 style: {
                     display: `flex`,
                     justifyContent: `space-between`,
                     marginTop: 5,
-                    fontSize: 12,
-                    color: C.inkFaint
+                    fontSize: 11,
+                    color: w.inkFaint
                 },
                 children: [(0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     style: {
-                        color: t[e] < 40 ? C.ink : C.inkFaint,
+                        color: t[e] < 40 ? w.ink : w.inkFaint,
                         fontWeight: t[e] < 40 ? 600 : 400
                     },
                     children: i
                 }), (0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     style: {
-                        color: t[e] > 60 ? C.ink : C.inkFaint,
+                        color: t[e] > 60 ? w.ink : w.inkFaint,
                         fontWeight: t[e] > 60 ? 600 : 400
                     },
                     children: a
                 })]
             })]
         }, e)), (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             children: [(0,
-            S.jsxs)(`div`, {
+            C.jsxs)(`div`, {
                 style: {
                     display: `flex`,
                     justifyContent: `space-between`,
-                    fontSize: 14,
+                    fontSize: 12.5,
                     fontWeight: 600,
                     marginBottom: 7
                 },
                 children: [(0,
-                S.jsx)(`label`, {
+                C.jsx)(`label`, {
                     htmlFor: `sl-hours`,
                     children: r.hoursLabel
                 }), (0,
-                S.jsxs)(`span`, {
+                C.jsxs)(`span`, {
                     className: `mono`,
                     style: {
-                        color: C.blue
+                        color: w.blue
                     },
                     children: [t.hours, ` `, r.hoursUnit]
                 })]
             }), (0,
-            S.jsx)(`input`, {
+            C.jsx)(`input`, {
                 id: `sl-hours`,
                 type: `range`,
                 min: 8,
@@ -15847,25 +16291,25 @@ function tt({lang: e, profile: t, setProfile: n}) {
         })]
     })
 }
-function nt({lang: e, title: t, reduced: n, open: r, onToggle: i, children: a, tone: o, actions: s}) {
-    let c = ye(e);
+function ut({lang: e, title: t, reduced: n, open: r, onToggle: i, children: a, tone: o, actions: s}) {
+    let c = ve(e);
     return (0,
-    S.jsxs)(`section`, {
+    C.jsxs)(`section`, {
         className: `card`,
         style: {
             borderLeft: o ? `3px solid ${o}` : void 0
         },
         children: [(0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 display: `flex`,
                 alignItems: `center`,
                 gap: 10,
                 padding: `12px 15px`,
-                borderBottom: `1px solid ${C.ruleSoft}`
+                borderBottom: `1px solid ${w.ruleSoft}`
             },
             children: [(0,
-            S.jsx)(`button`, {
+            C.jsx)(`button`, {
                 onClick: i,
                 "aria-expanded": r,
                 "aria-label": r ? c.collapseBlock : c.expandBlock,
@@ -15873,7 +16317,7 @@ function nt({lang: e, title: t, reduced: n, open: r, onToggle: i, children: a, t
                     border: `none`,
                     background: `none`,
                     cursor: `pointer`,
-                    color: C.inkSoft,
+                    color: w.inkSoft,
                     fontSize: 12,
                     padding: `2px 4px`,
                     lineHeight: 1,
@@ -15881,7 +16325,7 @@ function nt({lang: e, title: t, reduced: n, open: r, onToggle: i, children: a, t
                 },
                 children: r ? `▾` : `▸`
             }), (0,
-            S.jsx)(`button`, {
+            C.jsx)(`button`, {
                 onClick: i,
                 className: `lbl`,
                 style: {
@@ -15895,7 +16339,7 @@ function nt({lang: e, title: t, reduced: n, open: r, onToggle: i, children: a, t
                 },
                 children: t
             }), s && (0,
-            S.jsx)(`div`, {
+            C.jsx)(`div`, {
                 style: {
                     display: `flex`,
                     gap: 6,
@@ -15904,7 +16348,7 @@ function nt({lang: e, title: t, reduced: n, open: r, onToggle: i, children: a, t
                 children: s
             })]
         }), (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
                 padding: `13px 15px`
             },
@@ -15912,29 +16356,29 @@ function nt({lang: e, title: t, reduced: n, open: r, onToggle: i, children: a, t
         })]
     })
 }
-var rt = ({items: e, empty: t}) => e.length ? (0,
-S.jsx)(`div`, {
+var dt = ({items: e, empty: t}) => e.length ? (0,
+C.jsx)(`div`, {
     style: {
         display: `flex`,
         flexWrap: `wrap`,
         gap: 6
     },
     children: e.map( (e, t) => (0,
-    S.jsxs)(`span`, {
+    C.jsxs)(`span`, {
         style: {
-            fontSize: 13,
+            fontSize: 11.5,
             padding: `4px 10px`,
             borderRadius: 12,
-            background: C.paper,
-            border: `1px solid ${C.ruleSoft}`,
-            color: e.ink || C.inkSoft,
+            background: w.paper,
+            border: `1px solid ${w.ruleSoft}`,
+            color: e.ink || w.inkSoft,
             whiteSpace: `nowrap`,
             maxWidth: `100%`,
             overflow: `hidden`,
             textOverflow: `ellipsis`
         },
         children: [e.dot && (0,
-        S.jsx)(`span`, {
+        C.jsx)(`span`, {
             style: {
                 display: `inline-block`,
                 width: 7,
@@ -15946,14 +16390,14 @@ S.jsx)(`div`, {
         }), e.text]
     }, t))
 }) : (0,
-S.jsx)(`div`, {
+C.jsx)(`div`, {
     style: {
         fontSize: 12,
-        color: C.inkFaint
+        color: w.inkFaint
     },
     children: t
 });
-function it({world: e, lang: t, setLang: n}) {
+function ft({world: e, lang: t, setLang: n}) {
     let[,r] = (0,
     l.useState)(0)
       , i = (0,
@@ -15974,7 +16418,7 @@ function it({world: e, lang: t, setLang: n}) {
     l.useState)(null)
       , [b,x] = (0,
     l.useState)(null)
-      , [te,w] = (0,
+      , [S,te] = (0,
     l.useState)({
         figures: !0,
         credits: !0,
@@ -15982,16 +16426,16 @@ function it({world: e, lang: t, setLang: n}) {
         plan: !0,
         request: !0
     })
-      , se = (0,
+      , E = (0,
     l.useRef)([])
-      , ce = (0,
+      , ne = (0,
     l.useRef)(null)
-      , le = (0,
+      , re = (0,
     l.useRef)(null)
-      , E = ye(t)
-      , de = (0,
+      , D = ve(t)
+      , ae = (0,
     l.useCallback)( (e, t) => {
-        se.current.push({
+        E.current.push({
             kind: e,
             fn: t
         })
@@ -16000,11 +16444,11 @@ function it({world: e, lang: t, setLang: n}) {
     (0,
     l.useEffect)( () => {
         let e = setInterval( () => {
-            if (se.current.length) {
-                let e = se.current[se.current.length - 1];
-                se.current = [],
+            if (E.current.length) {
+                let e = E.current[E.current.length - 1];
+                E.current = [],
                 x({
-                    id: ve(),
+                    id: _e(),
                     ...e
                 })
             }
@@ -16019,15 +16463,41 @@ function it({world: e, lang: t, setLang: n}) {
           , t = setInterval( () => {
             let t = performance.now()
               , n = i.current;
-            n.running && Be(n, ue((t - e) / 1e3 * n.speed, .01, .3), de),
+            n.running && Be(n, ce((t - e) / 1e3 * n.speed, .01, .3), ae),
             e = t,
             r(e => e + 1)
         }
         , 90);
         return () => clearInterval(t)
     }
-    , [de]);
-    let pe = () => {
+    , [ae]);
+    let oe = e => {
+        let t = i.current;
+        t.running = !1;
+        let n = [];
+        Ye(t, e, (e, t) => n.push({
+            kind: e,
+            fn: t
+        })),
+        E.current = [];
+        let a = n.filter(e => e.kind !== `phase`);
+        if (a.length) {
+            let e = a[a.length - 1]
+              , t = a.length - 1;
+            x({
+                id: _e(),
+                kind: e.kind,
+                fn: (n, r) => e.fn(n, r) + (t > 0 ? n.andMore(t) : ``)
+            })
+        } else
+            x({
+                id: _e(),
+                kind: `phase`,
+                fn: e => e.nothingHappened
+            });
+        r(e => e + 1)
+    }
+      , se = () => {
         let e = i.current
           , t = ee();
         t.calendar = e.calendar,
@@ -16047,28 +16517,28 @@ function it({world: e, lang: t, setLang: n}) {
             tries: 0,
             lapses: 0
         },
-        t.running = e.running,
+        t.running = !1,
         i.current = t,
-        se.current = [],
+        E.current = [],
         x(null),
         y(null),
         r(e => e + 1)
     }
-      , D = i.current
-      , O = D.me
-      , me = we(D)
-      , ge = Object.fromEntries(D.acts.map(e => [e.id, e]))
-      , _e = Object.fromEntries(D.providers.map(e => [e.id, e]))
-      , {rules: A, credits: De, maxCredits: Oe, hours: ke, maxHours: Re} = Me(D, t)
-      , N = Ae(D)
-      , Ve = []
-      , He = O.confirmed.map(e => ge[e.oid])
-      , Ue = O.held.map(e => ge[e.oid])
-      , We = (e, t, n, r, i) => {
-        let a = He.filter(e)
-          , o = Ue.filter(e);
+      , k = i.current
+      , A = k.me
+      , le = Ce(k)
+      , ue = Object.fromEntries(k.acts.map(e => [e.id, e]))
+      , de = Object.fromEntries(k.providers.map(e => [e.id, e]))
+      , {rules: fe, credits: pe, maxCredits: he, hours: ge, maxHours: be} = Me(k, t)
+      , xe = Ae(k)
+      , De = []
+      , Oe = A.confirmed.map(e => ue[e.oid])
+      , ke = A.held.map(e => ue[e.oid])
+      , Re = (e, t, n, r, i) => {
+        let a = Oe.filter(e)
+          , o = ke.filter(e);
         for (let e = 0; e < n; e++)
-            Ve.push({
+            De.push({
                 label: typeof t == `function` ? t(e) : t,
                 a: a[e] || o[e - a.length],
                 state: a[e] ? `confirmed` : o[e - a.length] ? `held` : `empty`,
@@ -16077,289 +16547,137 @@ function it({world: e, lang: t, setLang: n}) {
             })
     }
     ;
-    We(e => e.kind === `course`, e => `${E.reqCourses} ${e + 1}`, O.needCourses, !1, `course`),
-    We(e => T[e.kind].approval === `person`, E.kinds.project, O.needSup, !0, `sup`),
-    We(e => T[e.kind].approval === `open`, e => `${E.kinds.seminar} ${e + 1}`, O.needAct, !1, `act`);
-    let Ge = Ve.filter(e => e.state === `confirmed`).length
-      , Ke = ze(D)
-      , qe = Ke !== null && me > Ke
-      , $e = D.acts.filter(e => Te(D, e) && (u === `all` || e.kind === u)).map(e => ({
+    Re(e => e.kind === `course`, e => `${D.reqCourses} ${e + 1}`, A.needCourses, !1, `course`),
+    Re(e => O[e.kind].approval === `person`, D.kinds.project, A.needSup, !0, `sup`),
+    Re(e => O[e.kind].approval === `open`, e => `${D.kinds.seminar} ${e + 1}`, A.needAct, !1, `act`);
+    let Ve = De.filter(e => e.state === `confirmed`).length
+      , He = ze(k)
+      , Ue = He !== null && le > He
+      , We = k.acts.filter(e => we(k, e) && (u === `all` || e.kind === u)).map(e => ({
         a: e,
-        fit: M(O.tags, e),
-        room: j(e),
-        rank: Pe(D, e),
-        breaches: Ne(D, e, t)
+        fit: Te(A.tags, e),
+        room: N(e),
+        rank: Pe(k, e),
+        breaches: Ne(k, e, t)
     })).sort( (e, t) => t.rank - e.rank || t.room - e.room)
-      , et = e => w(t => ({
+      , Ge = e => te(t => ({
         ...t,
         [e]: !t[e]
     }));
     return (0,
-    S.jsxs)(`div`, {
+    C.jsxs)(`div`, {
         style: {
             height: `100vh`,
             display: `flex`,
             flexDirection: `column`,
-            background: C.paper,
-            color: C.ink,
+            background: w.paper,
+            color: w.ink,
             fontFamily: `'Public Sans',system-ui,sans-serif`,
             overflow: `hidden`
         },
         children: [(0,
-        S.jsxs)(`style`, {
-            children: [ne, Xe()]
+        C.jsxs)(`style`, {
+            children: [T, rt()]
         }), (0,
-        S.jsxs)(`header`, {
+        C.jsxs)(`header`, {
             style: {
                 display: `flex`,
                 alignItems: `center`,
                 gap: 10,
                 padding: `12px 18px`,
-                borderBottom: `1px solid ${C.rule}`,
-                background: C.card,
+                borderBottom: `1px solid ${w.rule}`,
+                background: w.card,
                 flexWrap: `wrap`
             },
             children: [(0,
-            S.jsx)(`span`, {
+            C.jsx)(`span`, {
                 style: {
                     fontFamily: `'Bricolage Grotesque',sans-serif`,
                     fontWeight: 700,
                     fontSize: 21,
                     letterSpacing: `-0.025em`
                 },
-                children: E.appName
+                children: D.appName
             }), (0,
-            S.jsx)(`nav`, {
+            C.jsx)(`nav`, {
                 role: `group`,
-                "aria-label": E.thisTerm,
+                "aria-label": D.thisTerm,
                 style: {
                     display: `flex`,
-                    border: `1px solid ${C.rule}`,
+                    border: `1px solid ${w.rule}`,
                     borderRadius: 4,
                     overflow: `hidden`
                 },
-                children: [[`term`, E.thisTerm], [`all`, E.allTerms]].map( ([e,t]) => (0,
-                S.jsx)(`button`, {
+                children: [[`term`, D.thisTerm], [`all`, D.allTerms]].map( ([e,t]) => (0,
+                C.jsx)(`button`, {
                     onClick: () => c(e),
                     "aria-pressed": s === e,
                     style: {
                         border: `none`,
                         padding: `7px 15px`,
-                        fontSize: 14,
+                        fontSize: 12.5,
                         cursor: `pointer`,
                         fontWeight: s === e ? 600 : 400,
-                        background: s === e ? C.blue : `transparent`,
-                        color: s === e ? `#fff` : C.inkSoft
+                        background: s === e ? w.blue : `transparent`,
+                        color: s === e ? `#fff` : w.inkSoft
                     },
                     children: t
                 }, e))
             }), (0,
-            S.jsx)(`div`, {
+            C.jsx)(`div`, {
                 style: {
                     flex: 1
                 }
             }), (0,
-            S.jsxs)(`span`, {
+            C.jsx)(`span`, {
                 style: {
-                    fontSize: 14,
-                    color: C.inkSoft
+                    fontSize: 12.5,
+                    color: w.inkSoft
                 },
-                children: [Ce(t, `t0`), ` · `, E.week, ` `, me, `/`, ie, ` · `, Se(t, me), !D.running && !D.finished && (0,
-                S.jsxs)(`span`, {
-                    style: {
-                        color: C.amber,
-                        fontWeight: 600
-                    },
-                    children: [` · `, E.paused]
-                })]
+                children: Se(t, `t0`)
             }), (0,
-            S.jsx)(`input`, {
-                ref: ce,
-                type: `file`,
-                accept: `.csv,.txt,.tsv,text/plain`,
-                className: `sr`,
-                "aria-label": E.importBtnLong,
-                onChange: e => {
-                    let t = e.target.files && e.target.files[0];
-                    if (!t)
-                        return;
-                    let n = new FileReader;
-                    n.onload = () => {
-                        let e = je(String(n.result || ``));
-                        if (e.length) {
-                            O.transcript = e;
-                            let t = e.reduce( (e, t) => e + t.credits, 0);
-                            de(`import`, n => n.importedOK(e.length, t))
-                        } else
-                            de(`import`, e => e.importedBad);
-                        r(e => e + 1)
-                    }
-                    ,
-                    n.readAsText(t),
-                    e.target.value = ``
-                }
-            }), (0,
-            S.jsx)(`input`, {
-                ref: le,
-                type: `file`,
-                accept: `.csv,.txt,.tsv,text/plain`,
-                className: `sr`,
-                "aria-label": E.importCal,
-                onChange: e => {
-                    let t = e.target.files && e.target.files[0];
-                    if (!t)
-                        return;
-                    let n = new FileReader;
-                    n.onload = () => {
-                        let e = he(String(n.result || ``));
-                        e.length ? (D.calendar = e,
-                        D.calSeen = {},
-                        D.termStart = new Date(e[0].date + `T00:00:00`),
-                        de(`import`, t => t.calImported(e.length))) : de(`import`, e => e.calBad),
-                        r(e => e + 1)
-                    }
-                    ,
-                    n.readAsText(t),
-                    e.target.value = ``
-                }
-            }), (0,
-            S.jsxs)(`button`, {
+            C.jsxs)(`button`, {
                 className: `btn`,
-                onClick: () => ce.current?.click(),
-                title: E.importHint,
-                children: [`⭱ `, E.importBtn]
-            }), (0,
-            S.jsxs)(`button`, {
-                className: `btn`,
-                onClick: () => le.current?.click(),
-                children: [`⭱ `, E.importCal]
-            }), (0,
-            S.jsx)(`button`, {
-                className: D.running ? `btn` : `btn btn-primary`,
                 onClick: () => {
-                    D.running = !D.running,
-                    r(e => e + 1)
+                    et(k, t),
+                    ae(`export`, e => e.exported)
                 }
                 ,
-                disabled: D.finished,
-                "aria-pressed": !D.running,
-                children: D.running ? `❙❙ ${E.pause}` : `▶ ${E.resume}`
+                children: [`⭳ `, D.exportBtn]
             }), (0,
-            S.jsxs)(`button`, {
-                className: `btn`,
-                onClick: pe,
-                children: [`↺ `, E.replay]
+            C.jsx)(it, {
+                lang: t,
+                onLoaded: e => {
+                    if (e.error) {
+                        ae(`export`, t => e.error === `bad` ? t.restoreBad : t.restoreOld);
+                        return
+                    }
+                    i.current = e.world,
+                    E.current = [],
+                    x(null),
+                    y(null),
+                    ae(`export`, t => t.restored(Ce(e.world))),
+                    r(e => e + 1)
+                }
             }), (0,
-            S.jsx)(`button`, {
+            C.jsx)(`button`, {
                 className: `btn btn-dark`,
                 onClick: () => h(!0),
-                children: E.configure
+                children: D.configure
             }), (0,
-            S.jsx)(Ze, {
+            C.jsx)(at, {
                 lang: t,
                 setLang: n
             })]
-        }), s === `term` && (0,
-        S.jsxs)(`div`, {
-            style: {
-                padding: `10px 18px 11px`,
-                borderBottom: `1px solid ${C.rule}`,
-                background: C.card
-            },
-            children: [(0,
-            S.jsx)(`div`, {
-                style: {
-                    display: `flex`,
-                    marginBottom: 5
-                },
-                children: oe.map(e => (0,
-                S.jsx)(`div`, {
-                    style: {
-                        width: `${(e.to - e.from + 1) / ie * 100}%`,
-                        paddingRight: 3
-                    },
-                    children: (0,
-                    S.jsx)(`div`, {
-                        style: {
-                            background: e.tone,
-                            borderRadius: 3,
-                            padding: `4px 9px`,
-                            fontSize: 12,
-                            fontWeight: 600,
-                            whiteSpace: `nowrap`,
-                            overflow: `hidden`,
-                            textOverflow: `ellipsis`,
-                            outline: me >= e.from && me <= e.to ? `1.5px solid ${C.ink}` : `none`
-                        },
-                        children: re[t][e.i]
-                    })
-                }, e.i))
-            }), (0,
-            S.jsxs)(`div`, {
-                style: {
-                    position: `relative`,
-                    height: 22,
-                    borderTop: `1px solid ${C.ruleSoft}`
-                },
-                children: [Array.from({
-                    length: ie
-                }, (e, t) => (0,
-                S.jsx)(`div`, {
-                    style: {
-                        position: `absolute`,
-                        left: `${t / ie * 100}%`,
-                        width: `${100 / ie}%`,
-                        top: 0,
-                        bottom: 0,
-                        borderRight: `1px solid ${C.ruleSoft}`
-                    },
-                    children: (0,
-                    S.jsx)(`div`, {
-                        className: `mono`,
-                        style: {
-                            fontSize: 12,
-                            textAlign: `center`,
-                            marginTop: 5,
-                            color: t + 1 === me ? C.ink : C.inkFaint,
-                            fontWeight: t + 1 === me ? 600 : 400
-                        },
-                        children: t + 1
-                    })
-                }, t)), D.calendar.filter(e => e.type === `limite`).map(e => (0,
-                S.jsx)(`div`, {
-                    title: e[t].label,
-                    "aria-hidden": `true`,
-                    style: {
-                        position: `absolute`,
-                        left: `${(fe(e.date, D.termStart) - .5) / ie * 100}%`,
-                        top: -7,
-                        width: 0,
-                        height: 0,
-                        borderLeft: `4px solid transparent`,
-                        borderRight: `4px solid transparent`,
-                        borderTop: `6px solid ${C.rose}`
-                    }
-                }, e.id)), (0,
-                S.jsx)(`div`, {
-                    style: {
-                        position: `absolute`,
-                        left: `${ue(D.t / 60, 0, 1) * 100}%`,
-                        top: -3,
-                        bottom: -3,
-                        width: 2,
-                        background: C.rose
-                    }
-                })]
-            })]
         }), (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 flex: 1,
                 display: `flex`,
                 minHeight: 0
             },
             children: [(0,
-            S.jsx)(`main`, {
+            C.jsx)(`main`, {
                 style: {
                     flex: 1,
                     minWidth: 0,
@@ -16370,16 +16688,16 @@ function it({world: e, lang: t, setLang: n}) {
                     gap: 11
                 },
                 children: s === `all` ? (0,
-                S.jsx)(pt, {
-                    w: D,
+                C.jsx)(xt, {
+                    w: k,
                     lang: t,
-                    liveSlots: Ve,
+                    liveSlots: De,
                     force: r,
-                    push: de
+                    push: ae
                 }) : (0,
-                S.jsxs)(S.Fragment, {
+                C.jsxs)(C.Fragment, {
                     children: [(0,
-                    S.jsx)(`div`, {
+                    C.jsx)(`div`, {
                         style: {
                             display: `flex`,
                             justifyContent: `space-between`,
@@ -16388,9 +16706,9 @@ function it({world: e, lang: t, setLang: n}) {
                             flexWrap: `wrap`
                         },
                         children: (0,
-                        S.jsxs)(`div`, {
+                        C.jsxs)(`div`, {
                             children: [(0,
-                            S.jsx)(`h1`, {
+                            C.jsx)(`h1`, {
                                 style: {
                                     fontFamily: `'Bricolage Grotesque',sans-serif`,
                                     fontWeight: 700,
@@ -16398,269 +16716,269 @@ function it({world: e, lang: t, setLang: n}) {
                                     letterSpacing: `-0.03em`,
                                     margin: 0
                                 },
-                                children: E.planTitle
+                                children: D.planTitle
                             }), (0,
-                            S.jsxs)(`p`, {
+                            C.jsxs)(`p`, {
                                 style: {
-                                    fontSize: 14,
-                                    color: C.inkSoft,
+                                    fontSize: 12.5,
+                                    color: w.inkSoft,
                                     margin: `4px 0 0`
                                 },
-                                children: [E.interests, ` : `, O.tags.map(e => be(t, e)).join(`, `), ` · `, E.metCount(Ge, Ve.length)]
+                                children: [D.interests, ` : `, A.tags.map(e => ye(t, e)).join(`, `), ` · `, D.metCount(Ve, De.length)]
                             })]
                         })
                     }), (0,
-                    S.jsx)(nt, {
+                    C.jsx)(ut, {
                         lang: t,
-                        title: E.keyFigures,
-                        open: te.figures,
-                        onToggle: () => et(`figures`),
+                        title: D.keyFigures,
+                        open: S.figures,
+                        onToggle: () => Ge(`figures`),
                         reduced: (0,
-                        S.jsx)(rt, {
+                        C.jsx)(dt, {
                             items: [{
-                                text: `${De}/${Oe} ${E.credits}`,
-                                dot: De > Oe ? C.rose : C.blue
+                                text: `${pe}/${he} ${D.credits}`,
+                                dot: pe > he ? w.rose : w.blue
                             }, {
-                                text: `${N.acquired + N.inProgress + N.planned}/${N.target} ${E.credits}`,
-                                dot: C.teal
+                                text: `${xe.acquired + xe.inProgress + xe.planned}/${xe.target} ${D.credits}`,
+                                dot: w.teal
                             }, {
-                                text: `${ke}/${Re} ${E.hours}`,
-                                dot: ke > Re ? C.rose : C.blue
+                                text: `${ge}/${be} ${D.hours}`,
+                                dot: ge > be ? w.rose : w.blue
                             }]
                         }),
                         children: (0,
-                        S.jsx)(ct, {
-                            S: E,
-                            credits: De,
-                            maxCredits: Oe,
-                            hours: ke,
-                            maxHours: Re,
-                            tally: N
+                        C.jsx)(gt, {
+                            S: D,
+                            credits: pe,
+                            maxCredits: he,
+                            hours: ge,
+                            maxHours: be,
+                            tally: xe
                         })
                     }), (0,
-                    S.jsx)(nt, {
+                    C.jsx)(ut, {
                         lang: t,
-                        title: E.creditTitle,
-                        open: te.credits,
-                        onToggle: () => et(`credits`),
+                        title: D.creditTitle,
+                        open: S.credits,
+                        onToggle: () => Ge(`credits`),
                         reduced: (0,
-                        S.jsxs)(S.Fragment, {
+                        C.jsxs)(C.Fragment, {
                             children: [(0,
-                            S.jsx)(`div`, {
+                            C.jsx)(`div`, {
                                 style: {
                                     display: `flex`,
                                     height: 10,
                                     borderRadius: 4,
                                     overflow: `hidden`,
-                                    background: C.paper
+                                    background: w.paper
                                 },
-                                children: [[N.acquired, C.teal], [N.inProgress, C.blue], [N.planned, C.plum], [N.remaining, C.rule]].map( ([e,t], n) => e > 0 && (0,
-                                S.jsx)(`div`, {
+                                children: [[xe.acquired, w.teal], [xe.inProgress, w.blue], [xe.planned, w.plum], [xe.remaining, w.rule]].map( ([e,t], n) => e > 0 && (0,
+                                C.jsx)(`div`, {
                                     style: {
-                                        width: `${e / N.target * 100}%`,
+                                        width: `${e / xe.target * 100}%`,
                                         background: t
                                     }
                                 }, n))
                             }), (0,
-                            S.jsxs)(`div`, {
+                            C.jsxs)(`div`, {
                                 style: {
                                     fontSize: 12,
-                                    color: C.inkSoft,
+                                    color: w.inkSoft,
                                     marginTop: 8
                                 },
-                                children: [N.acquired + N.inProgress + N.planned, ` / `, N.target, ` `, E.credits, ` · `, E.remaining, ` `, N.remaining]
+                                children: [xe.acquired + xe.inProgress + xe.planned, ` / `, xe.target, ` `, D.credits, ` · `, D.remaining, ` `, xe.remaining]
                             })]
                         }),
                         children: (0,
-                        S.jsx)(lt, {
-                            w: D,
+                        C.jsx)(_t, {
+                            w: k,
                             lang: t,
-                            tally: N
+                            tally: xe
                         })
                     }), (0,
-                    S.jsx)(ut, {
+                    C.jsx)(vt, {
                         lang: t,
-                        rules: A,
-                        open: te.rules,
-                        onToggle: () => et(`rules`)
+                        rules: fe,
+                        open: S.rules,
+                        onToggle: () => Ge(`rules`)
                     }), (0,
-                    S.jsx)(nt, {
+                    C.jsx)(ut, {
                         lang: t,
-                        title: E.planTitle,
-                        open: te.plan,
-                        onToggle: () => et(`plan`),
+                        title: D.planTitle,
+                        open: S.plan,
+                        onToggle: () => Ge(`plan`),
                         reduced: (0,
-                        S.jsx)(rt, {
-                            empty: E.nothingYet,
-                            items: Ve.filter(e => e.a).map(e => ({
-                                text: k(t, e.a),
-                                ink: C.ink,
-                                dot: e.state === `confirmed` ? C.teal : C.amber
-                            })).concat(Ve.filter(e => !e.a).length ? [{
-                                text: `${Ve.filter(e => !e.a).length} × ${E.openPlace}`,
-                                ink: C.inkFaint,
-                                dot: C.rule
+                        C.jsx)(dt, {
+                            empty: D.nothingYet,
+                            items: De.filter(e => e.a).map(e => ({
+                                text: M(t, e.a),
+                                ink: w.ink,
+                                dot: e.state === `confirmed` ? w.teal : w.amber
+                            })).concat(De.filter(e => !e.a).length ? [{
+                                text: `${De.filter(e => !e.a).length} × ${D.openPlace}`,
+                                ink: w.inkFaint,
+                                dot: w.rule
                             }] : [])
                         }),
                         actions: (0,
-                        S.jsx)(S.Fragment, {
+                        C.jsx)(C.Fragment, {
                             children: (0,
-                            S.jsxs)(`button`, {
+                            C.jsxs)(`button`, {
                                 className: `btn`,
                                 style: {
                                     padding: `5px 10px`,
-                                    fontSize: 13
+                                    fontSize: 11.5
                                 },
                                 onClick: () => {
-                                    Ie(D),
+                                    Ie(k),
                                     r(e => e + 1)
                                 }
                                 ,
-                                children: [`+ `, E.addCourse]
+                                children: [`+ `, D.addCourse]
                             })
                         }),
                         children: (0,
-                        S.jsx)(`div`, {
+                        C.jsx)(`div`, {
                             style: {
                                 display: `grid`,
                                 gridTemplateColumns: `repeat(auto-fill,minmax(206px,1fr))`,
                                 gap: 10
                             },
-                            children: Ve.map( (e, n) => (0,
-                            S.jsx)(ot, {
+                            children: De.map( (e, n) => (0,
+                            C.jsx)(mt, {
                                 s: e,
                                 lang: t,
-                                w: D,
-                                me: O,
-                                feeAfterDrop: qe,
+                                w: k,
+                                me: A,
+                                feeAfterDrop: Ue,
                                 onFeedback: () => y(e.a),
                                 force: r,
-                                push: de
+                                push: ae
                             }, n))
                         })
                     }), (0,
-                    S.jsx)(nt, {
+                    C.jsx)(ut, {
                         lang: t,
-                        title: E.outstanding,
-                        open: te.request,
-                        onToggle: () => et(`request`),
+                        title: D.outstanding,
+                        open: S.request,
+                        onToggle: () => Ge(`request`),
                         reduced: (0,
-                        S.jsx)(rt, {
-                            empty: Ee(O) ? E.planComplete : E.nothingOutstanding,
-                            items: O.pending.map(e => ({
-                                text: k(t, ge[e.oid]),
-                                dot: C.blue
+                        C.jsx)(dt, {
+                            empty: Ee(A) ? D.planComplete : D.nothingOutstanding,
+                            items: A.pending.map(e => ({
+                                text: M(t, ue[e.oid]),
+                                dot: w.blue
                             }))
                         }),
-                        children: O.pending.length ? (0,
-                        S.jsxs)(S.Fragment, {
+                        children: A.pending.length ? (0,
+                        C.jsxs)(C.Fragment, {
                             children: [(0,
-                            S.jsx)(`div`, {
+                            C.jsx)(`div`, {
                                 style: {
                                     display: `flex`,
                                     flexDirection: `column`,
                                     gap: 8
                                 },
-                                children: O.pending.map(e => {
-                                    let n = ge[e.oid];
+                                children: A.pending.map(e => {
+                                    let n = ue[e.oid];
                                     return (0,
-                                    S.jsxs)(`div`, {
+                                    C.jsxs)(`div`, {
                                         style: {
                                             display: `flex`,
                                             justifyContent: `space-between`,
                                             alignItems: `center`,
                                             gap: 10,
-                                            borderLeft: `3px solid ${C.blue}`,
+                                            borderLeft: `3px solid ${w.blue}`,
                                             paddingLeft: 10
                                         },
                                         children: [(0,
-                                        S.jsxs)(`div`, {
+                                        C.jsxs)(`div`, {
                                             style: {
                                                 minWidth: 0
                                             },
                                             children: [(0,
-                                            S.jsx)(`div`, {
+                                            C.jsx)(`div`, {
                                                 style: {
                                                     fontSize: 13,
                                                     fontWeight: 600,
                                                     lineHeight: 1.35
                                                 },
-                                                children: k(t, n)
+                                                children: M(t, n)
                                             }), (0,
-                                            S.jsxs)(`div`, {
+                                            C.jsxs)(`div`, {
                                                 style: {
-                                                    fontSize: 13,
-                                                    color: C.inkSoft
+                                                    fontSize: 11.5,
+                                                    color: w.inkSoft
                                                 },
-                                                children: [n.providerName || E.openEnrol, ` · `, E.reqSince(((D.t - e.at) / ae).toFixed(1))]
+                                                children: [n.providerName || D.openEnrol, ` · `, D.reqSince(((k.t - e.at) / ie).toFixed(1))]
                                             })]
                                         }), (0,
-                                        S.jsx)(`button`, {
+                                        C.jsx)(`button`, {
                                             className: `btn`,
                                             style: {
                                                 padding: `5px 9px`,
-                                                fontSize: 13,
+                                                fontSize: 11.5,
                                                 flexShrink: 0
                                             },
                                             onClick: () => {
-                                                Le(D, n, de),
+                                                Le(k, n, ae),
                                                 r(e => e + 1)
                                             }
                                             ,
-                                            children: E.cancel
+                                            children: D.cancel
                                         })]
                                     }, e.oid)
                                 }
                                 )
                             }), (0,
-                            S.jsxs)(`p`, {
+                            C.jsxs)(`p`, {
                                 style: {
                                     fontSize: 12,
-                                    color: C.inkSoft,
+                                    color: w.inkSoft,
                                     margin: `10px 0 0`
                                 },
-                                children: [E.pendingN(O.pending.length), ` · `, E.multiHint]
+                                children: [D.pendingN(A.pending.length), ` · `, D.multiHint]
                             })]
-                        }) : Ee(O) ? (0,
-                        S.jsx)(`div`, {
+                        }) : Ee(A) ? (0,
+                        C.jsx)(`div`, {
                             style: {
                                 fontSize: 13.5,
-                                color: C.teal
+                                color: w.teal
                             },
-                            children: E.planComplete
+                            children: D.planComplete
                         }) : (0,
-                        S.jsxs)(`div`, {
+                        C.jsxs)(`div`, {
                             style: {
                                 fontSize: 13.5,
-                                color: C.inkSoft
+                                color: w.inkSoft
                             },
-                            children: [E.nothingOutstanding, O.lapses > 0 && (0,
-                            S.jsxs)(`span`, {
+                            children: [D.nothingOutstanding, A.lapses > 0 && (0,
+                            C.jsxs)(`span`, {
                                 style: {
-                                    color: C.rose
+                                    color: w.rose
                                 },
-                                children: [` `, E.expiredEarlier(O.lapses)]
+                                children: [` `, D.expiredEarlier(A.lapses)]
                             })]
                         })
                     })]
                 })
             }), g ? (0,
-            S.jsxs)(`aside`, {
+            C.jsxs)(`aside`, {
                 style: {
                     width: 404,
-                    borderLeft: `1px solid ${C.rule}`,
+                    borderLeft: `1px solid ${w.rule}`,
                     display: `flex`,
                     flexDirection: `column`,
-                    background: C.panel,
+                    background: w.panel,
                     flexShrink: 0
                 },
                 children: [(0,
-                S.jsxs)(`div`, {
+                C.jsxs)(`div`, {
                     style: {
                         padding: `13px 16px 0`
                     },
                     children: [(0,
-                    S.jsxs)(`div`, {
+                    C.jsxs)(`div`, {
                         style: {
                             display: `flex`,
                             justifyContent: `space-between`,
@@ -16668,7 +16986,7 @@ function it({world: e, lang: t, setLang: n}) {
                             gap: 8
                         },
                         children: [(0,
-                        S.jsx)(`h2`, {
+                        C.jsx)(`h2`, {
                             style: {
                                 fontFamily: `'Bricolage Grotesque',sans-serif`,
                                 fontWeight: 700,
@@ -16676,12 +16994,12 @@ function it({world: e, lang: t, setLang: n}) {
                                 letterSpacing: `-0.025em`,
                                 margin: 0
                             },
-                            children: E.worldTitle
+                            children: D.worldTitle
                         }), (0,
-                        S.jsx)(`button`, {
+                        C.jsx)(`button`, {
                             className: `btn`,
                             onClick: () => _(!1),
-                            "aria-label": E.hideWorld,
+                            "aria-label": D.hideWorld,
                             style: {
                                 padding: `5px 9px`,
                                 fontSize: 12
@@ -16689,16 +17007,28 @@ function it({world: e, lang: t, setLang: n}) {
                             children: `✕`
                         })]
                     }), (0,
-                    S.jsx)(`div`, {
+                    C.jsx)(St, {
+                        w: k,
+                        lang: t,
+                        wk: le,
+                        onJump: oe,
+                        onToggle: () => {
+                            k.running = !k.running,
+                            r(e => e + 1)
+                        }
+                        ,
+                        onReplay: se
+                    }), (0,
+                    C.jsx)(`div`, {
                         role: `tablist`,
                         style: {
                             display: `flex`,
                             gap: 16,
                             marginTop: 10,
-                            borderBottom: `1px solid ${C.rule}`
+                            borderBottom: `1px solid ${w.rule}`
                         },
-                        children: [[`browse`, E.tabActs], [`cal`, E.tabCal], [`people`, E.tabPeople]].map( ([e,t]) => (0,
-                        S.jsx)(`button`, {
+                        children: [[`browse`, D.tabActs], [`cal`, D.tabCal], [`people`, D.tabPeople]].map( ([e,t]) => (0,
+                        C.jsx)(`button`, {
                             role: `tab`,
                             "aria-selected": a === e,
                             onClick: () => o(e),
@@ -16708,40 +17038,40 @@ function it({world: e, lang: t, setLang: n}) {
                                 padding: `0 0 8px`,
                                 fontSize: 13,
                                 cursor: `pointer`,
-                                color: a === e ? C.ink : C.inkSoft,
+                                color: a === e ? w.ink : w.inkSoft,
                                 fontWeight: a === e ? 600 : 400,
-                                borderBottom: a === e ? `2px solid ${C.blue}` : `2px solid transparent`
+                                borderBottom: a === e ? `2px solid ${w.blue}` : `2px solid transparent`
                             },
                             children: t
                         }, e))
                     })]
                 }), a === `browse` && (0,
-                S.jsxs)(S.Fragment, {
+                C.jsxs)(C.Fragment, {
                     children: [(0,
-                    S.jsx)(`div`, {
+                    C.jsx)(`div`, {
                         style: {
                             display: `flex`,
                             flexWrap: `wrap`,
                             gap: 5,
                             padding: `11px 16px 9px`
                         },
-                        children: [`all`, ...Object.keys(T)].map(e => (0,
-                        S.jsx)(`button`, {
+                        children: [`all`, ...Object.keys(O)].map(e => (0,
+                        C.jsx)(`button`, {
                             onClick: () => d(e),
                             "aria-pressed": u === e,
                             style: {
                                 padding: `5px 10px`,
                                 borderRadius: 13,
-                                fontSize: 13,
+                                fontSize: 11.5,
                                 cursor: `pointer`,
-                                border: `1px solid ${u === e ? C.blue : C.rule}`,
-                                background: u === e ? C.blue : C.card,
-                                color: u === e ? `#fff` : C.inkSoft
+                                border: `1px solid ${u === e ? w.blue : w.rule}`,
+                                background: u === e ? w.blue : w.card,
+                                color: u === e ? `#fff` : w.inkSoft
                             },
-                            children: e === `all` ? E.everything : xe(t, e)
+                            children: e === `all` ? D.everything : j(t, e)
                         }, e))
                     }), (0,
-                    S.jsx)(`div`, {
+                    C.jsx)(`div`, {
                         style: {
                             flex: 1,
                             overflowY: `auto`,
@@ -16750,29 +17080,29 @@ function it({world: e, lang: t, setLang: n}) {
                             flexDirection: `column`,
                             gap: 8
                         },
-                        children: $e.map( ({a: e, fit: n, room: i, breaches: a}) => (0,
-                        S.jsx)(st, {
+                        children: We.map( ({a: e, fit: n, room: i, breaches: a}) => (0,
+                        C.jsx)(ht, {
                             a: e,
                             lang: t,
-                            w: D,
-                            me: O,
+                            w: k,
+                            me: A,
                             fit: n,
                             room: i,
                             breaches: a,
-                            pv: e.provider ? _e[e.provider] : null,
+                            pv: e.provider ? de[e.provider] : null,
                             pinning: f,
                             setPinning: p,
-                            push: de,
+                            push: ae,
                             force: r
                         }, e.id))
                     })]
                 }), a === `cal` && (0,
-                S.jsx)(ft, {
-                    w: D,
+                C.jsx)(bt, {
+                    w: k,
                     lang: t,
-                    wk: me
+                    wk: le
                 }), a === `people` && (0,
-                S.jsx)(`div`, {
+                C.jsx)(`div`, {
                     style: {
                         flex: 1,
                         overflowY: `auto`,
@@ -16781,88 +17111,88 @@ function it({world: e, lang: t, setLang: n}) {
                         flexDirection: `column`,
                         gap: 8
                     },
-                    children: D.providers.map(e => (0,
-                    S.jsxs)(`article`, {
+                    children: k.providers.map(e => (0,
+                    C.jsxs)(`article`, {
                         className: `card`,
                         style: {
                             padding: `11px 13px`
                         },
                         children: [(0,
-                        S.jsxs)(`div`, {
+                        C.jsxs)(`div`, {
                             style: {
                                 display: `flex`,
                                 justifyContent: `space-between`,
                                 gap: 8
                             },
                             children: [(0,
-                            S.jsx)(`span`, {
+                            C.jsx)(`span`, {
                                 style: {
                                     fontSize: 13,
                                     fontWeight: 600
                                 },
                                 children: e.name
                             }), (0,
-                            S.jsx)(`span`, {
+                            C.jsx)(`span`, {
                                 className: `lbl`,
                                 style: {
                                     flexShrink: 0
                                 },
-                                children: e.type === `person` ? E.supervisor : e.type === `lab` ? E.lab : E.org
+                                children: e.type === `person` ? D.supervisor : e.type === `lab` ? D.lab : D.org
                             })]
                         }), (0,
-                        S.jsx)(`div`, {
+                        C.jsx)(`div`, {
                             style: {
-                                fontSize: 12,
-                                color: C.blue,
+                                fontSize: 11,
+                                color: w.blue,
                                 marginTop: 3
                             },
-                            children: Je(t, e.field)
+                            children: tt(t, e.field)
                         }), (0,
-                        S.jsx)(`p`, {
+                        C.jsx)(`p`, {
                             style: {
                                 fontSize: 12,
-                                color: C.inkSoft,
+                                color: w.inkSoft,
                                 margin: `6px 0 0`,
                                 lineHeight: 1.5
                             },
-                            children: Ye(t, e)
+                            children: nt(t, e)
                         }), (0,
-                        S.jsxs)(`div`, {
+                        C.jsxs)(`div`, {
                             style: {
                                 display: `grid`,
                                 gridTemplateColumns: `74px 1fr 34px`,
                                 gap: 8,
                                 alignItems: `center`,
                                 marginTop: 9,
-                                fontSize: 12,
-                                color: C.inkFaint
+                                fontSize: 11,
+                                color: w.inkFaint
                             },
                             children: [(0,
-                            S.jsx)(`span`, {
-                                children: E.available
+                            C.jsx)(`span`, {
+                                children: D.available
                             }), (0,
-                            S.jsx)(dt, {
+                            C.jsx)(yt, {
                                 v: e.availability,
-                                ink: C.blue
+                                ink: w.blue
                             }), (0,
-                            S.jsxs)(`span`, {
+                            C.jsxs)(`span`, {
                                 className: `mono`,
                                 style: {
-                                    fontSize: 12
+                                    fontSize: 10
                                 },
                                 children: [Math.round(e.availability * 100), `%`]
                             }), (0,
-                            S.jsx)(`span`, {
-                                children: E.replying
+                            C.jsx)(`span`, {
+                                children: D.replying
                             }), (0,
-                            S.jsx)(dt, {
+                            C.jsx)(yt, {
                                 v: e.activity,
-                                ink: e.activity < .4 ? C.rose : C.teal
+                                ink: e.activity < .4 ? w.rose : w.teal
                             }), (0,
-                            S.jsxs)(`span`, {
+                            C.jsxs)(`span`, {
                                 className: `mono`,
                                 style: {
-                                    fontSize: 12
+                                    fontSize: 10
                                 },
                                 children: [Math.round(e.activity * 100), `%`]
                             })]
@@ -16870,7 +17200,7 @@ function it({world: e, lang: t, setLang: n}) {
                     }, e.id))
                 })]
             }) : (0,
-            S.jsxs)(`button`, {
+            C.jsxs)(`button`, {
                 className: `btn`,
                 onClick: () => _(!0),
                 style: {
@@ -16879,16 +17209,31 @@ function it({world: e, lang: t, setLang: n}) {
                     borderTop: `none`,
                     borderBottom: `none`,
                     borderRight: `none`,
-                    borderLeft: `1px solid ${C.rule}`,
-                    background: C.panel,
+                    borderLeft: `1px solid ${w.rule}`,
+                    background: w.panel,
                     writingMode: `vertical-rl`,
                     padding: `16px 0`,
-                    fontSize: 14
+                    fontSize: 12.5,
+                    display: `flex`,
+                    alignItems: `center`,
+                    justifyContent: `center`,
+                    gap: 12
                 },
-                children: [E.showWorld, ` ‹`]
+                children: [(0,
+                C.jsxs)(`span`, {
+                    children: [D.showWorld, ` ‹`]
+                }), (0,
+                C.jsxs)(`span`, {
+                    className: `mono`,
+                    style: {
+                        fontSize: 11,
+                        color: k.running ? w.inkSoft : w.amber
+                    },
+                    children: [D.week, ` `, le, !k.running && !k.finished ? ` · ${D.paused}` : ``]
+                })]
             })]
         }), b && (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             role: `status`,
             "aria-live": `polite`,
             style: {
@@ -16896,11 +17241,11 @@ function it({world: e, lang: t, setLang: n}) {
                 left: 18,
                 bottom: 18,
                 maxWidth: 400,
-                background: C.ink,
+                background: w.ink,
                 color: `#fff`,
                 padding: `11px 15px`,
                 borderRadius: 6,
-                fontSize: 14,
+                fontSize: 12.5,
                 lineHeight: 1.5,
                 boxShadow: `0 4px 16px rgba(0,0,0,.18)`,
                 display: `flex`,
@@ -16908,12 +17253,12 @@ function it({world: e, lang: t, setLang: n}) {
                 alignItems: `flex-start`
             },
             children: [(0,
-            S.jsx)(`span`, {
-                children: b.fn(E, t)
+            C.jsx)(`span`, {
+                children: b.fn(D, t)
             }), (0,
-            S.jsx)(`button`, {
+            C.jsx)(`button`, {
                 onClick: () => x(null),
-                "aria-label": E.close,
+                "aria-label": D.close,
                 style: {
                     border: `none`,
                     background: `none`,
@@ -16927,43 +17272,43 @@ function it({world: e, lang: t, setLang: n}) {
                 children: `✕`
             })]
         }), v && (0,
-        S.jsxs)(at, {
+        C.jsxs)(pt, {
             onClose: () => y(null),
             children: [(0,
-            S.jsx)(`h2`, {
+            C.jsx)(`h2`, {
                 style: {
                     fontFamily: `'Bricolage Grotesque',sans-serif`,
                     fontWeight: 700,
                     fontSize: 19,
                     margin: 0
                 },
-                children: E.fbTitle
+                children: D.fbTitle
             }), (0,
-            S.jsx)(`p`, {
+            C.jsx)(`p`, {
                 style: {
                     fontSize: 13,
-                    color: C.inkSoft,
+                    color: w.inkSoft,
                     margin: `5px 0 15px`
                 },
-                children: k(t, v)
+                children: M(t, v)
             }), (0,
-            S.jsx)(`div`, {
+            C.jsx)(`div`, {
                 style: {
                     display: `flex`,
                     gap: 8,
                     flexWrap: `wrap`
                 },
-                children: [[`good`, E.fbGood], [`meh`, E.fbMeh], [`bad`, E.fbBad]].map( ([e,t]) => {
-                    let n = O.feedback[v.id]?.verdict === e;
+                children: [[`good`, D.fbGood], [`meh`, D.fbMeh], [`bad`, D.fbBad]].map( ([e,t]) => {
+                    let n = A.feedback[v.id]?.verdict === e;
                     return (0,
-                    S.jsx)(`button`, {
+                    C.jsx)(`button`, {
                         className: n ? `btn btn-primary` : `btn`,
                         style: {
                             flex: 1,
                             padding: `11px 8px`
                         },
                         onClick: () => {
-                            Fe(D, v, e, O.feedback[v.id]?.heavy),
+                            Fe(k, v, e, A.feedback[v.id]?.heavy),
                             r(e => e + 1)
                         }
                         ,
@@ -16972,34 +17317,34 @@ function it({world: e, lang: t, setLang: n}) {
                 }
                 )
             }), (0,
-            S.jsxs)(`label`, {
+            C.jsxs)(`label`, {
                 style: {
                     display: `flex`,
                     alignItems: `center`,
                     gap: 9,
                     marginTop: 14,
-                    fontSize: 14,
+                    fontSize: 12.5,
                     cursor: `pointer`
                 },
                 children: [(0,
-                S.jsx)(`input`, {
+                C.jsx)(`input`, {
                     type: `checkbox`,
-                    checked: !!O.feedback[v.id]?.heavy,
+                    checked: !!A.feedback[v.id]?.heavy,
                     onChange: e => {
-                        Fe(D, v, O.feedback[v.id]?.verdict || `meh`, e.target.checked),
+                        Fe(k, v, A.feedback[v.id]?.verdict || `meh`, e.target.checked),
                         r(e => e + 1)
                     }
-                }), E.fbHeavy]
-            }), O.feedback[v.id] && (0,
-            S.jsx)(`p`, {
+                }), D.fbHeavy]
+            }), A.feedback[v.id] && (0,
+            C.jsx)(`p`, {
                 style: {
                     fontSize: 12,
-                    color: C.teal,
+                    color: w.teal,
                     margin: `12px 0 0`
                 },
-                children: E.fbSaved
+                children: D.fbSaved
             }), (0,
-            S.jsx)(`button`, {
+            C.jsx)(`button`, {
                 className: `btn btn-primary`,
                 style: {
                     width: `100%`,
@@ -17007,14 +17352,14 @@ function it({world: e, lang: t, setLang: n}) {
                     padding: 11
                 },
                 onClick: () => y(null),
-                children: E.close
+                children: D.close
             })]
         }), m && (0,
-        S.jsxs)(at, {
+        C.jsxs)(pt, {
             onClose: () => h(!1),
             wide: !0,
             children: [(0,
-            S.jsx)(`h2`, {
+            C.jsx)(`h2`, {
                 style: {
                     fontFamily: `'Bricolage Grotesque',sans-serif`,
                     fontWeight: 700,
@@ -17022,31 +17367,133 @@ function it({world: e, lang: t, setLang: n}) {
                     letterSpacing: `-0.02em`,
                     margin: `0 0 16px`
                 },
-                children: E.setupTitle
+                children: D.setupTitle
             }), (0,
-            S.jsx)(Qe, {
+            C.jsxs)(`section`, {
+                className: `card`,
+                style: {
+                    padding: 16,
+                    marginBottom: 12,
+                    background: w.paper
+                },
+                children: [(0,
+                C.jsx)(`div`, {
+                    style: {
+                        fontSize: 14,
+                        fontWeight: 600
+                    },
+                    children: D.importSection
+                }), (0,
+                C.jsx)(`p`, {
+                    style: {
+                        fontSize: 12,
+                        color: w.inkSoft,
+                        margin: `4px 0 12px`,
+                        lineHeight: 1.5
+                    },
+                    children: D.importHint
+                }), (0,
+                C.jsxs)(`div`, {
+                    style: {
+                        display: `flex`,
+                        gap: 8,
+                        flexWrap: `wrap`
+                    },
+                    children: [(0,
+                    C.jsx)(`input`, {
+                        ref: ne,
+                        type: `file`,
+                        accept: `.csv,.txt,.tsv,text/plain`,
+                        className: `sr`,
+                        "aria-label": D.importBtnLong,
+                        onChange: e => {
+                            let t = e.target.files && e.target.files[0];
+                            if (!t)
+                                return;
+                            let n = new FileReader;
+                            n.onload = () => {
+                                let e = je(String(n.result || ``));
+                                if (e.length) {
+                                    A.transcript = e;
+                                    let t = e.reduce( (e, t) => e + t.credits, 0);
+                                    ae(`import`, n => n.importedOK(e.length, t))
+                                } else
+                                    ae(`import`, e => e.importedBad);
+                                r(e => e + 1)
+                            }
+                            ,
+                            n.readAsText(t),
+                            e.target.value = ``
+                        }
+                    }), (0,
+                    C.jsx)(`input`, {
+                        ref: re,
+                        type: `file`,
+                        accept: `.csv,.txt,.tsv,text/plain`,
+                        className: `sr`,
+                        "aria-label": D.importCal,
+                        onChange: e => {
+                            let t = e.target.files && e.target.files[0];
+                            if (!t)
+                                return;
+                            let n = new FileReader;
+                            n.onload = () => {
+                                let e = me(String(n.result || ``));
+                                e.length ? (k.calendar = e,
+                                k.calSeen = {},
+                                k.termStart = new Date(e[0].date + `T00:00:00`),
+                                ae(`import`, t => t.calImported(e.length))) : ae(`import`, e => e.calBad),
+                                r(e => e + 1)
+                            }
+                            ,
+                            n.readAsText(t),
+                            e.target.value = ``
+                        }
+                    }), (0,
+                    C.jsxs)(`button`, {
+                        className: `btn`,
+                        onClick: () => ne.current?.click(),
+                        title: D.importHint,
+                        children: [`⭱ `, D.importBtn]
+                    }), (0,
+                    C.jsxs)(`button`, {
+                        className: `btn`,
+                        onClick: () => re.current?.click(),
+                        children: [`⭱ `, D.importCal]
+                    })]
+                }), (0,
+                C.jsxs)(`div`, {
+                    style: {
+                        fontSize: 11.5,
+                        color: w.inkFaint,
+                        marginTop: 9
+                    },
+                    children: [A.transcript.length ? D.coursesN(A.transcript.length) : D.noTranscript, ` · `, D.calLoaded(k.calendar.length)]
+                })]
+            }), (0,
+            C.jsx)(ot, {
                 embedded: !0,
                 lang: t,
                 setLang: n,
                 initial: {
-                    interests: O.tags,
+                    interests: A.tags,
                     needs: {
-                        courses: O.needCourses,
-                        supervised: O.needSup,
-                        activities: O.needAct,
-                        programCredits: O.programCredits
+                        courses: A.needCourses,
+                        supervised: A.needSup,
+                        activities: A.needAct,
+                        programCredits: A.programCredits
                     },
-                    profile: O.profile
+                    profile: A.profile
                 },
                 onCancel: () => h(!1),
                 onSubmit: e => {
-                    O.tags = e.interests,
-                    O.needCourses = e.needs.courses,
-                    O.needSup = e.needs.supervised,
-                    O.needAct = e.needs.activities,
-                    O.programCredits = e.needs.programCredits,
-                    O.profile = e.profile,
-                    D.terms[0].req = {
+                    A.tags = e.interests,
+                    A.needCourses = e.needs.courses,
+                    A.needSup = e.needs.supervised,
+                    A.needAct = e.needs.activities,
+                    A.programCredits = e.needs.programCredits,
+                    A.profile = e.profile,
+                    k.terms[0].req = {
                         ...e.needs
                     },
                     h(!1),
@@ -17056,8 +17503,8 @@ function it({world: e, lang: t, setLang: n}) {
         })]
     })
 }
-var at = ({children: e, onClose: t, wide: n}) => (0,
-S.jsx)(`div`, {
+var pt = ({children: e, onClose: t, wide: n}) => (0,
+C.jsx)(`div`, {
     style: {
         position: `fixed`,
         inset: 0,
@@ -17073,7 +17520,7 @@ S.jsx)(`div`, {
     role: `dialog`,
     "aria-modal": `true`,
     children: (0,
-    S.jsx)(`div`, {
+    C.jsx)(`div`, {
         className: `card`,
         style: {
             padding: 24,
@@ -17086,13 +17533,13 @@ S.jsx)(`div`, {
         children: e
     })
 });
-function ot({s: e, lang: t, w: n, me: r, feeAfterDrop: i, onFeedback: a, force: o, push: s}) {
-    let c = ye(t)
-      , l = e.state === `confirmed` ? C.teal : e.state === `held` ? C.amber : C.rule
+function mt({s: e, lang: t, w: n, me: r, feeAfterDrop: i, onFeedback: a, force: o, push: s}) {
+    let c = ve(t)
+      , l = e.state === `confirmed` ? w.teal : e.state === `held` ? w.amber : w.rule
       , u = e.a && r.feedback[e.a.id];
     return e.a,
     (0,
-    S.jsxs)(`div`, {
+    C.jsxs)(`div`, {
         className: `card`,
         style: {
             borderLeft: `3px solid ${l}`,
@@ -17101,25 +17548,25 @@ function ot({s: e, lang: t, w: n, me: r, feeAfterDrop: i, onFeedback: a, force: 
             display: `flex`,
             flexDirection: `column`,
             gap: 4,
-            background: e.state === `empty` ? `transparent` : C.card,
+            background: e.state === `empty` ? `transparent` : w.card,
             borderStyle: e.state === `empty` ? `dashed` : `solid`
         },
         children: [(0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 display: `flex`,
                 justifyContent: `space-between`,
                 gap: 6
             },
             children: [(0,
-            S.jsx)(`span`, {
+            C.jsx)(`span`, {
                 className: `lbl`,
                 style: {
-                    color: e.accent ? C.plum : C.inkSoft
+                    color: e.accent ? w.plum : w.inkSoft
                 },
                 children: e.label
             }), e.a ? (0,
-            S.jsx)(`button`, {
+            C.jsx)(`button`, {
                 onClick: () => {
                     Le(n, e.a, s) && o(e => e + 1)
                 }
@@ -17130,14 +17577,14 @@ function ot({s: e, lang: t, w: n, me: r, feeAfterDrop: i, onFeedback: a, force: 
                     border: `none`,
                     background: `none`,
                     cursor: `pointer`,
-                    color: i ? C.rose : C.inkFaint,
+                    color: i ? w.rose : w.inkFaint,
                     fontSize: 14,
                     lineHeight: 1,
                     padding: 0
                 },
                 children: `✕`
             }) : e.group === `course` ? (0,
-            S.jsx)(`button`, {
+            C.jsx)(`button`, {
                 onClick: () => {
                     Re(n),
                     o(e => e + 1)
@@ -17149,7 +17596,7 @@ function ot({s: e, lang: t, w: n, me: r, feeAfterDrop: i, onFeedback: a, force: 
                     border: `none`,
                     background: `none`,
                     cursor: `pointer`,
-                    color: C.inkFaint,
+                    color: w.inkFaint,
                     fontSize: 13,
                     lineHeight: 1,
                     padding: 0
@@ -17157,28 +17604,28 @@ function ot({s: e, lang: t, w: n, me: r, feeAfterDrop: i, onFeedback: a, force: 
                 children: `−`
             }) : null]
         }), (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
                 fontSize: 13,
                 fontWeight: e.a ? 600 : 400,
-                color: e.a ? C.ink : C.inkFaint,
+                color: e.a ? w.ink : w.inkFaint,
                 lineHeight: 1.35
             },
-            children: e.a ? k(t, e.a) : c.nothingYet
+            children: e.a ? M(t, e.a) : c.nothingYet
         }), e.a && (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
-                fontSize: 12,
-                color: C.blue
+                fontSize: 11,
+                color: w.blue
             },
-            children: Je(t, e.a.field)
+            children: tt(t, e.a.field)
         }), (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
                 flex: 1
             }
         }), e.a && (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 display: `flex`,
                 justifyContent: `space-between`,
@@ -17186,112 +17633,112 @@ function ot({s: e, lang: t, w: n, me: r, feeAfterDrop: i, onFeedback: a, force: 
                 gap: 6
             },
             children: [(0,
-            S.jsx)(`span`, {
+            C.jsx)(`span`, {
                 style: {
-                    fontSize: 12,
+                    fontSize: 11,
                     color: l
                 },
                 children: e.state === `confirmed` ? c.confirmed : c.heldOffer
             }), (0,
-            S.jsxs)(`button`, {
+            C.jsxs)(`button`, {
                 className: `btn`,
                 onClick: a,
                 style: {
                     padding: `3px 8px`,
-                    fontSize: 12
+                    fontSize: 11
                 },
                 children: [u ? u.verdict === `good` ? `★` : u.verdict === `bad` ? `☆` : `•` : `☆`, ` `, c.fbTitle]
             })]
         }), i && e.state === `confirmed` && (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
-                fontSize: 12,
-                color: C.rose
+                fontSize: 10.5,
+                color: w.rose
             },
             children: c.dropFeeWarn
         })]
     })
 }
-function st({a: e, lang: t, w: n, me: r, fit: i, room: a, breaches: o, pv: s, pinning: c, setPinning: l, push: u, force: d}) {
-    let f = ye(t);
+function ht({a: e, lang: t, w: n, me: r, fit: i, room: a, breaches: o, pv: s, pinning: c, setPinning: l, push: u, force: d}) {
+    let f = ve(t);
     return (0,
-    S.jsxs)(`article`, {
+    C.jsxs)(`article`, {
         className: `card`,
         style: {
             padding: `11px 13px`,
-            borderLeft: o.length ? `3px solid ${C.amber}` : `3px solid transparent`
+            borderLeft: o.length ? `3px solid ${w.amber}` : `3px solid transparent`
         },
         children: [(0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 display: `flex`,
                 justifyContent: `space-between`,
                 gap: 8
             },
             children: [(0,
-            S.jsx)(`span`, {
+            C.jsx)(`span`, {
                 style: {
-                    fontSize: 12,
+                    fontSize: 10,
                     fontWeight: 700,
                     letterSpacing: `.07em`,
                     textTransform: `uppercase`,
-                    color: T[e.kind].ink
+                    color: O[e.kind].ink
                 },
-                children: xe(t, e.kind)
+                children: j(t, e.kind)
             }), (0,
-            S.jsx)(`span`, {
+            C.jsx)(`span`, {
                 className: `mono`,
                 style: {
-                    fontSize: 12,
-                    color: a <= 0 ? C.rose : a <= 2 ? C.amber : C.inkFaint
+                    fontSize: 10.5,
+                    color: a <= 0 ? w.rose : a <= 2 ? w.amber : w.inkFaint
                 },
                 children: a <= 0 ? f.full : f.left(a)
             })]
         }), (0,
-        S.jsx)(`h3`, {
+        C.jsx)(`h3`, {
             style: {
                 fontSize: 13.5,
                 fontWeight: 600,
                 margin: `4px 0 0`,
                 lineHeight: 1.3
             },
-            children: k(t, e)
+            children: M(t, e)
         }), (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
-                fontSize: 12,
-                color: C.blue,
+                fontSize: 11,
+                color: w.blue,
                 marginTop: 3
             },
-            children: Je(t, e.field)
+            children: tt(t, e.field)
         }), (0,
-        S.jsxs)(`p`, {
+        C.jsxs)(`p`, {
             style: {
-                fontSize: 13,
-                color: C.inkSoft,
+                fontSize: 11.5,
+                color: w.inkSoft,
                 margin: `4px 0 0`,
                 lineHeight: 1.45
             },
-            children: [s ? s.name : f.openEnrol, ` · `, A(t, e)]
+            children: [s ? s.name : f.openEnrol, ` · `, be(t, e)]
         }), (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             className: `mono`,
             style: {
-                fontSize: 12,
-                color: C.inkFaint,
+                fontSize: 10.5,
+                color: w.inkFaint,
                 marginTop: 4
             },
-            children: [T[e.kind].credits, ` `, f.credits, ` · `, T[e.kind].hours, ` `, f.hours]
+            children: [O[e.kind].credits, ` `, f.credits, ` · `, O[e.kind].hours, ` `, f.hours]
         }), o.map( (e, t) => (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
-                fontSize: 12,
-                color: C.amber,
+                fontSize: 11,
+                color: w.amber,
                 marginTop: 4
             },
             children: [`⚠ `, e]
         }, t)), (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 display: `flex`,
                 justifyContent: `space-between`,
@@ -17301,91 +17748,93 @@ function st({a: e, lang: t, w: n, me: r, fit: i, room: a, breaches: o, pv: s, pi
                 flexWrap: `wrap`
             },
             children: [(0,
-            S.jsx)(`span`, {
+            C.jsx)(`span`, {
                 style: {
-                    fontSize: 12,
-                    color: i >= 1 ? C.teal : i >= .75 ? C.inkSoft : C.inkFaint
+                    fontSize: 11,
+                    color: i >= 1 ? w.teal : i >= .75 ? w.inkSoft : w.inkFaint
                 },
-                children: i >= 1 ? f.matchesMain : i >= .75 ? f.matchesField(be(t, e.field)) : f.outsideInterests
+                children: i >= 1 ? f.matchesMain : i >= .75 ? f.matchesField(ye(t, e.field)) : f.outsideInterests
             }), (0,
-            S.jsxs)(`div`, {
+            C.jsxs)(`div`, {
                 style: {
                     display: `flex`,
                     gap: 6
                 },
                 children: [(0,
-                S.jsxs)(`button`, {
+                C.jsxs)(`button`, {
                     className: `btn`,
                     style: {
                         padding: `6px 10px`,
-                        fontSize: 13
+                        fontSize: 11.5
                     },
                     onClick: () => l(c === e.id ? null : e.id),
                     "aria-expanded": c === e.id,
                     children: [f.later, ` ▾`]
                 }), ( () => {
                     let t = r.pending.some(t => t.oid === e.id)
-                      , i = Ke(n, e)
-                      , o = !i && !t && a > 0 && !We(n, e);
+                      , i = qe(n, e)
+                      , o = !i && !t && a > 0 && !Ge(n, e);
                     return (0,
-                    S.jsx)(`button`, {
+                    C.jsx)(`button`, {
                         className: i ? `btn btn-primary` : `btn`,
                         disabled: !i,
                         title: o ? f.capReached : void 0,
                         onClick: () => {
-                            qe(n, e, u),
+                            Je(n, e, u),
                             d(e => e + 1)
                         }
                         ,
-                        children: t ? `✓ ${f.requested}` : T[e.kind].approval === `open` ? f.join : f.request
+                        children: t ? `✓ ${f.requested}` : O[e.kind].approval === `open` ? f.join : f.request
                     })
                 }
                 )()]
             })]
         }), c === e.id && (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 marginTop: 9,
                 paddingTop: 9,
-                borderTop: `1px solid ${C.ruleSoft}`,
+                borderTop: `1px solid ${w.ruleSoft}`,
                 display: `flex`,
                 flexWrap: `wrap`,
                 gap: 6,
                 alignItems: `center`
             },
             children: [(0,
-            S.jsx)(`span`, {
+            C.jsx)(`span`, {
                 style: {
-                    fontSize: 13,
-                    color: C.inkSoft
+                    fontSize: 11.5,
+                    color: w.inkSoft
                 },
                 children: f.planFor
             }), n.terms.filter(e => !e.live).map(n => (0,
-            S.jsx)(`button`, {
+            C.jsx)(`button`, {
                 className: `btn`,
                 style: {
                     padding: `5px 10px`,
-                    fontSize: 13
+                    fontSize: 11.5
                 },
                 onClick: () => {
                     n.intents.push({
-                        id: ve(),
+                        id: _e(),
                         titleKey: e.titleKey,
                         kind: e.kind,
                         field: e.field,
-                        providerName: e.providerName
+                        providerName: e.providerName,
+                        code: e.code,
+                        name: e.name
                     }),
                     l(null),
-                    u(`plan`, (t, r) => t.feed.plan(k(r, e), Ce(r, n.id))),
+                    u(`plan`, (t, r) => t.feed.plan(M(r, e), Se(r, n.id))),
                     d(e => e + 1)
                 }
                 ,
-                children: Ce(t, n.id)
+                children: Se(t, n.id)
             }, n.id))]
         })]
     })
 }
-function ct({S: e, credits: t, maxCredits: n, hours: r, maxHours: i, tally: a}) {
+function gt({S: e, credits: t, maxCredits: n, hours: r, maxHours: i, tally: a}) {
     let o = [{
         label: e.keyTermCredits,
         big: t,
@@ -17403,23 +17852,23 @@ function ct({S: e, credits: t, maxCredits: n, hours: r, maxHours: i, tally: a}) 
         bad: r > i
     }];
     return (0,
-    S.jsx)(`div`, {
+    C.jsx)(`div`, {
         style: {
             display: `grid`,
             gridTemplateColumns: `repeat(auto-fit,minmax(164px,1fr))`,
             gap: 10
         },
         children: o.map(e => (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 padding: `4px 2px`
             },
             children: [(0,
-            S.jsx)(`div`, {
+            C.jsx)(`div`, {
                 className: `lbl`,
                 children: e.label
             }), (0,
-            S.jsxs)(`div`, {
+            C.jsxs)(`div`, {
                 style: {
                     display: `flex`,
                     alignItems: `baseline`,
@@ -17427,21 +17876,21 @@ function ct({S: e, credits: t, maxCredits: n, hours: r, maxHours: i, tally: a}) 
                     marginTop: 5
                 },
                 children: [(0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     className: `mono`,
                     style: {
                         fontSize: 38,
                         lineHeight: 1,
                         fontWeight: 500,
-                        color: e.bad ? C.rose : C.ink
+                        color: e.bad ? w.rose : w.ink
                     },
                     children: e.big
                 }), (0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     className: `mono`,
                     style: {
                         fontSize: 13,
-                        color: C.inkFaint
+                        color: w.inkFaint
                     },
                     children: e.small
                 })]
@@ -17449,32 +17898,32 @@ function ct({S: e, credits: t, maxCredits: n, hours: r, maxHours: i, tally: a}) 
         }, e.label))
     })
 }
-function lt({w: e, lang: t, tally: n}) {
-    let r = ye(t)
+function _t({w: e, lang: t, tally: n}) {
+    let r = ve(t)
       , i = e.me
-      , a = [[n.acquired, C.teal, r.acquired], [n.inProgress, C.blue, r.inProgressCr], [n.planned, C.plum, r.plannedCr], [n.remaining, C.rule, r.remaining]];
+      , a = [[n.acquired, w.teal, r.acquired], [n.inProgress, w.blue, r.inProgressCr], [n.planned, w.plum, r.plannedCr], [n.remaining, w.rule, r.remaining]];
     return (0,
-    S.jsxs)(S.Fragment, {
+    C.jsxs)(C.Fragment, {
         children: [(0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
                 display: `flex`,
                 height: 12,
                 borderRadius: 4,
                 overflow: `hidden`,
-                background: C.paper
+                background: w.paper
             },
             role: `img`,
             "aria-label": `${n.acquired + n.inProgress + n.planned} / ${n.target} ${r.credits}`,
             children: a.map( ([e,t], r) => e > 0 && (0,
-            S.jsx)(`div`, {
+            C.jsx)(`div`, {
                 style: {
                     width: `${e / n.target * 100}%`,
                     background: t
                 }
             }, r))
         }), (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
                 display: `flex`,
                 flexWrap: `wrap`,
@@ -17482,16 +17931,16 @@ function lt({w: e, lang: t, tally: n}) {
                 marginTop: 9
             },
             children: a.map( ([e,t,n], r) => (0,
-            S.jsxs)(`span`, {
+            C.jsxs)(`span`, {
                 style: {
-                    fontSize: 13,
-                    color: C.inkSoft,
+                    fontSize: 11.5,
+                    color: w.inkSoft,
                     display: `flex`,
                     alignItems: `center`,
                     gap: 6
                 },
                 children: [(0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     style: {
                         width: 9,
                         height: 9,
@@ -17499,40 +17948,40 @@ function lt({w: e, lang: t, tally: n}) {
                         background: t
                     }
                 }), n, ` `, (0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     className: `mono`,
                     children: e
                 })]
             }, r))
         }), (0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             style: {
                 marginTop: 12,
                 paddingTop: 11,
-                borderTop: `1px solid ${C.ruleSoft}`
+                borderTop: `1px solid ${w.ruleSoft}`
             },
             children: [(0,
-            S.jsxs)(`div`, {
+            C.jsxs)(`div`, {
                 style: {
                     display: `flex`,
                     justifyContent: `space-between`,
                     alignItems: `center`
                 },
                 children: [(0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     className: `lbl`,
                     children: r.transcript
                 }), (0,
-                S.jsx)(`span`, {
+                C.jsx)(`span`, {
                     className: `mono`,
                     style: {
-                        fontSize: 12,
-                        color: C.inkFaint
+                        fontSize: 11,
+                        color: w.inkFaint
                     },
                     children: i.transcript.length ? r.coursesN(i.transcript.length) : r.noTranscript
                 })]
             }), i.transcript.length > 0 ? (0,
-            S.jsxs)(`div`, {
+            C.jsxs)(`div`, {
                 style: {
                     display: `flex`,
                     flexWrap: `wrap`,
@@ -17540,31 +17989,31 @@ function lt({w: e, lang: t, tally: n}) {
                     marginTop: 8
                 },
                 children: [i.transcript.slice(0, 16).map( (e, t) => (0,
-                S.jsxs)(`span`, {
+                C.jsxs)(`span`, {
                     className: `mono`,
                     style: {
-                        fontSize: 12,
+                        fontSize: 10.5,
                         padding: `3px 8px`,
                         borderRadius: 3,
-                        border: `1px solid ${C.ruleSoft}`,
-                        color: C.inkSoft
+                        border: `1px solid ${w.ruleSoft}`,
+                        color: w.inkSoft
                     },
                     title: `${e.title} · ${e.credits} ${r.credits}${e.grade ? ` · ${e.grade}` : ``}`,
                     children: [e.code, e.grade ? ` ${e.grade}` : ``]
                 }, t)), i.transcript.length > 16 && (0,
-                S.jsxs)(`span`, {
+                C.jsxs)(`span`, {
                     className: `mono`,
                     style: {
-                        fontSize: 12,
-                        color: C.inkFaint
+                        fontSize: 10.5,
+                        color: w.inkFaint
                     },
                     children: [`+`, i.transcript.length - 16]
                 })]
             }) : (0,
-            S.jsx)(`p`, {
+            C.jsx)(`p`, {
                 style: {
-                    fontSize: 13,
-                    color: C.inkFaint,
+                    fontSize: 11.5,
+                    color: w.inkFaint,
                     margin: `6px 0 0`
                 },
                 children: r.importHint
@@ -17572,36 +18021,36 @@ function lt({w: e, lang: t, tally: n}) {
         })]
     })
 }
-function ut({rules: e, lang: t, open: n, onToggle: r}) {
-    let i = ye(t)
+function vt({rules: e, lang: t, open: n, onToggle: r}) {
+    let i = ve(t)
       , a = e.some(e => e.status === `bad`) ? `bad` : e.some(e => e.status === `warn`) ? `warn` : `ok`
       , o = {
-        ok: C.teal,
-        warn: C.amber,
-        bad: C.rose
+        ok: w.teal,
+        warn: w.amber,
+        bad: w.rose
     }[a]
       , s = e.filter(e => e.status === `ok`).length;
     return (0,
-    S.jsx)(nt, {
+    C.jsx)(ut, {
         lang: t,
         title: i.alerts,
         open: n,
         onToggle: r,
         tone: o,
         reduced: (0,
-        S.jsx)(rt, {
+        C.jsx)(dt, {
             items: [{
                 text: `${s}/${e.length} ${i.ruleOK}`,
                 dot: o,
-                ink: C.ink
+                ink: w.ink
             }].concat(e.filter(e => e.status !== `ok`).map(e => ({
                 text: `${e.label} — ${e.detail}`,
-                dot: e.status === `bad` ? C.rose : C.amber,
-                ink: e.status === `bad` ? C.rose : C.ink
+                dot: e.status === `bad` ? w.rose : w.amber,
+                ink: e.status === `bad` ? w.rose : w.ink
             })))
         }),
         children: (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
                 display: `grid`,
                 gridTemplateColumns: `repeat(auto-fill,minmax(244px,1fr))`,
@@ -17609,9 +18058,9 @@ function ut({rules: e, lang: t, open: n, onToggle: r}) {
             },
             children: e.map(e => {
                 let t = {
-                    ok: C.teal,
-                    warn: C.amber,
-                    bad: C.rose
+                    ok: w.teal,
+                    warn: w.amber,
+                    bad: w.rose
                 }[e.status]
                   , n = {
                     ok: `✓`,
@@ -17619,23 +18068,23 @@ function ut({rules: e, lang: t, open: n, onToggle: r}) {
                     bad: `!`
                 }[e.status];
                 return (0,
-                S.jsxs)(`div`, {
+                C.jsxs)(`div`, {
                     style: {
                         display: `flex`,
                         gap: 9,
                         alignItems: `flex-start`
                     },
                     children: [(0,
-                    S.jsx)(`span`, {
+                    C.jsx)(`span`, {
                         "aria-hidden": `true`,
                         style: {
                             width: 17,
                             height: 17,
                             borderRadius: 3,
-                            background: e.status === `ok` ? C.teal : `transparent`,
+                            background: e.status === `ok` ? w.teal : `transparent`,
                             border: `1px solid ${t}`,
                             color: e.status === `ok` ? `#fff` : t,
-                            fontSize: 12,
+                            fontSize: 10.5,
                             lineHeight: `15px`,
                             textAlign: `center`,
                             flexShrink: 0,
@@ -17643,24 +18092,24 @@ function ut({rules: e, lang: t, open: n, onToggle: r}) {
                         },
                         children: n
                     }), (0,
-                    S.jsxs)(`div`, {
+                    C.jsxs)(`div`, {
                         style: {
                             minWidth: 0
                         },
                         children: [(0,
-                        S.jsx)(`div`, {
+                        C.jsx)(`div`, {
                             style: {
                                 fontSize: 12,
                                 lineHeight: 1.4,
-                                color: e.status === `bad` ? C.rose : C.ink
+                                color: e.status === `bad` ? w.rose : w.ink
                             },
                             children: e.label
                         }), (0,
-                        S.jsx)(`div`, {
+                        C.jsx)(`div`, {
                             className: `mono`,
                             style: {
-                                fontSize: 12,
-                                color: C.inkFaint
+                                fontSize: 10.5,
+                                color: w.inkFaint
                             },
                             children: e.detail
                         })]
@@ -17671,61 +18120,61 @@ function ut({rules: e, lang: t, open: n, onToggle: r}) {
         })
     })
 }
-var dt = ({v: e, ink: t}) => (0,
-S.jsx)(`div`, {
+var yt = ({v: e, ink: t}) => (0,
+C.jsx)(`div`, {
     style: {
         height: 6,
-        background: C.paper,
+        background: w.paper,
         borderRadius: 3,
         overflow: `hidden`
     },
     children: (0,
-    S.jsx)(`div`, {
+    C.jsx)(`div`, {
         style: {
-            width: `${ue(e, 0, 1) * 100}%`,
+            width: `${ce(e, 0, 1) * 100}%`,
             height: `100%`,
             background: t,
             borderRadius: 3
         }
     })
 });
-function ft({w: e, lang: t, wk: n}) {
-    let r = ye(t);
+function bt({w: e, lang: t, wk: n}) {
+    let r = ve(t);
     return (0,
-    S.jsxs)(`div`, {
+    C.jsxs)(`div`, {
         style: {
             flex: 1,
             overflowY: `auto`,
             padding: `13px 16px 16px`
         },
         children: [(0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             className: `lbl`,
             style: {
                 marginBottom: 10
             },
             children: r.calTitle
         }), (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
                 display: `flex`,
                 flexDirection: `column`,
                 gap: 8
             },
             children: e.calendar.map(i => {
-                let a = fe(i.date, e.termStart)
+                let a = le(i.date, e.termStart)
                   , o = a < n ? `past` : a === n ? `today` : `upcoming`;
                 return (0,
-                S.jsxs)(`article`, {
+                C.jsxs)(`article`, {
                     className: `card`,
                     style: {
                         padding: `10px 12px`,
-                        borderLeft: `3px solid ${de[i.type]}`,
+                        borderLeft: `3px solid ${A[i.type]}`,
                         opacity: o === `past` ? .6 : 1,
-                        boxShadow: o === `today` ? `0 0 0 1.5px ${C.ink}` : `none`
+                        boxShadow: o === `today` ? `0 0 0 1.5px ${w.ink}` : `none`
                     },
                     children: [(0,
-                    S.jsxs)(`div`, {
+                    C.jsxs)(`div`, {
                         style: {
                             display: `flex`,
                             justifyContent: `space-between`,
@@ -17733,51 +18182,51 @@ function ft({w: e, lang: t, wk: n}) {
                             alignItems: `baseline`
                         },
                         children: [(0,
-                        S.jsx)(`span`, {
+                        C.jsx)(`span`, {
                             className: `mono`,
                             style: {
-                                fontSize: 12,
-                                color: C.inkFaint
+                                fontSize: 10.5,
+                                color: w.inkFaint
                             },
-                            children: _e(t, i)
+                            children: ge(t, i)
                         }), (0,
-                        S.jsx)(`span`, {
+                        C.jsx)(`span`, {
                             className: `lbl`,
                             style: {
-                                color: o === `today` ? C.ink : C.inkFaint,
+                                color: o === `today` ? w.ink : w.inkFaint,
                                 flexShrink: 0
                             },
                             children: o === `today` ? r.today : o === `past` ? r.past : r.upcoming
                         })]
                     }), (0,
-                    S.jsx)(`div`, {
+                    C.jsx)(`div`, {
                         style: {
                             fontSize: 13,
                             marginTop: 4,
                             lineHeight: 1.4,
-                            color: i.type === `limite` ? C.rose : C.ink,
+                            color: i.type === `limite` ? w.rose : w.ink,
                             fontWeight: i.type === `limite` ? 600 : 400
                         },
                         children: i[t].label
                     }), i[t].note && (0,
-                    S.jsxs)(`div`, {
+                    C.jsxs)(`div`, {
                         style: {
-                            fontSize: 13,
-                            color: C.amber,
+                            fontSize: 11.5,
+                            color: w.amber,
                             marginTop: 6,
                             lineHeight: 1.45,
                             display: `flex`,
                             gap: 7
                         },
                         children: [(0,
-                        S.jsx)(`span`, {
+                        C.jsx)(`span`, {
                             "aria-hidden": `true`,
                             style: {
                                 flexShrink: 0
                             },
                             children: `⚠️`
                         }), (0,
-                        S.jsx)(`span`, {
+                        C.jsx)(`span`, {
                             children: i[t].note
                         })]
                     })]
@@ -17787,8 +18236,8 @@ function ft({w: e, lang: t, wk: n}) {
         })]
     })
 }
-function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
-    let a = ye(t)
+function xt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
+    let a = ve(t)
       , o = e.me
       , s = e.terms.reduce( (e, t) => {
         let r = t.live ? {
@@ -17806,16 +18255,16 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
         settled: 0
     })
       , c = (e, t, n, i, a) => {
-        e.req[t] = ue(e.req[t] + n, i, a),
+        e.req[t] = ce(e.req[t] + n, i, a),
         r(e => e + 1)
     }
     ;
     return (0,
-    S.jsxs)(S.Fragment, {
+    C.jsxs)(C.Fragment, {
         children: [(0,
-        S.jsxs)(`div`, {
+        C.jsxs)(`div`, {
             children: [(0,
-            S.jsx)(`h1`, {
+            C.jsx)(`h1`, {
                 style: {
                     fontFamily: `'Bricolage Grotesque',sans-serif`,
                     fontWeight: 700,
@@ -17825,16 +18274,16 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
                 },
                 children: a.allTerms
             }), (0,
-            S.jsx)(`p`, {
+            C.jsx)(`p`, {
                 style: {
-                    fontSize: 14,
-                    color: C.inkSoft,
+                    fontSize: 12.5,
+                    color: w.inkSoft,
                     margin: `4px 0 0`
                 },
                 children: a.allTermsLead(s.settled, s.required)
             })]
         }), (0,
-        S.jsx)(`div`, {
+        C.jsx)(`div`, {
             style: {
                 display: `grid`,
                 gridTemplateColumns: `repeat(auto-fit,minmax(244px,1fr))`,
@@ -17848,41 +18297,41 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
                     activities: o.needAct
                 } : e.req
                   , l = s.courses + s.supervised + s.activities
-                  , u = e.live ? 0 : e.intents.reduce( (e, t) => e + T[t.kind].credits, 0);
+                  , u = e.live ? 0 : e.intents.reduce( (e, t) => e + O[t.kind].credits, 0);
                 return (0,
-                S.jsxs)(`section`, {
+                C.jsxs)(`section`, {
                     className: `card`,
                     style: {
                         padding: 15,
-                        borderColor: e.live ? C.blue : C.ruleSoft,
+                        borderColor: e.live ? w.blue : w.ruleSoft,
                         borderWidth: e.live ? 1.5 : 1
                     },
                     children: [(0,
-                    S.jsxs)(`div`, {
+                    C.jsxs)(`div`, {
                         style: {
                             display: `flex`,
                             justifyContent: `space-between`,
                             alignItems: `baseline`
                         },
                         children: [(0,
-                        S.jsx)(`h2`, {
+                        C.jsx)(`h2`, {
                             style: {
                                 fontFamily: `'Bricolage Grotesque',sans-serif`,
                                 fontWeight: 700,
                                 fontSize: 16,
                                 margin: 0
                             },
-                            children: Ce(t, e.id)
+                            children: Se(t, e.id)
                         }), (0,
-                        S.jsx)(`span`, {
+                        C.jsx)(`span`, {
                             className: `lbl`,
                             style: {
-                                color: e.live ? C.blue : C.inkFaint
+                                color: e.live ? w.blue : w.inkFaint
                             },
                             children: e.live ? a.inProgress : a.planned
                         })]
                     }), e.live ? (0,
-                    S.jsx)(`div`, {
+                    C.jsx)(`div`, {
                         style: {
                             marginTop: 11,
                             display: `flex`,
@@ -17890,41 +18339,41 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
                             gap: 6
                         },
                         children: n.map( (e, n) => {
-                            let r = e.state === `confirmed` ? C.teal : e.state === `held` ? C.amber : C.rule;
+                            let r = e.state === `confirmed` ? w.teal : e.state === `held` ? w.amber : w.rule;
                             return (0,
-                            S.jsxs)(`div`, {
+                            C.jsxs)(`div`, {
                                 style: {
                                     borderLeft: `3px solid ${r}`,
                                     paddingLeft: 9
                                 },
                                 children: [(0,
-                                S.jsx)(`div`, {
+                                C.jsx)(`div`, {
                                     className: `lbl`,
                                     children: e.label
                                 }), (0,
-                                S.jsx)(`div`, {
+                                C.jsx)(`div`, {
                                     style: {
-                                        fontSize: 14,
+                                        fontSize: 12.5,
                                         fontWeight: e.a ? 600 : 400,
-                                        color: e.a ? C.ink : C.inkFaint,
+                                        color: e.a ? w.ink : w.inkFaint,
                                         lineHeight: 1.35
                                     },
-                                    children: e.a ? k(t, e.a) : a.nothingYet
+                                    children: e.a ? M(t, e.a) : a.nothingYet
                                 })]
                             }, n)
                         }
                         )
                     }) : (0,
-                    S.jsxs)(S.Fragment, {
+                    C.jsxs)(C.Fragment, {
                         children: [(0,
-                        S.jsxs)(`div`, {
+                        C.jsxs)(`div`, {
                             style: {
                                 marginTop: 10,
                                 paddingBottom: 9,
-                                borderBottom: `1px solid ${C.ruleSoft}`
+                                borderBottom: `1px solid ${w.ruleSoft}`
                             },
                             children: [[[`courses`, a.reqCourses, 0, 6], [`supervised`, a.kinds.project, 0, 2], [`activities`, a.kinds.seminar, 0, 3]].map( ([t,n,r,i]) => (0,
-                            S.jsxs)(`div`, {
+                            C.jsxs)(`div`, {
                                 style: {
                                     display: `flex`,
                                     justifyContent: `space-between`,
@@ -17932,31 +18381,31 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
                                     padding: `3px 0`
                                 },
                                 children: [(0,
-                                S.jsx)(`span`, {
+                                C.jsx)(`span`, {
                                     style: {
                                         fontSize: 12,
-                                        color: C.inkSoft
+                                        color: w.inkSoft
                                     },
                                     children: n
                                 }), (0,
-                                S.jsx)(et, {
+                                C.jsx)(ct, {
                                     value: e.req[t],
                                     onChange: n => c(e, t, n, r, i),
                                     label: n,
                                     width: 12
                                 })]
                             }, t)), (0,
-                            S.jsxs)(`div`, {
+                            C.jsxs)(`div`, {
                                 className: `mono`,
                                 style: {
-                                    fontSize: 12,
-                                    color: u > 18 ? C.rose : C.inkFaint,
+                                    fontSize: 10.5,
+                                    color: u > 18 ? w.rose : w.inkFaint,
                                     marginTop: 6
                                 },
                                 children: [u, ` `, a.credits]
                             })]
                         }), (0,
-                        S.jsxs)(`div`, {
+                        C.jsxs)(`div`, {
                             style: {
                                 marginTop: 10,
                                 display: `flex`,
@@ -17964,48 +18413,48 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
                                 gap: 6
                             },
                             children: [e.intents.map(n => (0,
-                            S.jsxs)(`div`, {
+                            C.jsxs)(`div`, {
                                 style: {
-                                    borderLeft: `3px solid ${T[n.kind].ink}`,
+                                    borderLeft: `3px solid ${O[n.kind].ink}`,
                                     paddingLeft: 9,
                                     display: `flex`,
                                     justifyContent: `space-between`,
                                     gap: 6
                                 },
                                 children: [(0,
-                                S.jsxs)(`div`, {
+                                C.jsxs)(`div`, {
                                     style: {
                                         minWidth: 0
                                     },
                                     children: [(0,
-                                    S.jsx)(`div`, {
+                                    C.jsx)(`div`, {
                                         className: `lbl`,
                                         style: {
-                                            color: T[n.kind].ink
+                                            color: O[n.kind].ink
                                         },
-                                        children: xe(t, n.kind)
+                                        children: j(t, n.kind)
                                     }), (0,
-                                    S.jsx)(`div`, {
+                                    C.jsx)(`div`, {
                                         style: {
-                                            fontSize: 14,
+                                            fontSize: 12.5,
                                             fontWeight: 600,
                                             lineHeight: 1.3
                                         },
-                                        children: k(t, n)
+                                        children: M(t, n)
                                     }), (0,
-                                    S.jsx)(`div`, {
+                                    C.jsx)(`div`, {
                                         style: {
-                                            fontSize: 12,
-                                            color: C.blue
+                                            fontSize: 10.5,
+                                            color: w.blue
                                         },
-                                        children: Je(t, n.field)
+                                        children: tt(t, n.field)
                                     })]
                                 }), (0,
-                                S.jsx)(`button`, {
+                                C.jsx)(`button`, {
                                     onClick: () => {
                                         e.intents = e.intents.filter(e => e.id !== n.id),
                                         r(e => e + 1),
-                                        i(`plan`, (t, r) => t.feed.unplan(k(r, n), Ce(r, e.id)))
+                                        i(`plan`, (t, r) => t.feed.unplan(M(r, n), Se(r, e.id)))
                                     }
                                     ,
                                     "aria-label": a.drop,
@@ -18013,7 +18462,7 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
                                         border: `none`,
                                         background: `none`,
                                         cursor: `pointer`,
-                                        color: C.inkFaint,
+                                        color: w.inkFaint,
                                         fontSize: 14,
                                         lineHeight: 1,
                                         padding: 0,
@@ -18024,19 +18473,19 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
                             }, n.id)), Array.from({
                                 length: Math.max(0, l - e.intents.length)
                             }, (e, t) => (0,
-                            S.jsx)(`div`, {
+                            C.jsx)(`div`, {
                                 style: {
-                                    borderLeft: `3px dashed ${C.rule}`,
+                                    borderLeft: `3px dashed ${w.rule}`,
                                     paddingLeft: 9,
                                     fontSize: 12,
-                                    color: C.inkFaint
+                                    color: w.inkFaint
                                 },
                                 children: a.openPlace
                             }, `e` + t)), e.intents.length > l && (0,
-                            S.jsx)(`div`, {
+                            C.jsx)(`div`, {
                                 style: {
-                                    fontSize: 12,
-                                    color: C.amber,
+                                    fontSize: 11,
+                                    color: w.amber,
                                     marginTop: 4
                                 },
                                 children: a.overPlanned(e.intents.length - l)
@@ -18047,10 +18496,10 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
             }
             )
         }), (0,
-        S.jsx)(`p`, {
+        C.jsx)(`p`, {
             style: {
                 fontSize: 12,
-                color: C.inkFaint,
+                color: w.inkFaint,
                 lineHeight: 1.6,
                 maxWidth: 640
             },
@@ -18058,13 +18507,217 @@ function pt({w: e, lang: t, liveSlots: n, force: r, push: i}) {
         })]
     })
 }
-var mt = {
+function St({w: e, lang: t, wk: n, onToggle: r, onReplay: i, onJump: a}) {
+    let o = ve(t)
+      , s = Xe(e)
+      , c = s === null ? null : s - n
+      , l = e.t === 0 && !e.running
+      , u = ce(e.t / 60, 0, 1)
+      , d = ae(n);
+    return (0,
+    C.jsxs)(`section`, {
+        className: `card`,
+        style: {
+            padding: `12px 13px`,
+            marginTop: 12,
+            borderLeft: `3px solid ${e.running ? w.blue : w.amber}`
+        },
+        children: [(0,
+        C.jsxs)(`div`, {
+            style: {
+                display: `flex`,
+                justifyContent: `space-between`,
+                alignItems: `baseline`,
+                gap: 8
+            },
+            children: [(0,
+            C.jsx)(`span`, {
+                className: `lbl`,
+                children: o.simTitle
+            }), (0,
+            C.jsxs)(`span`, {
+                className: `mono`,
+                style: {
+                    fontSize: 11,
+                    color: w.inkSoft
+                },
+                children: [o.week, ` `, n, ` / `, re]
+            })]
+        }), (0,
+        C.jsxs)(`div`, {
+            style: {
+                display: `flex`,
+                alignItems: `baseline`,
+                gap: 8,
+                marginTop: 5
+            },
+            children: [(0,
+            C.jsx)(`span`, {
+                style: {
+                    fontSize: 14,
+                    fontWeight: 600
+                },
+                children: ne[t][d.i]
+            }), !e.running && !e.finished && (0,
+            C.jsx)(`span`, {
+                style: {
+                    fontSize: 11.5,
+                    color: w.amber,
+                    fontWeight: 600
+                },
+                children: o.paused
+            })]
+        }), (0,
+        C.jsx)(`div`, {
+            style: {
+                display: `flex`,
+                gap: 2,
+                marginTop: 9
+            },
+            children: D.map(e => (0,
+            C.jsx)(`div`, {
+                title: ne[t][e.i],
+                style: {
+                    width: `${(e.to - e.from + 1) / re * 100}%`,
+                    height: 7,
+                    borderRadius: 2,
+                    background: e.tone,
+                    outline: e.i === d.i ? `1.5px solid ${w.ink}` : `none`,
+                    outlineOffset: -1
+                }
+            }, e.i))
+        }), (0,
+        C.jsxs)(`div`, {
+            style: {
+                position: `relative`,
+                height: 15,
+                marginTop: 3
+            },
+            children: [Array.from({
+                length: re
+            }, (e, t) => (0,
+            C.jsx)(`div`, {
+                style: {
+                    position: `absolute`,
+                    left: `${t / re * 100}%`,
+                    width: `${100 / re}%`,
+                    textAlign: `center`
+                },
+                children: (0,
+                C.jsx)(`span`, {
+                    className: `mono`,
+                    style: {
+                        fontSize: 8.5,
+                        color: t + 1 === n ? w.ink : w.inkFaint,
+                        fontWeight: t + 1 === n ? 600 : 400
+                    },
+                    children: t + 1
+                })
+            }, t)), e.calendar.filter(e => e.type === `limite`).map(n => (0,
+            C.jsx)(`div`, {
+                title: n[t].label,
+                "aria-hidden": `true`,
+                style: {
+                    position: `absolute`,
+                    left: `${(le(n.date, e.termStart) - .5) / re * 100}%`,
+                    top: -13,
+                    width: 0,
+                    height: 0,
+                    borderLeft: `3.5px solid transparent`,
+                    borderRight: `3.5px solid transparent`,
+                    borderTop: `5px solid ${w.rose}`
+                }
+            }, n.id)), (0,
+            C.jsx)(`div`, {
+                style: {
+                    position: `absolute`,
+                    left: `${u * 100}%`,
+                    top: -12,
+                    bottom: 2,
+                    width: 2,
+                    background: w.rose
+                }
+            })]
+        }), (0,
+        C.jsxs)(`div`, {
+            style: {
+                display: `flex`,
+                gap: 6,
+                marginTop: 10
+            },
+            children: [(0,
+            C.jsxs)(`button`, {
+                className: `btn`,
+                onClick: () => a(1),
+                disabled: e.finished,
+                style: {
+                    flex: 1,
+                    padding: `7px 8px`,
+                    fontSize: 12
+                },
+                children: [`+1 `, o.week]
+            }), (0,
+            C.jsx)(`button`, {
+                className: `btn`,
+                onClick: () => a(c),
+                disabled: e.finished || c === null,
+                title: c === null ? o.noDeadline : o.stepDeadline,
+                style: {
+                    flex: 1,
+                    padding: `7px 8px`,
+                    fontSize: 12
+                },
+                children: c === null ? `—` : `▸▸ ${o.week} ${s}`
+            })]
+        }), (0,
+        C.jsxs)(`div`, {
+            style: {
+                display: `flex`,
+                gap: 6,
+                marginTop: 6
+            },
+            children: [(0,
+            C.jsx)(`button`, {
+                className: e.running ? `btn` : `btn btn-primary`,
+                onClick: r,
+                disabled: e.finished,
+                "aria-pressed": !e.running,
+                style: {
+                    flex: 1,
+                    padding: `7px 8px`,
+                    fontSize: 12
+                },
+                children: e.running ? `❙❙ ${o.pause}` : `▶ ${o.resume}`
+            }), (0,
+            C.jsx)(`button`, {
+                className: `btn`,
+                onClick: i,
+                style: {
+                    padding: `7px 10px`,
+                    fontSize: 12
+                },
+                title: o.replay,
+                children: `↺`
+            })]
+        }), (0,
+        C.jsx)(`p`, {
+            style: {
+                fontSize: 11,
+                color: e.running ? w.inkSoft : w.amber,
+                margin: `9px 0 0`,
+                lineHeight: 1.45
+            },
+            children: e.running ? o.simHint : l ? o.simStart : o.simPaused
+        })]
+    })
+}
+var Ct = {
     focus: 55,
     applied: 50,
     work: 40,
-    hours: 24
+    hours: 30
 };
-function ht(e, t, n) {
+function wt(e, t, n) {
     return {
         id: `me`,
         tags: e,
@@ -18089,7 +18742,7 @@ function ht(e, t, n) {
         lapses: 0
     }
 }
-function gt() {
+function Tt() {
     let[e] = (0,
     l.useState)( () => ee())
       , [t,n] = (0,
@@ -18097,12 +18750,12 @@ function gt() {
       , [r,i] = (0,
     l.useState)(!1);
     return r ? (0,
-    S.jsx)(it, {
+    C.jsx)(ft, {
         world: e,
         lang: t,
         setLang: n
     }) : (0,
-    S.jsx)(Qe, {
+    C.jsx)(ot, {
         lang: t,
         setLang: n,
         initial: {
@@ -18114,11 +18767,11 @@ function gt() {
                 programCredits: 90
             },
             profile: {
-                ...mt
+                ...Ct
             }
         },
         onSubmit: t => {
-            e.me = ht(t.interests, t.needs, t.profile),
+            e.me = wt(t.interests, t.needs, t.profile),
             e.terms[0].req = {
                 ...t.needs
             },
@@ -18128,7 +18781,7 @@ function gt() {
 }
 (0,
 u.createRoot)(document.getElementById(`root`)).render((0,
-S.jsx)(l.StrictMode, {
+C.jsx)(l.StrictMode, {
     children: (0,
-    S.jsx)(gt, {})
+    C.jsx)(Tt, {})
 }));

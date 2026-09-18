@@ -1,0 +1,65 @@
+{
+  "fieldIds": [
+    "software",
+    "systems",
+    "data",
+    "psycho",
+    "gestion",
+    "economie",
+    "linguistique",
+    "biologie",
+    "health",
+    "robotics",
+    "energy",
+    "design",
+    "society"
+  ],
+  "courses": [
+    { "field": "software", "code": "IFT1015", "name": "Programmation 1" },
+    { "field": "software", "code": "IFT1025", "name": "Programmation 2" },
+    { "field": "software", "code": "IFT2255", "name": "Génie logiciel" },
+
+    { "field": "systems", "code": "IFT2245", "name": "Introduction aux systèmes d'exploitation" },
+    { "field": "systems", "code": "IFT1227", "name": "Architecture des ordinateurs" },
+    { "field": "systems", "code": "IFT3325", "name": "Introduction aux réseaux informatiques" },
+
+    { "field": "data", "code": "IFT2015", "name": "Structures de données" },
+    { "field": "data", "code": "IFT3395", "name": "Fondements de l'apprentissage machine" },
+    { "field": "data", "code": "STT1700", "name": "Introduction à la statistique" },
+
+    { "field": "psycho", "code": "PSY1075", "name": "Psychologie sociale" },
+    { "field": "psycho", "code": "PSY1095", "name": "Psychologie du développement" },
+    { "field": "psycho", "code": "PSY2065", "name": "Processus cognitifs 1" },
+
+    { "field": "gestion", "code": "COMP10903", "name": "Comptabilité financière" },
+    { "field": "gestion", "code": "MARK10100", "name": "Introduction au marketing" },
+    { "field": "gestion", "code": "FINA10200", "name": "Finance" },
+
+    { "field": "economie", "code": "ECN1000", "name": "Principes d'économie" },
+    { "field": "economie", "code": "ECON10803", "name": "Décisions microéconomiques de l'entreprise" },
+    { "field": "economie", "code": "ECN1050", "name": "Introduction à la microéconomie" },
+
+    { "field": "linguistique", "code": "LNG1080", "name": "Notions de lexicologie, morphologie et sémantique" },
+    { "field": "linguistique", "code": "LNG1070", "name": "Phonétique et phonologie" },
+    { "field": "linguistique", "code": "LNG2050", "name": "Syntaxe" },
+
+    { "field": "biologie", "code": "BIO1153", "name": "Biologie cellulaire" },
+    { "field": "biologie", "code": "BIO1203", "name": "Introduction à la génétique" },
+    { "field": "biologie", "code": "BIO1803", "name": "Écologie et environnement" },
+
+    { "field": "health", "code": "SBM1000", "name": "Introduction aux sciences biomédicales" },
+    { "field": "health", "code": "NUT1000", "name": "Nutrition et métabolisme" },
+
+    { "field": "robotics", "code": "ELE8200", "name": "Systèmes robotiques" },
+    { "field": "robotics", "code": "MEC1310", "name": "Mécanique des systèmes" },
+
+    { "field": "energy", "code": "PHY1441", "name": "Thermodynamique" },
+    { "field": "energy", "code": "PHY1620", "name": "Électricité et magnétisme" },
+
+    { "field": "design", "code": "DIN1104", "name": "Atelier de design 1" },
+    { "field": "design", "code": "AME1100", "name": "Fondements de l'aménagement" },
+
+    { "field": "society", "code": "COM1500", "name": "Communication et technologies" },
+    { "field": "society", "code": "SOL1010", "name": "Sociologie des sciences et des techniques" }
+  ]
+}
