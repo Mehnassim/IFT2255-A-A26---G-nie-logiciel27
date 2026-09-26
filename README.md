@@ -7,15 +7,15 @@ Une fois sa planification terminée, l'étudiant peut transmettre cette planific
 
 Le prototype présent dans le dossier sert à rendre nos décisions de conception observables et discutables:
 
--configuration du profil d'un étudiant avec ses intérêts.
--Définition des exigences du programme (Avertissement lorsq'un préalable est manquant).
--Traitement de réponse à titre indicatif afin de mieux baliser les attentes de l'étudiant lorsqu'il envisage de les contacter.
--Planification à plusieurs sessions.
+- configuration du profil d'un étudiant avec ses intérêts.
+- Définition des exigences du programme (Avertissement lorsq'un préalable est manquant).
+- Traitement de réponse à titre indicatif afin de mieux baliser les attentes de l'étudiant lorsqu'il envisage de les contacter.
+- Planification à plusieurs sessions.
 
 Ce qui est simulé par le prototype présent:
 
--Les places ne sont pas vrai.
--Réponses automatique par un administration
+- Les places ne sont pas vrai.
+- Réponses automatique par un administration
 
 
 # Installation
