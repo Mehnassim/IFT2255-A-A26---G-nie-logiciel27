@@ -1,6 +1,8 @@
 
 ```mermaid
 
+graph LR
+
     student[Personne étudiante - principal]
     sysex[Système institu. - externe]
 
