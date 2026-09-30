@@ -1,11 +1,7 @@
 
 ```mermaid
 
-graph LR
-
     student[Personne étudiante - principal]
-    supervisor[Personne qui encadre - secondaire]
-    org[Labo. / orga. - secondaire]
     sysex[Système institu. - externe]
 
     subgraph MC [Système visé]
@@ -18,7 +14,7 @@ graph LR
         cu7([CU7 - Envoyer une demande])
         cu8([CU8 - Suivre une demande])
         cu9([CU9 - Planifier une session future])
-        cu10([CU10 - Gérer une offre])
+        cu10([CU10 - Configurer pforil])
     end
 
     student --- cu1
@@ -29,13 +25,8 @@ graph LR
     student --- cu7
     student --- cu8
     student --- cu9
+    student --- cu10
 
-    cu7 --- supervisor
-    cu8 --- supervisor
-    cu10 --- supervisor
-
-    cu7 ---- org
-    cu10 ---- org
 
     cu2 ---- sysex
     cu3 ---- sysex
