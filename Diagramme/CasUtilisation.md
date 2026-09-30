@@ -15,7 +15,7 @@ graph LR
         cu6([CU6 - Vérifier la conformité du plan])
         cu7([CU7 - Envoyer une demande])
         cu8([CU8 - Suivre une demande])
-        cu9([CU9 - Planifier une session future])
+        cu9([CU9 - Planifier une session <br/>future])
         cu10([CU10 - Configurer pforil])
     end
 
