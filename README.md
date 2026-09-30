@@ -38,5 +38,5 @@ Ce qui est simulé par le prototype présent:
 
 # Diagramme
 
-[Diagramme des cas d'utilisation](CasUtilisation.md)
+[Diagramme des cas d'utilisation](Diagramme/CasUtilisation.md)
 
