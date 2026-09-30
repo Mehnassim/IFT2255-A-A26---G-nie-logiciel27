@@ -1,0 +1,305 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{indentfirst}
+\usepackage{enumitem} % Required for custom bullets
+
+\newlist{secenum}{enumerate}{1}
+\setlist[secenum,1]{label=\thesection.\arabic*}
+
+
+
+
+
+\title{ift2255 Projet Phase 1}
+\author{nassim mehnoune, Sarah Furrer, Yi Hang Yu}
+\date{2 Octobre 2026}
+
+\begin{document}
+
+\maketitle
+\newpage
+\section{Description du projet}
+Ce projet nous permettra de concevoir une plateforme de planification d'études qui aide les étudiants à planifier un parcours scolaire en tenant compte 
+de leurs intérêts personnels, des exigences du programme, des préalables nécessaires et des ressources limitées. Le prototype client donné montre une vue 
+beaucoup plus simplifié que la vie réel. L'objectif n'est pas de prendre la place d'un TGDE mais d'en réduire la dépendance, réduire la dispersion d'information et à prendre de meilleurs décisions avant de prendre la vrai démarche.
+\section{Analyse du prototype}
+Observation du prototype client:
+\begin{itemize}[label=\textbullet]
+    \item Création d'une configuration de profil: Création d’une configuration de profil : Le prototype permet de choisir jusqu’à trois intérêts dont le
+    premier devient l’intérêt principal (les cours affichés priorisent les intérêts de l’étudiant), des
+    exigences du programme et ses préférences d’apprentissage avant de commencer la phase de
+    planification.
+    
+    \item Plan de session: Montre les exigences du programme, les crédits de session et du programme, la
+    charge hebdomadaire, les cours suivis (l’utilisateur peut aussi donner une appréciation du cours),
+    ainsi qu’une section d’import de relevé CSV qui permet d’afficher des cours déjà suivis
+        
+    \item Offre regroupé: Toute les informations (cours, calendrier, informations des professeurs) sont
+    regroupées dans une section.
+    
+    \item Priorité des intérêts: Le profil choisie au début met en priorité les cours qui sont dans l'intérêt choisie.
+    
+    \item Planification: L’étudiant choisie d’ajouter un cours dans le système, soit par inscription
+    automatique ou par une inscription qui nécessite la réponse d’un professeur.
+    
+    \item Temps qui passe:  Le programme simule une session de 15 semaine, qu’on peut choisir
+    d’avancer manuellement (par blocs de 1 ou 3 semaines) ou automatiquement. Ça modifie l’activité
+    possible (les places qui se remplissent),le taux de réponse des professeurs, les dates d’échéances
+    qui s’écoulent.
+    
+    \item Alerte: Un système d'alerte notifie l'utilisateur des changements
+
+    \item Vue des prochaines sessions: Jusqu’à quatre sessions, l’étudiant pour planifier le nombre de
+    cours, projet et séminaire souhaités. Rien n’est réservé
+
+
+
+\end{itemize}
+
+\newpage
+
+\section{simplifications arbitrées}
+\begin{secenum}
+    \item Place disponible
+    \begin{itemize}
+        \item Les places sont "libre/pleine" sans prendre en compte toute le mécanisme de sélection. Un étudiants croirait qu'une place libre = opportunité réelle.
+        \item À corriger. Les exigences réelles sont plus complexes.
+    \end{itemize}
+    \item Les Activités ne prennent pas compte des préalables
+    \begin{itemize}
+        \item Plusieurs Activités ont besoin d’un autre cours en préalable pour pouvoir le poursuivre et Le
+prototype permet d’ajouter un cours sans en tenir compte.
+        \item À corriger.  Le but du projet est de notifier l’utilisateur lorsque les préalables ne sont pas
+satisfaits.
+    \end{itemize}
+    \item Taux de réponses des professeurs sont à titres indicatifs
+    \begin{itemize}
+        \item Le taux varie lorsque le temps passe dans la session.
+        \item  Acceptable, ils servent à mieux baliser les attentes de l’étudiant lorsque celui-ce envisage de les
+contacter.
+    \end{itemize}
+
+    \item Aucun conflit d’horaire
+    \begin{itemize}
+        \item  L’outil tient seulement le nombre de crédits et le nombre d’heures par semaine en compte. Deux
+activités pourraient avoir un conflit d’horaire sans alerter l’étudiant, ce qui est très problématique.
+        \item  À corriger. Le projet devrait tenir les horaires des cours en compte et alerter l’étudiant si deux
+cours choisis se chevauchent.
+    \end{itemize}
+    \newpage
+\end{secenum}
+
+
+\section{exigences du système visé}
+
+    01 -- Rassembler une offre éclatée
+        \begin{itemize}
+            \item Le système permets aux étudiants de consulter les cours, projets et tout autres postes dans un même endroit
+            \begin{itemize}
+                \item Comme dans le prototype client, "le monde". Elle sert a reduire la dispertion de l'information.
+            \end{itemize}
+        \end{itemize}
+
+    02 -- Relier l'offre à une personne
+    \begin{itemize}
+        \item Une même offre n'a pas la même valeur pour tout le monde. Le système doit tenir compte des intérêts déclarés, des exigences du programme et de la façon dont la personne veut apprendre.
+
+        \begin{itemize}
+            \item Comme dans le prototype client, l'étudiant choisit son profil qui va influencé les activités pertinente.
+        \end{itemize}
+    \end{itemize}
+
+    03 -- Rendre les contraintes visibles avant la décision
+    \begin{itemize}
+        \item Plafond de crédits, seuil de temps plein, charge hebdomadaire, blocs obligatoires, dates limites : ces règles se découvrent souvent trop tard, une fois la décision prise.
+
+        \begin{itemize}
+            \item Le système doit rendre les contraintes visibles avant une confirmation (préalable manquant, trop de crédits).
+        \end{itemize}
+    \end{itemize}
+
+    04 -- Tenir compte du temps
+    \begin{itemize}
+        \item Une session se déroule par phases, les places s'épuisent, les personnes qui encadrent deviennent moins disponibles, certaines activités n'ouvrent qu'en cours de route. Planifier, c'est décider sous contrainte de calendrier.
+
+        \begin{itemize}
+            \item Une demande peut expirer, des activités peuvent ne plus apparaître et des alertes notifient l'étudiant du temps qui avance.
+        \end{itemize}
+    \end{itemize}
+
+
+    05 -- Dépasser la session en cours
+    \begin{itemize}
+        \item Un choix d'aujourd'hui se paie ou se rentabilise deux sessions plus tard. Le système doit permettre de projeter un cheminement, sans laisser croire qu'une intention équivaut à une place réservée.
+
+        \begin{itemize}
+            \item Les sessions futures sont visibles en dehors de la session actuelle.
+        \end{itemize}
+    \end{itemize}
+
+    06 -- Réduire la dépendance à la connaissance tacite
+    \begin{itemize}
+        \item Beaucoup de ce qui compte ne s'apprend qu'en parlant à la bonne personne. Un outil de planification vise à en rendre une partie accessible à tout le monde, sans prétendre remplacer le conseil.
+        
+
+        \begin{itemize}
+            \item Le prototype n'est pas la pour remplacer mais pour rendre les contraintes et informations plus visible pour les étudiants
+        \end{itemize}
+    \end{itemize}
+\newpage
+
+\section{artefacts de modélisation A1 à A3}
+
+\textbf{A1 Diagramme de cas d'utilisation}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=1.5\linewidth]{Cas_utilisation.PNG}
+    \caption{"Cas utilisation"}
+    \label{Cas_utilisation}
+\end{figure}
+
+CU1 - Consulter son cheminement
+
+\begin{itemize}
+    \item But: Visualiser les activités
+    \item déclencheur: l'étudiant veut voir ses cours inscrits
+    \item préconditions: L'étudiant a choisit un cours
+    \item postconditions réussi: Chemin affiché
+    \item postconditions échec: Rien ne s'affiche
+    \item dépendances : rien
+    
+\end{itemize}
+
+
+CU2 - Rechercher des activités
+
+\begin{itemize}
+    \item But: Trouver des activités selons les besoins
+    \item déclencheur: Étudiant recherche une activité
+    \item préconditions: L'activité est disponible.
+    \item postconditions réussi: L'activité apparait lors de la recherche
+    \item postconditions échec: Rien ne s'affiche
+    \item dépendances : Système externe contient la liste
+    
+\end{itemize}
+
+\newpage
+
+CU3 - Consulter les alertes et échéances
+
+\begin{itemize}
+    \item But: Connaitre les dates et messages importants
+    \item déclencheur: L'étudiant ouvre la section alertes
+    \item préconditions: 
+    \item postconditions réussi: Les alertes et dates sont affichées
+    \item postconditions échec: Rien ne s'affiche
+    \item dépendances : Système externe contient la liste de dates et échéances
+    
+\end{itemize}
+
+
+CU4 - Ajouter une activité au plan
+
+\begin{itemize}
+    \item But: Ajouter une activité
+    \item déclencheur: L'étudiant choisit un cours à ajouter
+    \item préconditions: Activité existe + session choisit
+    \item postconditions réussi: Activité ajouté
+    \item postconditions échec: Rien d'ajouté
+    \item dépendances : CU6 - Vérifier la conformité du plan 
+    
+\end{itemize}
+
+
+CU5 - Retirer une activité du plan
+
+\begin{itemize}
+    \item But: Retirer une activité
+    \item déclencheur: L'étudiant choisit un cours à retirer
+    \item préconditions: Activité est dans le cheminement + Date limite
+    \item postconditions réussi: Activité retiré
+    \item postconditions échec: Rien de retiré
+    \item dépendances : Aucune
+    
+\end{itemize}
+
+\newpage
+
+CU6 - Vérifier la conformité du plan
+
+\begin{itemize}
+    \item But: Voir si le plan respecte les contraintes
+    \item déclencheur: Modification qui nécessite une vérification
+    \item préconditions: Les données de l'étudiant sont inscrit dans le système
+    \item postconditions réussi: Cheminement conforme
+    \item postconditions échec: Cheminement non-conforme
+    \item dépendances : CU4 + CU9 + système externe
+    
+\end{itemize}
+
+CU7 - Envoyer une demande
+
+\begin{itemize}
+    \item But: Indique au système son intérêt pour l'activité
+    \item déclencheur: Étudiant demande une activité
+    \item préconditions: L'activité accepte les demandes
+    \item postconditions réussi: Demande est créée
+    \item postconditions échec: Aucune demande créée
+    \item dépendances : CU4 - ajout de l'activité lorsqu'une activité nécessite une demande
+    
+\end{itemize}
+
+CU8 - Suivre une demande
+
+\begin{itemize}
+    \item But: Voir état de la demande
+    \item déclencheur: Consultation de l'état
+    \item préconditions: Une demande en cours
+    \item postconditions réussi: L'état est affiché
+    \item postconditions échec: L'état n'a pas été obtenue
+    \item dépendances : Demande créée par CU7
+    
+\end{itemize}
+
+CU9 - Planifier une session future
+
+\begin{itemize}
+    \item But: Faire des choix pour une session future
+    \item déclencheur: L'étudiant choisit une session future
+    \item préconditions: L'étudiant a un cheminement
+    \item postconditions réussi: L'activité est inscrit dans le future comme intentions
+    \item postconditions échec: Aucune modification inscrite
+    \item dépendances : CU6 - Vérifier la conformité du plan
+    
+\end{itemize}
+
+\newpage
+
+
+CU10 - Configurer profil
+
+\begin{itemize}
+    \item But: Configurer profile et information pour adapter la planification
+    \item déclencheur: Une personne crée ou modifie son profil
+    \item préconditions: La personne a accès à l'application
+    \item postconditions réussi: profil enregistré
+    \item postconditions échec: profil inchangé
+    \item dépendances : CU2 et CU6 utilisent C10
+    
+\end{itemize}~\
+
+
+
+\textbf{A2 Cinq flux principaux}\\
+\textbf{A3 Modèle C4, niveaux 1 et 2}
+
+
+\section{traces d'enquête}
+\section{Ce que votre conception sacrifie}
+
+
+
+\end{document}
