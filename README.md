@@ -9,11 +9,8 @@ Le prototype présent dans le dossier sert à rendre nos décisions de conceptio
 
 - Configuration du profil d'un étudiant avec ses intérêts.
 - Planification d'activités pour une session;
-- Définition des exigences du programme (Avertissement lorsq'un préalable est manquant).
-- Traitement de réponse à titre indicatif afin de mieux baliser les attentes de l'étudiant lorsqu'il envisage de les contacter.
-- Suivi d'une demande
+- Définition des exigences du programme (Avertissement lorsq'un préalable est manquant)..
 - Planification à plusieurs sessions.
-- Exportation et restauration d'un état de planification.
 
 Ce qui est simulé par le prototype présent:
 
@@ -21,8 +18,18 @@ Ce qui est simulé par le prototype présent:
 - Réponses des personnes qui encadrent ou des organisations
 - Le système officiel d'inscription.
 
+Ce qui reste à faire:
+
+- Suivi d'une demande
+- Exportation et restauration d'un état de planification.
+- Traitement de réponse à titre indicatif
+
 
 # Installation
+
+1. telecharger le fichier zip et l'extraire
+2. cliquer sur le fichier index.html
+
 
 
 # composition de l'équipe et la répartition du travail
@@ -34,6 +41,8 @@ Ce qui est simulé par le prototype présent:
 
 
 # Les outils d'assistance logicielle utilisés, et pour quelles parties
+
+ChatGPT / assistance IA: Utilisé lors de la création du site et pour l'aide en Latex et mermaid.
 
 
 # Diagramme
