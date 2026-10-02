@@ -42,7 +42,8 @@ Ce qui reste à faire:
 
 # Les outils d'assistance logicielle utilisés, et pour quelles parties
 
-ChatGPT / assistance IA: Utilisé lors de la création du site et pour l'aide en Latex et mermaid.
+ChatGPT: Utilisé lors de la création du site (vibecode) et pour l'aide en Latex et mermaid.
+Github copilot: Utilisé pour commit et aide avec les commandes git.
 
 
 # Diagramme
