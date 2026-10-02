@@ -1,0 +1,3474 @@
+{
+  "format": "mon-cheminement/v1",
+  "exporteLe": "2026-10-01T03:54:08.061Z",
+  "langue": "fr",
+  "resume": {
+    "session": "Automne 2026",
+    "semaine": 2,
+    "phase": "Exploration",
+    "interets": [
+      "Logiciel"
+    ],
+    "exigences": {
+      "cours": 3,
+      "supervise": 1,
+      "activites": 1,
+      "creditsProgramme": 90
+    },
+    "profil": {
+      "focus": 55,
+      "applied": 50,
+      "work": 40,
+      "hours": 30
+    },
+    "credits": {
+      "acquired": 0,
+      "inProgress": 3,
+      "planned": 9,
+      "target": 90,
+      "remaining": 78
+    },
+    "plan": {
+      "confirmes": [
+        "IFT1015 — Programmation 1"
+      ],
+      "offresRecues": [],
+      "demandesEnCours": [],
+      "demandesEnvoyees": 1,
+      "demandesExpirees": 0
+    },
+    "appreciations": [],
+    "sessionsSuivantes": [
+      {
+        "session": "Hiver 2027",
+        "exigences": {
+          "courses": 3,
+          "supervised": 0,
+          "activities": 1
+        },
+        "intentions": [
+          "IFT1025 — Programmation 2"
+        ]
+      },
+      {
+        "session": "Été 2027",
+        "exigences": {
+          "courses": 1,
+          "supervised": 1,
+          "activities": 0
+        },
+        "intentions": [
+          "IFT2255 — Génie logiciel"
+        ]
+      },
+      {
+        "session": "Automne 2027",
+        "exigences": {
+          "courses": 3,
+          "supervised": 1,
+          "activities": 1
+        },
+        "intentions": [
+          "IFT1015 — Programmation 1"
+        ]
+      }
+    ]
+  },
+  "etat": {
+    "t": 5.310000000014902,
+    "running": false,
+    "speed": 1,
+    "finished": false,
+    "providers": [
+      {
+        "id": "pr0",
+        "name": "Prof. Lavoie",
+        "type": "person",
+        "field": "software",
+        "trait": 1,
+        "availability": 0.82,
+        "activityBase": 0.79,
+        "activity": 0.7535453371600189,
+        "respRate": 4,
+        "backlog": 0,
+        "credit": 0.2205249629178655,
+        "renown": 0.57
+      },
+      {
+        "id": "pr1",
+        "name": "Prof. Okonkwo",
+        "type": "person",
+        "field": "systems",
+        "trait": 2,
+        "availability": 0.95,
+        "activityBase": 0.54,
+        "activity": 0.472053517007857,
+        "respRate": 4,
+        "backlog": 2,
+        "credit": 0.4109895236143235,
+        "renown": 0.66
+      },
+      {
+        "id": "pr2",
+        "name": "Prof. Bhattacharya",
+        "type": "person",
+        "field": "data",
+        "trait": 0,
+        "availability": 0.89,
+        "activityBase": 0.53,
+        "activity": 0.4920220133982307,
+        "respRate": 2,
+        "backlog": 1,
+        "credit": 0.1896966545768542,
+        "renown": 0.89
+      },
+      {
+        "id": "pr3",
+        "name": "Prof. Tremblay",
+        "type": "person",
+        "field": "psycho",
+        "trait": 0,
+        "availability": 0.82,
+        "activityBase": 0.76,
+        "activity": 0.7574716097570379,
+        "respRate": 3,
+        "backlog": 0,
+        "credit": 1.4338060325202977,
+        "renown": 0.83
+      },
+      {
+        "id": "pr4",
+        "name": "Prof. Nasser",
+        "type": "person",
+        "field": "gestion",
+        "trait": 2,
+        "availability": 0.94,
+        "activityBase": 0.68,
+        "activity": 0.6746081308659373,
+        "respRate": 4,
+        "backlog": 0,
+        "credit": 1.3261079948030134,
+        "renown": 0.41
+      },
+      {
+        "id": "pr5",
+        "name": "Prof. Roy",
+        "type": "person",
+        "field": "economie",
+        "trait": 2,
+        "availability": 0.87,
+        "activityBase": 0.93,
+        "activity": 0.93,
+        "respRate": 5,
+        "backlog": 0,
+        "credit": 5.370401250015068,
+        "renown": 0.47
+      },
+      {
+        "id": "pr6",
+        "name": "Prof. Sokolova",
+        "type": "person",
+        "field": "linguistique",
+        "trait": 0,
+        "availability": 0.69,
+        "activityBase": 0.78,
+        "activity": 0.7481852313601637,
+        "respRate": 4,
+        "backlog": 1,
+        "credit": 0.7294097044107999,
+        "renown": 0.19
+      },
+      {
+        "id": "pr7",
+        "name": "Prof. Mendes",
+        "type": "person",
+        "field": "biologie",
+        "trait": 1,
+        "availability": 0.85,
+        "activityBase": 0.56,
+        "activity": 0.5455749609014827,
+        "respRate": 4,
+        "backlog": 0,
+        "credit": 0.41647160333605676,
+        "renown": 0.74
+      },
+      {
+        "id": "pr8",
+        "name": "Prof. Chen",
+        "type": "person",
+        "field": "health",
+        "trait": 1,
+        "availability": 0.89,
+        "activityBase": 0.79,
+        "activity": 0.7450725994234432,
+        "respRate": 2,
+        "backlog": 1,
+        "credit": 0.7573762104238296,
+        "renown": 0.27
+      },
+      {
+        "id": "pr9",
+        "name": "Prof. Boucher",
+        "type": "person",
+        "field": "robotics",
+        "trait": 2,
+        "availability": 0.42,
+        "activityBase": 0.53,
+        "activity": 0.53,
+        "respRate": 4,
+        "backlog": 0,
+        "credit": 1.1820060000033166,
+        "renown": 0.22
+      },
+      {
+        "id": "pr10",
+        "name": "Prof. Haddad",
+        "type": "person",
+        "field": "energy",
+        "trait": 0,
+        "availability": 0.9,
+        "activityBase": 0.84,
+        "activity": 0.8384851031682741,
+        "respRate": 5,
+        "backlog": 0,
+        "credit": 2.9812938770503408,
+        "renown": 0.71
+      },
+      {
+        "id": "pr11",
+        "name": "Prof. Kowalski",
+        "type": "person",
+        "field": "design",
+        "trait": 2,
+        "availability": 0.52,
+        "activityBase": 0.91,
+        "activity": 0.9069261003055574,
+        "respRate": 4,
+        "backlog": 0,
+        "credit": 1.4618684235827588,
+        "renown": 0.56
+      },
+      {
+        "id": "pr12",
+        "name": "Prof. Girard",
+        "type": "person",
+        "field": "society",
+        "trait": 0,
+        "availability": 0.77,
+        "activityBase": 0.88,
+        "activity": 0.8761375494989414,
+        "respRate": 5,
+        "backlog": 0,
+        "credit": 1.446796125490303,
+        "renown": 0.22
+      },
+      {
+        "id": "lb0",
+        "name": "Laboratoire Kessel",
+        "type": "lab",
+        "field": "data",
+        "trait": 0,
+        "availability": 0.6,
+        "activityBase": 0.48,
+        "activity": 0.48,
+        "respRate": 6,
+        "backlog": 0,
+        "credit": 2.2939200000064366,
+        "renown": 0.98
+      },
+      {
+        "id": "lb1",
+        "name": "Atelier Nord",
+        "type": "lab",
+        "field": "psycho",
+        "trait": 0,
+        "availability": 0.8,
+        "activityBase": 0.9,
+        "activity": 0.9,
+        "respRate": 3,
+        "backlog": 0,
+        "credit": 2.8674000000080473,
+        "renown": 0.97
+      },
+      {
+        "id": "lb2",
+        "name": "Groupe Rivard",
+        "type": "lab",
+        "field": "gestion",
+        "trait": 2,
+        "availability": 0.72,
+        "activityBase": 0.73,
+        "activity": 0.73,
+        "respRate": 4,
+        "backlog": 0,
+        "credit": 2.7909360000078327,
+        "renown": 0.43
+      },
+      {
+        "id": "og0",
+        "name": "Coopérative Volta",
+        "type": "org",
+        "field": "society",
+        "trait": 0,
+        "availability": 0.33,
+        "activityBase": 0.79,
+        "activity": 0.79,
+        "respRate": 3,
+        "backlog": 0,
+        "credit": 1.0382377500029136,
+        "renown": 0.82
+      },
+      {
+        "id": "og1",
+        "name": "Studio Mirage",
+        "type": "org",
+        "field": "energy",
+        "trait": 2,
+        "availability": 0.56,
+        "activityBase": 0.62,
+        "activity": 0.62,
+        "respRate": 4,
+        "backlog": 0,
+        "credit": 1.8436320000051736,
+        "renown": 0.53
+      },
+      {
+        "id": "og2",
+        "name": "Clinique Beaumont",
+        "type": "org",
+        "field": "health",
+        "trait": 0,
+        "availability": 0.69,
+        "activityBase": 0.72,
+        "activity": 0.72,
+        "respRate": 2,
+        "backlog": 0,
+        "credit": 1.319004000003702,
+        "renown": 0.61
+      },
+      {
+        "id": "og3",
+        "name": "Fondation Arpent",
+        "type": "org",
+        "field": "energy",
+        "trait": 2,
+        "availability": 0.62,
+        "activityBase": 0.47,
+        "activity": 0.47,
+        "respRate": 3,
+        "backlog": 0,
+        "credit": 1.1605005000032567,
+        "renown": 0.54
+      }
+    ],
+    "acts": [
+      {
+        "id": "45uvtq8",
+        "taken": 6,
+        "held": 1,
+        "accepted": 7,
+        "pending": [
+          {
+            "sid": "o49",
+            "at": 4.2287000000178825
+          },
+          {
+            "sid": "o42",
+            "at": 4.592900000005961
+          },
+          {
+            "sid": "o7",
+            "at": 5.310000000014902
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "IFT1015",
+        "name": "Programmation 1",
+        "field": "software",
+        "provider": null,
+        "slots": 30,
+        "opensWeek": 1
+      },
+      {
+        "id": "bi655hk",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "IFT1025",
+        "name": "Programmation 2",
+        "field": "software",
+        "provider": null,
+        "slots": 23,
+        "opensWeek": 1
+      },
+      {
+        "id": "cimvywx",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o43",
+            "at": 0.16370000000298024
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "IFT2255",
+        "name": "Génie logiciel",
+        "field": "software",
+        "provider": null,
+        "slots": 40,
+        "opensWeek": 1
+      },
+      {
+        "id": "qi088gw",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o71",
+            "at": 0.16370000000298024
+          },
+          {
+            "sid": "o52",
+            "at": 1.3506000000089404
+          },
+          {
+            "sid": "o48",
+            "at": 3.0626000000089406
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "IFT2245",
+        "name": "Introduction aux systèmes d'exploitation",
+        "field": "systems",
+        "provider": null,
+        "slots": 30,
+        "opensWeek": 1
+      },
+      {
+        "id": "kp142u7",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o46",
+            "at": 1.3506000000089404
+          },
+          {
+            "sid": "o30",
+            "at": 4.960500000014902
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "IFT1227",
+        "name": "Architecture des ordinateurs",
+        "field": "systems",
+        "provider": null,
+        "slots": 26,
+        "opensWeek": 1
+      },
+      {
+        "id": "ndcdjnk",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o35",
+            "at": 1.4511000000089405
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "IFT3325",
+        "name": "Introduction aux réseaux informatiques",
+        "field": "systems",
+        "provider": null,
+        "slots": 36,
+        "opensWeek": 1
+      },
+      {
+        "id": "a59fauc",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "IFT2015",
+        "name": "Structures de données",
+        "field": "data",
+        "provider": null,
+        "slots": 30,
+        "opensWeek": 2
+      },
+      {
+        "id": "zectp51",
+        "taken": 1,
+        "held": 0,
+        "accepted": 1,
+        "pending": [
+          {
+            "sid": "o38",
+            "at": 0.4442000000029802
+          },
+          {
+            "sid": "o47",
+            "at": 0.8906000000089406
+          },
+          {
+            "sid": "o70",
+            "at": 1.4511000000089405
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "IFT3395",
+        "name": "Fondements de l'apprentissage machine",
+        "field": "data",
+        "provider": null,
+        "slots": 29,
+        "opensWeek": 1
+      },
+      {
+        "id": "rgfxoqj",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o64",
+            "at": 0.2626000000089407
+          },
+          {
+            "sid": "o20",
+            "at": 0.8906000000089406
+          },
+          {
+            "sid": "o36",
+            "at": 1.0722999999970195
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "STT1700",
+        "name": "Introduction à la statistique",
+        "field": "data",
+        "provider": null,
+        "slots": 22,
+        "opensWeek": 1
+      },
+      {
+        "id": "lkr5pbd",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o68",
+            "at": 1.1651000000089404
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "PSY1075",
+        "name": "Psychologie sociale",
+        "field": "psycho",
+        "provider": null,
+        "slots": 30,
+        "opensWeek": 1
+      },
+      {
+        "id": "k4skl43",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o44",
+            "at": 0.6304000000059604
+          },
+          {
+            "sid": "o79",
+            "at": 2.974500000014901
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "PSY1095",
+        "name": "Psychologie du développement",
+        "field": "psycho",
+        "provider": null,
+        "slots": 34,
+        "opensWeek": 1
+      },
+      {
+        "id": "gytce3h",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o86",
+            "at": 0.2626000000089407
+          },
+          {
+            "sid": "o37",
+            "at": 0.8906000000089406
+          },
+          {
+            "sid": "o15",
+            "at": 1.1651000000089404
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "PSY2065",
+        "name": "Processus cognitifs 1",
+        "field": "psycho",
+        "provider": null,
+        "slots": 23,
+        "opensWeek": 1
+      },
+      {
+        "id": "8j5ltpo",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o51",
+            "at": 1.4511000000089405
+          },
+          {
+            "sid": "o57",
+            "at": 4.592900000005961
+          },
+          {
+            "sid": "o31",
+            "at": 5.219900000005961
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "COMP10903",
+        "name": "Comptabilité financière",
+        "field": "gestion",
+        "provider": null,
+        "slots": 32,
+        "opensWeek": 1
+      },
+      {
+        "id": "h043mhw",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "MARK10100",
+        "name": "Introduction au marketing",
+        "field": "gestion",
+        "provider": null,
+        "slots": 34,
+        "opensWeek": 3
+      },
+      {
+        "id": "z4m70uv",
+        "taken": 8,
+        "held": 0,
+        "accepted": 8,
+        "pending": [
+          {
+            "sid": "o27",
+            "at": 3.6078000000119212
+          },
+          {
+            "sid": "o65",
+            "at": 4.147700000017882
+          },
+          {
+            "sid": "o4",
+            "at": 4.592900000005961
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "FINA10200",
+        "name": "Finance",
+        "field": "gestion",
+        "provider": null,
+        "slots": 25,
+        "opensWeek": 1
+      },
+      {
+        "id": "0uip8f3",
+        "taken": 1,
+        "held": 0,
+        "accepted": 1,
+        "pending": [
+          {
+            "sid": "o78",
+            "at": 0.07379999999701976
+          },
+          {
+            "sid": "o18",
+            "at": 0.6304000000059604
+          },
+          {
+            "sid": "o8",
+            "at": 0.7936000000089406
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "ECN1000",
+        "name": "Principes d'économie",
+        "field": "economie",
+        "provider": null,
+        "slots": 39,
+        "opensWeek": 1
+      },
+      {
+        "id": "k4a3o5k",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o1",
+            "at": 0.7936000000089406
+          },
+          {
+            "sid": "o60",
+            "at": 1.0722999999970195
+          },
+          {
+            "sid": "o56",
+            "at": 1.2591000000089405
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "ECON10803",
+        "name": "Décisions microéconomiques de l'entreprise",
+        "field": "economie",
+        "provider": null,
+        "slots": 27,
+        "opensWeek": 1
+      },
+      {
+        "id": "fhgohah",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o75",
+            "at": 0.2626000000089407
+          },
+          {
+            "sid": "o66",
+            "at": 1.0722999999970195
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "ECN1050",
+        "name": "Introduction à la microéconomie",
+        "field": "economie",
+        "provider": null,
+        "slots": 33,
+        "opensWeek": 1
+      },
+      {
+        "id": "pnh2lkf",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "LNG1080",
+        "name": "Notions de lexicologie, morphologie et sémantique",
+        "field": "linguistique",
+        "provider": null,
+        "slots": 31,
+        "opensWeek": 1
+      },
+      {
+        "id": "p2x1wzd",
+        "taken": 6,
+        "held": 1,
+        "accepted": 7,
+        "pending": [
+          {
+            "sid": "o23",
+            "at": 3.870800000011921
+          },
+          {
+            "sid": "o69",
+            "at": 4.592900000005961
+          },
+          {
+            "sid": "o82",
+            "at": 5.037700000017883
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "LNG1070",
+        "name": "Phonétique et phonologie",
+        "field": "linguistique",
+        "provider": null,
+        "slots": 32,
+        "opensWeek": 1
+      },
+      {
+        "id": "ph22zwv",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "LNG2050",
+        "name": "Syntaxe",
+        "field": "linguistique",
+        "provider": null,
+        "slots": 33,
+        "opensWeek": 2
+      },
+      {
+        "id": "i7xmin2",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o85",
+            "at": 0.2626000000089407
+          },
+          {
+            "sid": "o28",
+            "at": 1.1651000000089404
+          },
+          {
+            "sid": "o6",
+            "at": 5.037700000017883
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "BIO1153",
+        "name": "Biologie cellulaire",
+        "field": "biologie",
+        "provider": null,
+        "slots": 35,
+        "opensWeek": 1
+      },
+      {
+        "id": "9edzrd5",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o83",
+            "at": 3.1534000000059605
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "BIO1203",
+        "name": "Introduction à la génétique",
+        "field": "biologie",
+        "provider": null,
+        "slots": 23,
+        "opensWeek": 1
+      },
+      {
+        "id": "56ohgse",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o9",
+            "at": 0.4442000000029802
+          },
+          {
+            "sid": "o26",
+            "at": 1.0722999999970195
+          },
+          {
+            "sid": "o87",
+            "at": 1.5414000000059602
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "BIO1803",
+        "name": "Écologie et environnement",
+        "field": "biologie",
+        "provider": null,
+        "slots": 31,
+        "opensWeek": 1
+      },
+      {
+        "id": "iwu2j3y",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o3",
+            "at": 0.4442000000029802
+          },
+          {
+            "sid": "o72",
+            "at": 1.5414000000059602
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "SBM1000",
+        "name": "Introduction aux sciences biomédicales",
+        "field": "health",
+        "provider": null,
+        "slots": 22,
+        "opensWeek": 1
+      },
+      {
+        "id": "fefr8u2",
+        "taken": 1,
+        "held": 0,
+        "accepted": 1,
+        "pending": [
+          {
+            "sid": "o2",
+            "at": 0.3527000000029802
+          },
+          {
+            "sid": "o0",
+            "at": 0.7047999999970197
+          },
+          {
+            "sid": "o29",
+            "at": 1.1651000000089404
+          },
+          {
+            "sid": "o63",
+            "at": 3.9602000000178816
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "NUT1000",
+        "name": "Nutrition et métabolisme",
+        "field": "health",
+        "provider": null,
+        "slots": 38,
+        "opensWeek": 1
+      },
+      {
+        "id": "cwlcdkf",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o13",
+            "at": 0.2626000000089407
+          },
+          {
+            "sid": "o22",
+            "at": 0.5275
+          },
+          {
+            "sid": "o55",
+            "at": 1.895700000017881
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "ELE8200",
+        "name": "Systèmes robotiques",
+        "field": "robotics",
+        "provider": null,
+        "slots": 34,
+        "opensWeek": 1
+      },
+      {
+        "id": "w6o5z37",
+        "taken": 1,
+        "held": 0,
+        "accepted": 1,
+        "pending": [
+          {
+            "sid": "o17",
+            "at": 0.3527000000029802
+          },
+          {
+            "sid": "o67",
+            "at": 1.0722999999970195
+          },
+          {
+            "sid": "o40",
+            "at": 1.2591000000089405
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "MEC1310",
+        "name": "Mécanique des systèmes",
+        "field": "robotics",
+        "provider": null,
+        "slots": 24,
+        "opensWeek": 1
+      },
+      {
+        "id": "uq3ugbp",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o84",
+            "at": 0.7047999999970197
+          },
+          {
+            "sid": "o73",
+            "at": 2.5286000000089404
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "PHY1441",
+        "name": "Thermodynamique",
+        "field": "energy",
+        "provider": null,
+        "slots": 31,
+        "opensWeek": 1
+      },
+      {
+        "id": "4ywp4a4",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o45",
+            "at": 0.6304000000059604
+          },
+          {
+            "sid": "o41",
+            "at": 0.9807999999970196
+          },
+          {
+            "sid": "o61",
+            "at": 1.1651000000089404
+          },
+          {
+            "sid": "o54",
+            "at": 3.0626000000089406
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "PHY1620",
+        "name": "Électricité et magnétisme",
+        "field": "energy",
+        "provider": null,
+        "slots": 25,
+        "opensWeek": 1
+      },
+      {
+        "id": "exnvf8u",
+        "taken": 1,
+        "held": 0,
+        "accepted": 1,
+        "pending": [
+          {
+            "sid": "o39",
+            "at": 0.2626000000089407
+          },
+          {
+            "sid": "o21",
+            "at": 0.4442000000029802
+          },
+          {
+            "sid": "o32",
+            "at": 1.5414000000059602
+          },
+          {
+            "sid": "o33",
+            "at": 2.7961000000089404
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "DIN1104",
+        "name": "Atelier de design 1",
+        "field": "design",
+        "provider": null,
+        "slots": 27,
+        "opensWeek": 1
+      },
+      {
+        "id": "9bgd8ze",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o74",
+            "at": 0.16370000000298024
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "AME1100",
+        "name": "Fondements de l'aménagement",
+        "field": "design",
+        "provider": null,
+        "slots": 35,
+        "opensWeek": 1
+      },
+      {
+        "id": "bax9x8t",
+        "taken": 4,
+        "held": 0,
+        "accepted": 4,
+        "pending": [
+          {
+            "sid": "o59",
+            "at": 1.3506000000089404
+          },
+          {
+            "sid": "o77",
+            "at": 1.80740000000596
+          },
+          {
+            "sid": "o10",
+            "at": 2.7000000000149007
+          },
+          {
+            "sid": "o58",
+            "at": 4.147700000017882
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "COM1500",
+        "name": "Communication et technologies",
+        "field": "society",
+        "provider": null,
+        "slots": 28,
+        "opensWeek": 1
+      },
+      {
+        "id": "is1zne9",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [
+          {
+            "sid": "o14",
+            "at": 0.8906000000089406
+          },
+          {
+            "sid": "o12",
+            "at": 3.426400000005961
+          }
+        ],
+        "kind": "course",
+        "titleKey": "course",
+        "code": "SOL1010",
+        "name": "Sociologie des sciences et des techniques",
+        "field": "society",
+        "provider": null,
+        "slots": 38,
+        "opensWeek": 1
+      },
+      {
+        "id": "qen1fya",
+        "taken": 2,
+        "held": 0,
+        "accepted": 2,
+        "pending": [],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "software",
+        "provider": "pr0",
+        "providerName": "Prof. Lavoie",
+        "slots": 2,
+        "opensWeek": 1
+      },
+      {
+        "id": "jdt3tkb",
+        "taken": 1,
+        "held": 1,
+        "accepted": 2,
+        "pending": [
+          {
+            "sid": "o80",
+            "at": 0.7936000000089406
+          },
+          {
+            "sid": "o11",
+            "at": 1.1651000000089404
+          }
+        ],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "systems",
+        "provider": "pr1",
+        "providerName": "Prof. Okonkwo",
+        "slots": 3,
+        "opensWeek": 1
+      },
+      {
+        "id": "h5g34ho",
+        "taken": 0,
+        "held": 1,
+        "accepted": 1,
+        "pending": [
+          {
+            "sid": "o25",
+            "at": 2.432700000017881
+          }
+        ],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "data",
+        "provider": "pr2",
+        "providerName": "Prof. Bhattacharya",
+        "slots": 3,
+        "opensWeek": 1
+      },
+      {
+        "id": "zls0xa1",
+        "taken": 1,
+        "held": 0,
+        "accepted": 1,
+        "pending": [],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "psycho",
+        "provider": "pr3",
+        "providerName": "Prof. Tremblay",
+        "slots": 2,
+        "opensWeek": 1
+      },
+      {
+        "id": "kua83lz",
+        "taken": 2,
+        "held": 0,
+        "accepted": 2,
+        "pending": [],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "gestion",
+        "provider": "pr4",
+        "providerName": "Prof. Nasser",
+        "slots": 2,
+        "opensWeek": 1
+      },
+      {
+        "id": "1000wu2",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "economie",
+        "provider": "pr5",
+        "providerName": "Prof. Roy",
+        "slots": 2,
+        "opensWeek": 1
+      },
+      {
+        "id": "vnz6acj",
+        "taken": 1,
+        "held": 1,
+        "accepted": 2,
+        "pending": [
+          {
+            "sid": "o24",
+            "at": 4.687100000008941
+          }
+        ],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "linguistique",
+        "provider": "pr6",
+        "providerName": "Prof. Sokolova",
+        "slots": 3,
+        "opensWeek": 1
+      },
+      {
+        "id": "67z31a4",
+        "taken": 2,
+        "held": 0,
+        "accepted": 2,
+        "pending": [],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "biologie",
+        "provider": "pr7",
+        "providerName": "Prof. Mendes",
+        "slots": 3,
+        "opensWeek": 1
+      },
+      {
+        "id": "jdoxbb4",
+        "taken": 1,
+        "held": 0,
+        "accepted": 1,
+        "pending": [
+          {
+            "sid": "o5",
+            "at": 1.0722999999970195
+          }
+        ],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "health",
+        "provider": "pr8",
+        "providerName": "Prof. Chen",
+        "slots": 2,
+        "opensWeek": 1
+      },
+      {
+        "id": "4f3lki7",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "robotics",
+        "provider": "pr9",
+        "providerName": "Prof. Boucher",
+        "slots": 2,
+        "opensWeek": 1
+      },
+      {
+        "id": "ydja8yq",
+        "taken": 2,
+        "held": 0,
+        "accepted": 2,
+        "pending": [],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "energy",
+        "provider": "pr10",
+        "providerName": "Prof. Haddad",
+        "slots": 3,
+        "opensWeek": 1
+      },
+      {
+        "id": "vron15v",
+        "taken": 1,
+        "held": 0,
+        "accepted": 1,
+        "pending": [],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "design",
+        "provider": "pr11",
+        "providerName": "Prof. Kowalski",
+        "slots": 4,
+        "opensWeek": 1
+      },
+      {
+        "id": "ddscg2p",
+        "taken": 2,
+        "held": 1,
+        "accepted": 3,
+        "pending": [],
+        "kind": "project",
+        "titleKey": "project",
+        "field": "society",
+        "provider": "pr12",
+        "providerName": "Prof. Girard",
+        "slots": 4,
+        "opensWeek": 1
+      },
+      {
+        "id": "uslxlyr",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "lab",
+        "titleKey": "lab",
+        "field": "data",
+        "provider": "lb0",
+        "providerName": "Laboratoire Kessel",
+        "slots": 4,
+        "opensWeek": 1
+      },
+      {
+        "id": "im6vyqq",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "lab",
+        "titleKey": "lab",
+        "field": "psycho",
+        "provider": "lb1",
+        "providerName": "Atelier Nord",
+        "slots": 2,
+        "opensWeek": 2
+      },
+      {
+        "id": "18ah1e4",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "lab",
+        "titleKey": "lab",
+        "field": "gestion",
+        "provider": "lb2",
+        "providerName": "Groupe Rivard",
+        "slots": 4,
+        "opensWeek": 3
+      },
+      {
+        "id": "xnl0gwe",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "internship",
+        "titleKey": "internship",
+        "field": "society",
+        "provider": "og0",
+        "providerName": "Coopérative Volta",
+        "slots": 1,
+        "opensWeek": 5
+      },
+      {
+        "id": "einsulv",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "internship",
+        "titleKey": "internship",
+        "field": "energy",
+        "provider": "og1",
+        "providerName": "Studio Mirage",
+        "slots": 3,
+        "opensWeek": 4
+      },
+      {
+        "id": "w4vp8n2",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "internship",
+        "titleKey": "internship",
+        "field": "health",
+        "provider": "og2",
+        "providerName": "Clinique Beaumont",
+        "slots": 4,
+        "opensWeek": 4
+      },
+      {
+        "id": "x8h2fp2",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "internship",
+        "titleKey": "internship",
+        "field": "energy",
+        "provider": "og3",
+        "providerName": "Fondation Arpent",
+        "slots": 3,
+        "opensWeek": 7
+      },
+      {
+        "id": "2hcthms",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "seminar",
+        "titleKey": "reading",
+        "field": "gestion",
+        "provider": null,
+        "slots": 14,
+        "opensWeek": 3
+      },
+      {
+        "id": "oovs9hp",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "seminar",
+        "titleKey": "workshop",
+        "field": "data",
+        "provider": null,
+        "slots": 13,
+        "opensWeek": 6
+      },
+      {
+        "id": "zl33iuc",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "seminar",
+        "titleKey": "visit",
+        "field": "software",
+        "provider": null,
+        "slots": 10,
+        "opensWeek": 5
+      },
+      {
+        "id": "j8gfwua",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "competition",
+        "titleKey": "sprint",
+        "field": "psycho",
+        "provider": null,
+        "slots": 14,
+        "opensWeek": 5
+      },
+      {
+        "id": "uxulvs0",
+        "taken": 0,
+        "held": 0,
+        "accepted": 0,
+        "pending": [],
+        "kind": "competition",
+        "titleKey": "challenge",
+        "field": "biologie",
+        "provider": null,
+        "slots": 12,
+        "opensWeek": 3
+      }
+    ],
+    "others": [
+      {
+        "id": "o0",
+        "tags": [
+          "health",
+          "software"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "fefr8u2",
+          "at": 0.7047999999970197
+        },
+        "held": [],
+        "cooldown": 1.0186345004403203
+      },
+      {
+        "id": "o1",
+        "tags": [
+          "economie",
+          "health"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "k4a3o5k",
+          "at": 0.7936000000089406
+        },
+        "held": [],
+        "cooldown": 0.6331182693534065
+      },
+      {
+        "id": "o2",
+        "tags": [
+          "health",
+          "linguistique"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "fefr8u2",
+          "at": 0.3527000000029802
+        },
+        "held": [],
+        "cooldown": 0.9823070175990807
+      },
+      {
+        "id": "o3",
+        "tags": [
+          "health",
+          "data"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "iwu2j3y",
+          "at": 0.4442000000029802
+        },
+        "held": [],
+        "cooldown": 1.1499174839221136
+      },
+      {
+        "id": "o4",
+        "tags": [
+          "gestion",
+          "robotics"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "z4m70uv",
+          "at": 4.592900000005961
+        },
+        "held": [],
+        "cooldown": 0.5673120406005343
+      },
+      {
+        "id": "o5",
+        "tags": [
+          "health",
+          "robotics"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "jdoxbb4",
+          "at": 1.0722999999970195
+        },
+        "held": [],
+        "cooldown": 1.1163495174303883
+      },
+      {
+        "id": "o6",
+        "tags": [
+          "biologie",
+          "health"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "i7xmin2",
+          "at": 5.037700000017883
+        },
+        "held": [],
+        "cooldown": 1.1297815496273538
+      },
+      {
+        "id": "o7",
+        "tags": [
+          "software",
+          "design"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "45uvtq8",
+          "at": 5.310000000014902
+        },
+        "held": [],
+        "cooldown": 1.1539410556032625
+      },
+      {
+        "id": "o8",
+        "tags": [
+          "economie",
+          "linguistique"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "0uip8f3",
+          "at": 0.7936000000089406
+        },
+        "held": [],
+        "cooldown": 0.971128023526732
+      },
+      {
+        "id": "o9",
+        "tags": [
+          "biologie",
+          "energy"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "56ohgse",
+          "at": 0.4442000000029802
+        },
+        "held": [],
+        "cooldown": 0.8497948845698364
+      },
+      {
+        "id": "o10",
+        "tags": [
+          "society",
+          "systems"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "bax9x8t",
+          "at": 2.7000000000149007
+        },
+        "held": [],
+        "cooldown": 0.5646733671164167
+      },
+      {
+        "id": "o11",
+        "tags": [
+          "systems",
+          "biologie"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "jdt3tkb",
+          "at": 1.1651000000089404
+        },
+        "held": [],
+        "cooldown": 0.7484913842958087
+      },
+      {
+        "id": "o12",
+        "tags": [
+          "society",
+          "economie"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "is1zne9",
+          "at": 3.426400000005961
+        },
+        "held": [],
+        "cooldown": 1.157263593221332
+      },
+      {
+        "id": "o13",
+        "tags": [
+          "robotics",
+          "economie"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "cwlcdkf",
+          "at": 0.2626000000089407
+        },
+        "held": [],
+        "cooldown": 1.011366141934868
+      },
+      {
+        "id": "o14",
+        "tags": [
+          "society",
+          "energy"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "is1zne9",
+          "at": 0.8906000000089406
+        },
+        "held": [],
+        "cooldown": 1.1905314389320156
+      },
+      {
+        "id": "o15",
+        "tags": [
+          "psycho",
+          "energy"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "gytce3h",
+          "at": 1.1651000000089404
+        },
+        "held": [],
+        "cooldown": 1.0942729944337473
+      },
+      {
+        "id": "o16",
+        "tags": [
+          "software",
+          "biologie"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": null,
+        "held": [],
+        "cooldown": 0.8104045573000767
+      },
+      {
+        "id": "o17",
+        "tags": [
+          "robotics",
+          "gestion"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "w6o5z37",
+          "at": 0.3527000000029802
+        },
+        "held": [],
+        "cooldown": 0.6810937800154225
+      },
+      {
+        "id": "o18",
+        "tags": [
+          "economie",
+          "health"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "0uip8f3",
+          "at": 0.6304000000059604
+        },
+        "held": [],
+        "cooldown": 0.9356313546727418
+      },
+      {
+        "id": "o19",
+        "tags": [
+          "gestion",
+          "energy"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 2,
+        "sup": 0,
+        "act": 0,
+        "pending": null,
+        "held": [],
+        "cooldown": 0.5788314857820815
+      },
+      {
+        "id": "o20",
+        "tags": [
+          "data",
+          "health"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "rgfxoqj",
+          "at": 0.8906000000089406
+        },
+        "held": [],
+        "cooldown": 1.1131421055510484
+      },
+      {
+        "id": "o21",
+        "tags": [
+          "design",
+          "economie"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "exnvf8u",
+          "at": 0.4442000000029802
+        },
+        "held": [],
+        "cooldown": 0.6053757189489234
+      },
+      {
+        "id": "o22",
+        "tags": [
+          "robotics",
+          "linguistique"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "cwlcdkf",
+          "at": 0.5275
+        },
+        "held": [],
+        "cooldown": 1.0666519817186957
+      },
+      {
+        "id": "o23",
+        "tags": [
+          "linguistique",
+          "robotics"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "p2x1wzd",
+          "at": 3.870800000011921
+        },
+        "held": [],
+        "cooldown": 0.5548047056175601
+      },
+      {
+        "id": "o24",
+        "tags": [
+          "linguistique",
+          "systems"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 2,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "vnz6acj",
+          "at": 4.687100000008941
+        },
+        "held": [],
+        "cooldown": 1.0702397708162632
+      },
+      {
+        "id": "o25",
+        "tags": [
+          "data",
+          "economie"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "h5g34ho",
+          "at": 2.432700000017881
+        },
+        "held": [],
+        "cooldown": 0.535233557761037
+      },
+      {
+        "id": "o26",
+        "tags": [
+          "biologie",
+          "psycho"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "56ohgse",
+          "at": 1.0722999999970195
+        },
+        "held": [],
+        "cooldown": 1.1371113117605862
+      },
+      {
+        "id": "o27",
+        "tags": [
+          "gestion",
+          "energy"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "z4m70uv",
+          "at": 3.6078000000119212
+        },
+        "held": [],
+        "cooldown": 0.8863393812728072
+      },
+      {
+        "id": "o28",
+        "tags": [
+          "biologie",
+          "gestion"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "i7xmin2",
+          "at": 1.1651000000089404
+        },
+        "held": [],
+        "cooldown": 0.8437217970015314
+      },
+      {
+        "id": "o29",
+        "tags": [
+          "health",
+          "energy"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "fefr8u2",
+          "at": 1.1651000000089404
+        },
+        "held": [],
+        "cooldown": 0.8764975420586201
+      },
+      {
+        "id": "o30",
+        "tags": [
+          "systems",
+          "energy"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "kp142u7",
+          "at": 4.960500000014902
+        },
+        "held": [
+          "jdt3tkb"
+        ],
+        "cooldown": 0.8127373902263408
+      },
+      {
+        "id": "o31",
+        "tags": [
+          "gestion",
+          "health"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 2,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "8j5ltpo",
+          "at": 5.219900000005961
+        },
+        "held": [],
+        "cooldown": 0.7383940288801351
+      },
+      {
+        "id": "o32",
+        "tags": [
+          "design",
+          "psycho"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "exnvf8u",
+          "at": 1.5414000000059602
+        },
+        "held": [],
+        "cooldown": 0.9116438501775705
+      },
+      {
+        "id": "o33",
+        "tags": [
+          "design",
+          "systems"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "exnvf8u",
+          "at": 2.7961000000089404
+        },
+        "held": [],
+        "cooldown": 0.6497728569671541
+      },
+      {
+        "id": "o34",
+        "tags": [
+          "linguistique",
+          "systems"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": null,
+        "held": [
+          "p2x1wzd"
+        ],
+        "cooldown": 0.4991331029897198
+      },
+      {
+        "id": "o35",
+        "tags": [
+          "systems",
+          "robotics"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "ndcdjnk",
+          "at": 1.4511000000089405
+        },
+        "held": [],
+        "cooldown": 0.9308181569718366
+      },
+      {
+        "id": "o36",
+        "tags": [
+          "data",
+          "health"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "rgfxoqj",
+          "at": 1.0722999999970195
+        },
+        "held": [],
+        "cooldown": 1.1626445867447837
+      },
+      {
+        "id": "o37",
+        "tags": [
+          "psycho",
+          "society"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "gytce3h",
+          "at": 0.8906000000089406
+        },
+        "held": [],
+        "cooldown": 0.8582183786974888
+      },
+      {
+        "id": "o38",
+        "tags": [
+          "data",
+          "systems"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "zectp51",
+          "at": 0.4442000000029802
+        },
+        "held": [],
+        "cooldown": 0.7755965652662824
+      },
+      {
+        "id": "o39",
+        "tags": [
+          "design",
+          "software"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "exnvf8u",
+          "at": 0.2626000000089407
+        },
+        "held": [],
+        "cooldown": 1.1125106362404644
+      },
+      {
+        "id": "o40",
+        "tags": [
+          "robotics",
+          "psycho"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "w6o5z37",
+          "at": 1.2591000000089405
+        },
+        "held": [],
+        "cooldown": 0.7543454663683336
+      },
+      {
+        "id": "o41",
+        "tags": [
+          "energy",
+          "linguistique"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "4ywp4a4",
+          "at": 0.9807999999970196
+        },
+        "held": [],
+        "cooldown": 0.8137241012284453
+      },
+      {
+        "id": "o42",
+        "tags": [
+          "software",
+          "society"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "45uvtq8",
+          "at": 4.592900000005961
+        },
+        "held": [],
+        "cooldown": 0.7479303597939805
+      },
+      {
+        "id": "o43",
+        "tags": [
+          "software",
+          "systems"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "cimvywx",
+          "at": 0.16370000000298024
+        },
+        "held": [],
+        "cooldown": 0.5873031761392414
+      },
+      {
+        "id": "o44",
+        "tags": [
+          "psycho",
+          "systems"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "k4skl43",
+          "at": 0.6304000000059604
+        },
+        "held": [],
+        "cooldown": 0.7334973451170987
+      },
+      {
+        "id": "o45",
+        "tags": [
+          "energy",
+          "design"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "4ywp4a4",
+          "at": 0.6304000000059604
+        },
+        "held": [],
+        "cooldown": 0.6525158526963412
+      },
+      {
+        "id": "o46",
+        "tags": [
+          "systems",
+          "gestion"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "kp142u7",
+          "at": 1.3506000000089404
+        },
+        "held": [],
+        "cooldown": 0.7421792915480191
+      },
+      {
+        "id": "o47",
+        "tags": [
+          "data",
+          "systems"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "zectp51",
+          "at": 0.8906000000089406
+        },
+        "held": [],
+        "cooldown": 1.1082701132497355
+      },
+      {
+        "id": "o48",
+        "tags": [
+          "systems",
+          "economie"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "qi088gw",
+          "at": 3.0626000000089406
+        },
+        "held": [],
+        "cooldown": 0.9242228832434675
+      },
+      {
+        "id": "o49",
+        "tags": [
+          "software",
+          "systems"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "45uvtq8",
+          "at": 4.2287000000178825
+        },
+        "held": [],
+        "cooldown": 0.8592823734110664
+      },
+      {
+        "id": "o50",
+        "tags": [
+          "software",
+          "data"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": null,
+        "held": [],
+        "cooldown": 0.04922030225381374
+      },
+      {
+        "id": "o51",
+        "tags": [
+          "gestion",
+          "data"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "8j5ltpo",
+          "at": 1.4511000000089405
+        },
+        "held": [],
+        "cooldown": 0.7097859311180235
+      },
+      {
+        "id": "o52",
+        "tags": [
+          "systems",
+          "economie"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "qi088gw",
+          "at": 1.3506000000089404
+        },
+        "held": [],
+        "cooldown": 0.7827318697126762
+      },
+      {
+        "id": "o53",
+        "tags": [
+          "society",
+          "robotics"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": null,
+        "held": [
+          "ddscg2p"
+        ],
+        "cooldown": 0.6364442788387231
+      },
+      {
+        "id": "o54",
+        "tags": [
+          "energy",
+          "linguistique"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "4ywp4a4",
+          "at": 3.0626000000089406
+        },
+        "held": [],
+        "cooldown": 0.6845317966789763
+      },
+      {
+        "id": "o55",
+        "tags": [
+          "robotics",
+          "biologie"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "cwlcdkf",
+          "at": 1.895700000017881
+        },
+        "held": [],
+        "cooldown": 1.05306177096817
+      },
+      {
+        "id": "o56",
+        "tags": [
+          "economie",
+          "systems"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "k4a3o5k",
+          "at": 1.2591000000089405
+        },
+        "held": [],
+        "cooldown": 1.1671365324631964
+      },
+      {
+        "id": "o57",
+        "tags": [
+          "gestion",
+          "economie"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 2,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "8j5ltpo",
+          "at": 4.592900000005961
+        },
+        "held": [],
+        "cooldown": 0.5422372390937128
+      },
+      {
+        "id": "o58",
+        "tags": [
+          "society",
+          "software"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "bax9x8t",
+          "at": 4.147700000017882
+        },
+        "held": [],
+        "cooldown": 0.9395964236076546
+      },
+      {
+        "id": "o59",
+        "tags": [
+          "society",
+          "linguistique"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "bax9x8t",
+          "at": 1.3506000000089404
+        },
+        "held": [],
+        "cooldown": 0.9721367026597192
+      },
+      {
+        "id": "o60",
+        "tags": [
+          "economie",
+          "design"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 1,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "k4a3o5k",
+          "at": 1.0722999999970195
+        },
+        "held": [],
+        "cooldown": 0.6639824642034751
+      },
+      {
+        "id": "o61",
+        "tags": [
+          "energy",
+          "biologie"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "4ywp4a4",
+          "at": 1.1651000000089404
+        },
+        "held": [],
+        "cooldown": 0.631179214088289
+      },
+      {
+        "id": "o62",
+        "tags": [
+          "linguistique",
+          "economie"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 2,
+        "sup": 0,
+        "act": 0,
+        "pending": null,
+        "held": [],
+        "cooldown": 0.38654043700061014
+      },
+      {
+        "id": "o63",
+        "tags": [
+          "health",
+          "economie"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "fefr8u2",
+          "at": 3.9602000000178816
+        },
+        "held": [],
+        "cooldown": 0.5520073753344922
+      },
+      {
+        "id": "o64",
+        "tags": [
+          "data",
+          "biologie"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "rgfxoqj",
+          "at": 0.2626000000089407
+        },
+        "held": [],
+        "cooldown": 0.5282373691666769
+      },
+      {
+        "id": "o65",
+        "tags": [
+          "gestion",
+          "economie"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "z4m70uv",
+          "at": 4.147700000017882
+        },
+        "held": [],
+        "cooldown": 0.8295423662427175
+      },
+      {
+        "id": "o66",
+        "tags": [
+          "economie",
+          "psycho"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "fhgohah",
+          "at": 1.0722999999970195
+        },
+        "held": [],
+        "cooldown": 0.7528246143650954
+      },
+      {
+        "id": "o67",
+        "tags": [
+          "robotics",
+          "software"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "w6o5z37",
+          "at": 1.0722999999970195
+        },
+        "held": [],
+        "cooldown": 0.5611445622204282
+      },
+      {
+        "id": "o68",
+        "tags": [
+          "psycho",
+          "biologie"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "lkr5pbd",
+          "at": 1.1651000000089404
+        },
+        "held": [],
+        "cooldown": 0.7771712613746171
+      },
+      {
+        "id": "o69",
+        "tags": [
+          "linguistique",
+          "biologie"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "p2x1wzd",
+          "at": 4.592900000005961
+        },
+        "held": [],
+        "cooldown": 0.8273265510653701
+      },
+      {
+        "id": "o70",
+        "tags": [
+          "data",
+          "psycho"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "zectp51",
+          "at": 1.4511000000089405
+        },
+        "held": [],
+        "cooldown": 0.9325649923028243
+      },
+      {
+        "id": "o71",
+        "tags": [
+          "systems",
+          "robotics"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "qi088gw",
+          "at": 0.16370000000298024
+        },
+        "held": [],
+        "cooldown": 0.7367214530399239
+      },
+      {
+        "id": "o72",
+        "tags": [
+          "health",
+          "robotics"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "iwu2j3y",
+          "at": 1.5414000000059602
+        },
+        "held": [],
+        "cooldown": 0.9211095649081011
+      },
+      {
+        "id": "o73",
+        "tags": [
+          "energy",
+          "software"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "uq3ugbp",
+          "at": 2.5286000000089404
+        },
+        "held": [],
+        "cooldown": 1.18027334406161
+      },
+      {
+        "id": "o74",
+        "tags": [
+          "design",
+          "systems"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "9bgd8ze",
+          "at": 0.16370000000298024
+        },
+        "held": [],
+        "cooldown": 1.0676146930519756
+      },
+      {
+        "id": "o75",
+        "tags": [
+          "economie",
+          "psycho"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "fhgohah",
+          "at": 0.2626000000089407
+        },
+        "held": [],
+        "cooldown": 0.5064897350714691
+      },
+      {
+        "id": "o76",
+        "tags": [
+          "software",
+          "energy"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 1,
+        "sup": 0,
+        "act": 0,
+        "pending": null,
+        "held": [
+          "45uvtq8"
+        ],
+        "cooldown": 0.9704538546557318
+      },
+      {
+        "id": "o77",
+        "tags": [
+          "society",
+          "gestion"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "bax9x8t",
+          "at": 1.80740000000596
+        },
+        "held": [],
+        "cooldown": 0.967343334290957
+      },
+      {
+        "id": "o78",
+        "tags": [
+          "economie",
+          "linguistique"
+        ],
+        "needCourses": 2,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "0uip8f3",
+          "at": 0.07379999999701976
+        },
+        "held": [],
+        "cooldown": 1.0992776378755007
+      },
+      {
+        "id": "o79",
+        "tags": [
+          "psycho",
+          "health"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "k4skl43",
+          "at": 2.974500000014901
+        },
+        "held": [],
+        "cooldown": 1.0493445753300294
+      },
+      {
+        "id": "o80",
+        "tags": [
+          "systems",
+          "economie"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "jdt3tkb",
+          "at": 0.7936000000089406
+        },
+        "held": [],
+        "cooldown": 0.968175097296686
+      },
+      {
+        "id": "o81",
+        "tags": [
+          "data",
+          "health"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": null,
+        "held": [
+          "h5g34ho"
+        ],
+        "cooldown": 0.22768898833286078
+      },
+      {
+        "id": "o82",
+        "tags": [
+          "linguistique",
+          "biologie"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "p2x1wzd",
+          "at": 5.037700000017883
+        },
+        "held": [
+          "vnz6acj"
+        ],
+        "cooldown": 0.7410961904592469
+      },
+      {
+        "id": "o83",
+        "tags": [
+          "biologie",
+          "robotics"
+        ],
+        "needCourses": 2,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 1,
+        "act": 0,
+        "pending": {
+          "oid": "9edzrd5",
+          "at": 3.1534000000059605
+        },
+        "held": [],
+        "cooldown": 0.6656831663947761
+      },
+      {
+        "id": "o84",
+        "tags": [
+          "energy",
+          "linguistique"
+        ],
+        "needCourses": 4,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "uq3ugbp",
+          "at": 0.7047999999970197
+        },
+        "held": [],
+        "cooldown": 0.6442919748401665
+      },
+      {
+        "id": "o85",
+        "tags": [
+          "biologie",
+          "energy"
+        ],
+        "needCourses": 3,
+        "needSup": 0,
+        "needAct": 0,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "i7xmin2",
+          "at": 0.2626000000089407
+        },
+        "held": [],
+        "cooldown": 0.9361647235206891
+      },
+      {
+        "id": "o86",
+        "tags": [
+          "psycho",
+          "biologie"
+        ],
+        "needCourses": 4,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "gytce3h",
+          "at": 0.2626000000089407
+        },
+        "held": [],
+        "cooldown": 1.15217037852053
+      },
+      {
+        "id": "o87",
+        "tags": [
+          "biologie",
+          "systems"
+        ],
+        "needCourses": 3,
+        "needSup": 1,
+        "needAct": 1,
+        "courses": 0,
+        "sup": 0,
+        "act": 0,
+        "pending": {
+          "oid": "56ohgse",
+          "at": 1.5414000000059602
+        },
+        "held": [],
+        "cooldown": 0.6347883647385426
+      }
+    ],
+    "adminCredit": 0.06350000008717416,
+    "adminCapacity": 30,
+    "me": {
+      "id": "me",
+      "tags": [
+        "software"
+      ],
+      "needCourses": 3,
+      "needSup": 1,
+      "needAct": 1,
+      "programCredits": 90,
+      "transcript": [],
+      "feedback": {},
+      "affinity": {
+        "fields": {},
+        "kinds": {}
+      },
+      "profile": {
+        "focus": 55,
+        "applied": 50,
+        "work": 40,
+        "hours": 30
+      },
+      "courses": 1,
+      "sup": 0,
+      "act": 0,
+      "confirmed": [
+        {
+          "oid": "45uvtq8",
+          "wk": 1
+        }
+      ],
+      "held": [],
+      "pending": [],
+      "tries": 1,
+      "lapses": 0
+    },
+    "calSeen": {},
+    "calendar": [
+      {
+        "id": "c1",
+        "date": "2026-09-01",
+        "type": "rentree",
+        "fr": {
+          "label": "Rentrée des personnes étudiantes pour la plupart des facultés.",
+          "note": "Faculté de l'aménagement, Faculté des arts et des sciences et Faculté de droit : vérifiez votre calendrier facultaire."
+        },
+        "en": {
+          "label": "Start of term for most faculties.",
+          "note": "Faculté de l'aménagement, Faculté des arts et des sciences and Faculté de droit: check your faculty calendar."
+        }
+      },
+      {
+        "id": "c2",
+        "date": "2026-09-07",
+        "type": "conge",
+        "fr": {
+          "label": "Congé universitaire — Fête du Travail"
+        },
+        "en": {
+          "label": "University holiday — Labour Day"
+        }
+      },
+      {
+        "id": "c3",
+        "date": "2026-09-16",
+        "type": "limite",
+        "fr": {
+          "label": "Date limite pour modification ou annulation de choix de cours"
+        },
+        "en": {
+          "label": "Deadline to change or cancel course selection"
+        }
+      },
+      {
+        "id": "c4",
+        "date": "2026-09-30",
+        "type": "conge",
+        "fr": {
+          "label": "Congé universitaire — Journée nationale de la vérité et de la réconciliation"
+        },
+        "en": {
+          "label": "University holiday — National Day for Truth and Reconciliation"
+        }
+      },
+      {
+        "id": "c5",
+        "date": "2026-10-12",
+        "type": "conge",
+        "fr": {
+          "label": "Congé universitaire — Action de grâce"
+        },
+        "en": {
+          "label": "University holiday — Thanksgiving"
+        }
+      },
+      {
+        "id": "c6",
+        "date": "2026-10-19",
+        "end": "2026-10-25",
+        "type": "periode",
+        "fr": {
+          "label": "Période d'activités libres dans certaines unités"
+        },
+        "en": {
+          "label": "Reading week in some units"
+        }
+      },
+      {
+        "id": "c7",
+        "date": "2026-11-06",
+        "type": "limite",
+        "fr": {
+          "label": "Date limite pour l'abandon (avec frais) d'un cours"
+        },
+        "en": {
+          "label": "Deadline to withdraw from a course (fees apply)"
+        }
+      },
+      {
+        "id": "c8",
+        "date": "2026-12-23",
+        "type": "fin",
+        "fr": {
+          "label": "Fin du trimestre"
+        },
+        "en": {
+          "label": "End of term"
+        }
+      },
+      {
+        "id": "c9",
+        "date": "2026-12-24",
+        "end": "2027-01-04",
+        "type": "conge",
+        "fr": {
+          "label": "Congés universitaires — Fêtes de fin d'année"
+        },
+        "en": {
+          "label": "University holidays — Year-end break"
+        }
+      }
+    ],
+    "termStart": "2026-09-01T04:00:00.000Z",
+    "terms": [
+      {
+        "id": "t0",
+        "live": true,
+        "req": {
+          "courses": 3,
+          "supervised": 1,
+          "activities": 1,
+          "programCredits": 90
+        },
+        "intents": []
+      },
+      {
+        "id": "t1",
+        "live": false,
+        "req": {
+          "courses": 3,
+          "supervised": 0,
+          "activities": 1
+        },
+        "intents": [
+          {
+            "id": "fayyqf9",
+            "titleKey": "course",
+            "kind": "course",
+            "field": "software",
+            "code": "IFT1025",
+            "name": "Programmation 2"
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "live": false,
+        "req": {
+          "courses": 1,
+          "supervised": 1,
+          "activities": 0
+        },
+        "intents": [
+          {
+            "id": "3muy4pb",
+            "titleKey": "course",
+            "kind": "course",
+            "field": "software",
+            "code": "IFT2255",
+            "name": "Génie logiciel"
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "live": false,
+        "req": {
+          "courses": 3,
+          "supervised": 1,
+          "activities": 1
+        },
+        "intents": [
+          {
+            "id": "d5r8r02",
+            "titleKey": "course",
+            "kind": "course",
+            "field": "software",
+            "code": "IFT1015",
+            "name": "Programmation 1"
+          }
+        ]
+      }
+    ],
+    "tuning": {
+      "disengageBacklog": 10,
+      "disengageDepth": 0.51,
+      "popularityGain": 1.53,
+      "adminShare": 0.78
+    },
+    "_seen": {
+      "nqen1fya": true,
+      "nzls0xa1": true,
+      "nkua83lz": true,
+      "n1000wu2": true,
+      "njdoxbb4": true,
+      "n4f3lki7": true,
+      "nydja8yq": true,
+      "nvnz6acj": true,
+      "njdt3tkb": true,
+      "n67z31a4": true,
+      "nddscg2p": true,
+      "fkua83lz": true,
+      "fqen1fya": true,
+      "nim6vyqq": true,
+      "nh5g34ho": true
+    }
+  }
+}
