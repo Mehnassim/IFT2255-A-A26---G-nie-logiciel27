@@ -115,6 +115,7 @@
             <span id="course-count" class="count">0 cours</span>
           </div>
           <p id="session-note" class="session-note">Session actuelle — les cours ajoutés ici seront conservés.</p>
+          <div id="schedule-alert" class="schedule-alert" role="status" hidden></div>
           <details class="disclosure-panel session-details" open>
             <summary>Détails de la session</summary>
             <div class="disclosure-content">
@@ -152,11 +153,30 @@
               </div>
             </div>
           </details>
+          <button id="view-requests" class="requests-button" type="button" aria-expanded="false">
+            Voir les demandes envoyées <span id="request-count">0</span>
+          </button>
+          <div id="requests-panel" class="requests-panel" hidden>
+            <strong>Demandes envoyées</strong>
+            <div id="requests-list"></div>
+          </div>
           <div class="plan-actions">
             <button id="reset-plan" class="reset-button">Réinitialiser</button>
+            <button id="view-calendar" class="calendar-button">Voir le calendrier</button>
             <button id="save-plan" class="save-button">Enregistrer mon plan <span>→</span></button>
           </div>
         </aside>
+      </section>
+
+      <section class="calendar-page workflow-page" id="calendar-step" hidden aria-hidden="true">
+        <div class="calendar-heading">
+          <div>
+            <p class="eyebrow">Calendrier de la session</p>
+            <h2 id="calendar-title">Semaine de la session</h2>
+          </div>
+          <button id="back-to-planner" class="reset-button">← Retour à la planification</button>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
       </section>
     </main>
 
