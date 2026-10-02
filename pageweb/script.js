@@ -153,15 +153,6 @@ function renderCalendar() {
   if (unscheduled.length) calendarGrid.insertAdjacentHTML("beforeend", `<div class="calendar-unscheduled"><strong>Horaire à confirmer</strong><span>${unscheduled.map((course) => course.code).join(", ")}</span></div>`);
 }
 
-function showScheduleAlert(code, previousSchedule, nextSchedule) {
-  scheduleAlert.textContent = `${code} : horaire changé de « ${previousSchedule} » à « ${nextSchedule} ».`;
-  scheduleAlert.hidden = false;
-  window.clearTimeout(showScheduleAlert.timer);
-  showScheduleAlert.timer = window.setTimeout(() => {
-    scheduleAlert.hidden = true;
-  }, 5000);
-}
-
 function getAvailableCourses() {
   const fieldCourses = courses.filter((course) => course.field === selectedField);
   return fieldCourses.map((course, index) => ({
@@ -326,7 +317,7 @@ function renderCourses() {
     const tooManyCredits = currentMetrics.credits + course.credits > MAX_SESSION_CREDITS && !alreadyAdded;
     const scheduleConflict = !alreadyAdded && !getCompatibleSchedule(course, currentPlan);
     const scheduleOptions = course.schedules.map((schedule) => `<option value="${schedule}" ${getSchedule(course) === schedule ? "selected" : ""}>${schedule}</option>`).join("");
-    return { course, missing, locked, alreadyAdded, completedElsewhere, tooMany, tooManyCredits, scheduleConflict, unavailable: locked || alreadyAdded || completedElsewhere || tooMany || tooManyCredits || scheduleConflict };
+    return { course, missing, locked, alreadyAdded, completedElsewhere, tooMany, tooManyCredits, scheduleConflict, unavailable: locked || alreadyAdded || completedElsewhere || tooMany || tooManyCredits };
   });
   const matching = classified.filter(({ course }) => `${course.code} ${course.name}`.toLowerCase().includes(query));
   const available = matching.filter((item) => !item.unavailable);
@@ -352,16 +343,12 @@ function renderCourses() {
     const course = getAvailableCourses().find((item) => item.code === button.dataset.code);
     const plan = sessionPlans[selectedSession];
     if (!course || getPlanMetrics(plan).credits + course.credits > MAX_SESSION_CREDITS) return;
-    const compatibleSchedule = getCompatibleSchedule(course, plan);
-    if (!compatibleSchedule) return;
-    selectedSchedules[course.code] = compatibleSchedule;
+    selectedSchedules[course.code] = getSchedule(course);
     plan.push(course.code);
     render();
   }));
   list.querySelectorAll("[data-schedule-code]").forEach((select) => select.addEventListener("change", () => {
-    const previousSchedule = selectedSchedules[select.dataset.scheduleCode] || select.options[0].value;
     selectedSchedules[select.dataset.scheduleCode] = select.value;
-    if (previousSchedule !== select.value) showScheduleAlert(select.dataset.scheduleCode, previousSchedule, select.value);
     render();
   }));
   list.querySelectorAll("[data-request-code]").forEach((button) => button.addEventListener("click", () => toggleRequest(button.dataset.requestCode)));
