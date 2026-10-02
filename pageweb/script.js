@@ -117,17 +117,49 @@ const availableCount = document.querySelector("#available-count");
 const unavailableCount = document.querySelector("#unavailable-count");
 const completedCoursesList = document.querySelector("#completed-courses");
 const alertsList = document.querySelector("#alerts-list");
+const scheduleAlert = document.querySelector("#schedule-alert");
+const calendarStep = document.querySelector("#calendar-step");
+const calendarTitle = document.querySelector("#calendar-title");
+const calendarGrid = document.querySelector("#calendar-grid");
+const viewRequestsButton = document.querySelector("#view-requests");
+const requestsPanel = document.querySelector("#requests-panel");
+const requestsList = document.querySelector("#requests-list");
+const requestCount = document.querySelector("#request-count");
 const domainStep = document.querySelector("#field-step");
 const completedStep = document.querySelector("#completed-step");
 const plannerStep = document.querySelector("#planner-step");
 
 function showWorkflowStep(step) {
-  [domainStep, completedStep, plannerStep].forEach((page) => {
+  [domainStep, completedStep, plannerStep, calendarStep].forEach((page) => {
     const active = page === step;
     page.hidden = !active;
     page.classList.toggle("active", active);
     page.setAttribute("aria-hidden", String(!active));
   });
+}
+
+function renderCalendar() {
+  const session = sessions.find((item) => item.id === selectedSession);
+  const days = ["Lun", "Mar", "Mer", "Jeu", "Ven"];
+  const coursesByDay = Object.fromEntries(days.map((day) => [day, []]));
+  const unscheduled = [];
+  sessionPlans[selectedSession].map(getExportCourse).forEach((course) => {
+    const slot = getScheduleSlot(course.schedule);
+    if (slot && coursesByDay[slot.day]) coursesByDay[slot.day].push(course);
+    else unscheduled.push(course);
+  });
+  calendarTitle.textContent = `Semaine de ${session.label}`;
+  calendarGrid.innerHTML = days.map((day) => `<div class="calendar-day"><h3>${day}</h3><div class="calendar-events">${coursesByDay[day].length ? coursesByDay[day].map((course) => `<article class="calendar-event"><strong>${course.code}</strong><span>${course.name}</span><small>${course.schedule}</small></article>`).join("") : '<p class="calendar-empty">Aucun cours</p>'}</div></div>`).join("");
+  if (unscheduled.length) calendarGrid.insertAdjacentHTML("beforeend", `<div class="calendar-unscheduled"><strong>Horaire à confirmer</strong><span>${unscheduled.map((course) => course.code).join(", ")}</span></div>`);
+}
+
+function showScheduleAlert(code, previousSchedule, nextSchedule) {
+  scheduleAlert.textContent = `${code} : horaire changé de « ${previousSchedule} » à « ${nextSchedule} ».`;
+  scheduleAlert.hidden = false;
+  window.clearTimeout(showScheduleAlert.timer);
+  showScheduleAlert.timer = window.setTimeout(() => {
+    scheduleAlert.hidden = true;
+  }, 5000);
 }
 
 function getAvailableCourses() {
@@ -214,6 +246,20 @@ function renderAlerts() {
   elevated.forEach((course) => alerts.push({ level: "warning", text: `${course.code} a un contingentement élevé.` }));
   Object.entries(requestStatuses).forEach(([code, status]) => alerts.push({ level: "info", text: `${code} : demande ${status.toLowerCase()}.` }));
   alertsList.innerHTML = alerts.map((alert) => `<span class="alert-item ${alert.level}">${alert.text}</span>`).join("");
+}
+
+function renderRequests() {
+  const requests = Object.entries(requestStatuses);
+  requestCount.textContent = requests.length;
+  viewRequestsButton.disabled = requests.length === 0;
+  if (!requests.length) {
+    requestsPanel.hidden = true;
+    viewRequestsButton.setAttribute("aria-expanded", "false");
+  }
+  requestsList.innerHTML = requests.length ? requests.map(([code, status]) => {
+    const course = courses.find((item) => item.code === code);
+    return `<div class="request-row"><span><strong>${code}</strong> ${course?.name || "Cours"}</span><small>${status}</small></div>`;
+  }).join("") : '<p class="empty-requests">Aucune demande envoyée.</p>';
 }
 
 function toggleRequest(code) {
@@ -312,7 +358,9 @@ function renderCourses() {
     render();
   }));
   list.querySelectorAll("[data-schedule-code]").forEach((select) => select.addEventListener("change", () => {
+    const previousSchedule = selectedSchedules[select.dataset.scheduleCode] || select.options[0].value;
     selectedSchedules[select.dataset.scheduleCode] = select.value;
+    if (previousSchedule !== select.value) showScheduleAlert(select.dataset.scheduleCode, previousSchedule, select.value);
     render();
   }));
   list.querySelectorAll("[data-request-code]").forEach((button) => button.addEventListener("click", () => toggleRequest(button.dataset.requestCode)));
@@ -392,6 +440,48 @@ function render() {
   renderPlan();
   renderValidation();
   renderAlerts();
+  renderRequests();
+  renderCalendar();
+}
+
+function getExportCourse(code) {
+  const course = courses.find((item) => item.code === code);
+  if (!course) return { code, name: "Cours inconnu" };
+  return {
+    code: course.code,
+    name: course.name,
+    schedule: selectedSchedules[code] || courseDetails[code]?.schedules?.[0] || "Horaire à confirmer",
+    credits: courseDetails[code]?.credits || 3
+  };
+}
+
+function downloadPlan() {
+  const savedPlan = {
+    exportedAt: new Date().toISOString(),
+    field: {
+      id: selectedField,
+      name: labels[selectedField]
+    },
+    completedCourses: completedCourses.map(getExportCourse),
+    sessions: sessions.map((session) => ({
+      id: session.id,
+      name: session.label,
+      courses: sessionPlans[session.id].map(getExportCourse)
+    })),
+    settings: {
+      sessionsToPlan: Number(sessionTotalInput.value || 1),
+      includeSummer: includeSummerInput.checked,
+      selectedSession,
+      difficulty
+    }
+  };
+  const file = new Blob([JSON.stringify(savedPlan, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `mon-cheminement-${selectedField}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 document.querySelectorAll(".field-option").forEach((button) => button.addEventListener("click", () => {
@@ -403,6 +493,15 @@ document.querySelectorAll(".field-option").forEach((button) => button.addEventLi
 document.querySelector("#to-completed").addEventListener("click", () => showWorkflowStep(completedStep));
 document.querySelector("#back-to-domain").addEventListener("click", () => showWorkflowStep(domainStep));
 document.querySelector("#to-planner").addEventListener("click", () => showWorkflowStep(plannerStep));
+document.querySelector("#view-calendar").addEventListener("click", () => {
+  renderCalendar();
+  showWorkflowStep(calendarStep);
+});
+document.querySelector("#back-to-planner").addEventListener("click", () => showWorkflowStep(plannerStep));
+viewRequestsButton.addEventListener("click", () => {
+  requestsPanel.hidden = !requestsPanel.hidden;
+  viewRequestsButton.setAttribute("aria-expanded", String(!requestsPanel.hidden));
+});
 sessionSelect.addEventListener("change", () => {
   selectedSession = sessionSelect.value;
   updatePlanningSettings();
@@ -437,7 +536,8 @@ document.querySelectorAll(".course-tab").forEach((button) => button.addEventList
   renderCourses();
 }));
 document.querySelector("#save-plan").addEventListener("click", (event) => {
-  event.currentTarget.innerHTML = "Plans enregistrés <span>✓</span>";
+  downloadPlan();
+  event.currentTarget.innerHTML = "Fichier téléchargé <span>✓</span>";
 });
 document.querySelector("#reset-plan").addEventListener("click", () => {
   Object.keys(sessionPlans).forEach((sessionId) => {
