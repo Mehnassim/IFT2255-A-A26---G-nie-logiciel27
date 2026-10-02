@@ -3,14 +3,14 @@
 
 graph LR
 
-    student[Personne étudiante - principal]
+    student[Personne étudiante <br/> principal]
     sysex[Système institu. - externe]
 
     subgraph MC [Système visé]
         cu1([CU1 - Consulter son cheminement])
         cu2([CU2 - Rechercher des activités])
         cu3([CU3 - Consulter les alertes et échéances])
-        cu4([CU4 - Ajouter une activité au plan])
+        cu4([CU4 - Ajouter une activité <br/>au plan])
         cu5([CU5 - Retirer une activité du plan])
         cu6([CU6 - Vérifier la conformité du plan])
         cu7([CU7 - Envoyer une demande<br/>à un superviseur])
