@@ -48,5 +48,5 @@ Github copilot: Utilisé pour commit et aide avec les commandes git.
 
 # Diagramme
 
-[Diagramme des cas d'utilisation](Diagramme/CasUtilisation.md)
+[Diagramme](Diagramme)
 
