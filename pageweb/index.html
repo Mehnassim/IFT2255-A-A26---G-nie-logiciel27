@@ -8,19 +8,19 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <header class="topbar">
+    <header class="topbar sequence-reveal sequence-header">
       <a class="brand" href="#">Mon cheminement</a>
       <span class="student">Prototype de planification</span>
     </header>
 
     <main class="layout">
-      <section class="intro">
+      <section class="intro sequence-reveal sequence-intro">
         <p class="eyebrow">Planification de session</p>
         <h1>Planifier une session</h1>
         <p>Sélectionnez un domaine et vérifiez les contraintes avant d’ajouter des cours.</p>
       </section>
 
-      <section class="field-picker">
+      <section class="field-picker sequence-reveal sequence-field" id="field-step">
         <div>
           <p class="eyebrow">1. Votre domaine d’études</p>
           <h2>Domaine d’études</h2>
@@ -44,7 +44,7 @@
         </div>
       </section>
 
-      <section class="planner">
+      <section class="planner sequence-reveal sequence-planner is-gated" id="planner-step" aria-hidden="true">
         <div class="course-column">
           <div class="section-heading">
             <div>
@@ -84,11 +84,13 @@
             </label>
             <p class="credit-target">Maximum : 18 crédits par session</p>
           </div>
-          <div class="completed-settings">
-            <p class="eyebrow">Cours déjà complétés</p>
-            <p class="panel-hint">Cochez les cours suivis avant d’utiliser cet outil.</p>
-            <div id="completed-courses" class="completed-courses"></div>
-          </div>
+          <details class="disclosure-panel">
+            <summary>Cours déjà complétés</summary>
+            <div class="completed-settings">
+              <p class="panel-hint">Cochez les cours suivis avant d’utiliser cet outil.</p>
+              <div id="completed-courses" class="completed-courses"></div>
+            </div>
+          </details>
           <div class="plan-header">
             <div>
               <p class="eyebrow">3. Ma session</p>
@@ -106,34 +108,43 @@
             <span id="course-count" class="count">0 cours</span>
           </div>
           <p id="session-note" class="session-note">Session actuelle — les cours ajoutés ici seront conservés.</p>
-          <div class="difficulty-picker">
-            <span class="difficulty-label">Difficulté de la session</span>
-            <div class="difficulty-options" role="group" aria-label="Difficulté de la session">
-              <button class="difficulty-option" data-difficulty="light">Légère <small>max. 6 h / semaine</small></button>
-              <button class="difficulty-option selected" data-difficulty="balanced">Équilibrée <small>max. 12 h / semaine</small></button>
-              <button class="difficulty-option" data-difficulty="intense">Chargée <small>13 h et +</small></button>
+          <details class="disclosure-panel session-details" open>
+            <summary>Détails de la session</summary>
+            <div class="disclosure-content">
+              <div class="difficulty-picker">
+                <span class="difficulty-label">Difficulté de la session</span>
+                <div class="difficulty-options" role="group" aria-label="Difficulté de la session">
+                  <button class="difficulty-option" data-difficulty="light">Légère <small>max. 6 h / semaine</small></button>
+                  <button class="difficulty-option selected" data-difficulty="balanced">Équilibrée <small>max. 12 h / semaine</small></button>
+                  <button class="difficulty-option" data-difficulty="intense">Chargée <small>13 h et +</small></button>
+                </div>
+              </div>
+              <div id="validation" class="validation neutral">
+                <span class="validation-icon">i</span>
+                <div><strong>Vérification des préalables</strong><p>Ajoutez un cours pour commencer.</p></div>
+              </div>
+              <div id="constraints" class="constraints">
+                <strong>Contraintes de la session</strong>
+                <span id="constraint-summary">0 / 18 crédits · 0 h / semaine</span>
+                <small>Plafond : 18 crédits par session et 18 h par semaine.</small>
+              </div>
             </div>
-          </div>
+          </details>
           <div id="plan-list" class="plan-list">
             <div class="empty-state">
               <span>＋</span>
               <p>Ajoutez des cours depuis la liste pour construire votre session.</p>
             </div>
           </div>
-          <div id="validation" class="validation neutral">
-            <span class="validation-icon">i</span>
-            <div><strong>Vérification des préalables</strong><p>Ajoutez un cours pour commencer.</p></div>
-          </div>
-          <div id="constraints" class="constraints">
-            <strong>Contraintes de la session</strong>
-            <span id="constraint-summary">0 / 18 crédits · 0 h / semaine</span>
-            <small>Plafond : 18 crédits par session et 18 h par semaine.</small>
-          </div>
-          <div class="time-alert"><strong>Suivi du temps</strong><span>Les places et les demandes peuvent changer avant la date limite.</span></div>
-          <div class="alerts-panel">
-            <strong>Alertes et échéances</strong>
-            <div id="alerts-list"></div>
-          </div>
+          <details class="disclosure-panel notice-details">
+            <summary>Alertes et échéances</summary>
+            <div class="disclosure-content">
+              <div class="time-alert"><strong>Suivi du temps</strong><span>Les places et les demandes peuvent changer avant la date limite.</span></div>
+              <div class="alerts-panel">
+                <div id="alerts-list"></div>
+              </div>
+            </div>
+          </details>
           <div class="plan-actions">
             <button id="reset-plan" class="reset-button">Réinitialiser</button>
             <button id="save-plan" class="save-button">Enregistrer mon plan <span>→</span></button>
@@ -142,6 +153,6 @@
       </section>
     </main>
 
-    <footer><span>Mon cheminement</span><span>Prototype client · Planification indicative</span></footer>
+    <footer class="sequence-reveal sequence-footer"><span>Mon cheminement</span><span>Prototype client · Planification indicative</span></footer>
   </body>
 </html>

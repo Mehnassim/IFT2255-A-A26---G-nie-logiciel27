@@ -117,6 +117,7 @@ const availableCount = document.querySelector("#available-count");
 const unavailableCount = document.querySelector("#unavailable-count");
 const completedCoursesList = document.querySelector("#completed-courses");
 const alertsList = document.querySelector("#alerts-list");
+const plannerStep = document.querySelector("#planner-step");
 
 function getAvailableCourses() {
   const fieldCourses = courses.filter((course) => course.field === selectedField);
@@ -385,6 +386,8 @@ function render() {
 document.querySelectorAll(".field-option").forEach((button) => button.addEventListener("click", () => {
   selectedField = button.dataset.field;
   document.querySelectorAll(".field-option").forEach((option) => option.classList.toggle("selected", option === button));
+  plannerStep.classList.add("is-unlocked");
+  plannerStep.setAttribute("aria-hidden", "false");
   search.value = "";
   render();
 }));
@@ -441,6 +444,8 @@ document.querySelector("#reset-plan").addEventListener("click", () => {
   sessionSelect.value = selectedSession;
   search.value = "";
   document.querySelectorAll(".field-option").forEach((option) => option.classList.toggle("selected", option.dataset.field === selectedField));
+  plannerStep.classList.remove("is-unlocked");
+  plannerStep.setAttribute("aria-hidden", "true");
   document.querySelectorAll(".difficulty-option").forEach((option) => option.classList.toggle("selected", option.dataset.difficulty === difficulty));
   document.querySelectorAll(".course-tab").forEach((tab) => {
     const active = tab.dataset.courseFilter === courseFilter;
