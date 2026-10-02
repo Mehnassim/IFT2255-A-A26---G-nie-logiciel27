@@ -13,7 +13,7 @@ graph LR
         cu4([CU4 - Ajouter une activité au plan])
         cu5([CU5 - Retirer une activité du plan])
         cu6([CU6 - Vérifier la conformité du plan])
-        cu7([CU7 - Envoyer une demande])
+        cu7([CU7 - Envoyer une demande<br/>à un superviseur])
         cu8([CU8 - Suivre une demande])
         cu9([CU9 - Planifier une session <br/>future])
         cu10([CU10 - Configurer profil])
