@@ -294,11 +294,12 @@ function renderCourses() {
   list.innerHTML = visible.length ? visible.map(({ course, missing, locked, alreadyAdded, completedElsewhere, tooMany, tooManyCredits, scheduleConflict, unavailable }) => {
     const scheduleOptions = course.schedules.map((schedule) => `<option value="${schedule}" ${getSchedule(course) === schedule ? "selected" : ""}>${schedule}</option>`).join("");
     const request = requestStatuses[course.code];
+    const requiresRequest = course.contention === "élevé";
     return `<article class="course-card ${locked ? "locked" : ""}">
       <div class="course-info"><div class="course-code">${course.code}</div><div class="course-name">${course.name}</div>
       ${alreadyAdded ? '<div class="prereq">Déjà ajouté à cette session</div>' : completedElsewhere ? '<div class="lock-note">Cours déjà complété dans une autre session</div>' : tooManyCredits ? '<div class="lock-note">Le plafond de 18 crédits est atteint</div>' : tooMany ? '<div class="lock-note">Limite de cette session atteinte</div>' : scheduleConflict ? '<div class="lock-note">Aucun horaire compatible avec cette session</div>' : course.prereqs.length ? `<div class="${locked ? "lock-note" : "prereq"}">${locked ? "Préalable à compléter avant cette session : " + missing.join(", ") : "Préalables complétés : " + course.prereqs.join(", ")}</div>` : "<div class=\"prereq\">Aucun préalable</div>"}<div class="contention ${course.contention}">Contingentement : ${course.contention}</div>${request ? `<div class="request-status">Demande : ${request}</div>` : ""}<label class="schedule-picker">Horaire<select data-schedule-code="${course.code}">${scheduleOptions}</select></label></div>
-      <button class="add-button" data-code="${course.code}" ${unavailable ? "disabled" : ""} aria-label="Ajouter ${course.code}">${alreadyAdded ? "✓" : "＋"}</button>
-      ${course.contention === "élevé" && !alreadyAdded ? `<button class="request-button" data-request-code="${course.code}">${request ? "Annuler la demande" : "Demander une place"}</button>` : ""}
+      ${!requiresRequest ? `<button class="add-button" data-code="${course.code}" ${unavailable ? "disabled" : ""} aria-label="Ajouter ${course.code}">${alreadyAdded ? "✓" : "＋"}</button>` : ""}
+      ${requiresRequest && !alreadyAdded ? `<button class="request-button" data-request-code="${course.code}">${request ? "Annuler la demande" : "Demander une place"}</button>` : ""}
     </article>`;
   }).join("") : '<div class="no-result">Aucun cours trouvé.</div>';
   list.querySelectorAll(".add-button:not(:disabled)").forEach((button) => button.addEventListener("click", () => {
