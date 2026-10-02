@@ -25,8 +25,11 @@
 .sequence-planner{animation-delay:.64s}
 .sequence-footer{animation-delay:.86s}
 @keyframes sequence-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.planner.is-gated{display:none}
-.planner.is-gated.is-unlocked{display:grid;animation:sequence-reveal .45s ease-out forwards}
+.workflow-page[hidden]{display:none}
+.workflow-page.active{animation:sequence-reveal .35s ease-out both}
+.workflow-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.workflow-actions-between{align-items:center;justify-content:space-between}
+.workflow-completed-list{max-height:280px;margin-top:16px;padding:10px;border:1px solid var(--line);overflow:auto}
 @media(prefers-reduced-motion:reduce){.sequence-reveal{opacity:1;animation:none}.disclosure-content{animation:none}}
 
 /* Présentation volontairement sobre pour le prototype de phase 1. */

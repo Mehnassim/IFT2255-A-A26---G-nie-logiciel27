@@ -20,7 +20,7 @@
         <p>Sélectionnez un domaine et vérifiez les contraintes avant d’ajouter des cours.</p>
       </section>
 
-      <section class="field-picker sequence-reveal sequence-field" id="field-step">
+      <section class="field-picker workflow-page sequence-reveal sequence-field active" id="field-step">
         <div>
           <p class="eyebrow">1. Votre domaine d’études</p>
           <h2>Domaine d’études</h2>
@@ -42,9 +42,23 @@
             <span class="radio"></span>
           </button>
         </div>
+        <div class="workflow-actions">
+          <button id="to-completed" class="save-button">Continuer vers les cours complétés <span>→</span></button>
+        </div>
       </section>
 
-      <section class="planner sequence-reveal sequence-planner is-gated" id="planner-step" aria-hidden="true">
+      <section class="field-picker workflow-page" id="completed-step" hidden aria-hidden="true">
+        <p class="eyebrow">2. Votre progression</p>
+        <h2>Cours déjà complétés</h2>
+        <p class="panel-hint">Cochez les cours suivis avant d’utiliser cet outil.</p>
+        <div id="completed-courses" class="completed-courses workflow-completed-list"></div>
+        <div class="workflow-actions workflow-actions-between">
+          <button id="back-to-domain" class="reset-button">← Domaine</button>
+          <button id="to-planner" class="save-button">Continuer vers la planification <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="planner workflow-page" id="planner-step" hidden aria-hidden="true">
         <div class="course-column">
           <div class="section-heading">
             <div>
@@ -84,13 +98,6 @@
             </label>
             <p class="credit-target">Maximum : 18 crédits par session</p>
           </div>
-          <details class="disclosure-panel">
-            <summary>Cours déjà complétés</summary>
-            <div class="completed-settings">
-              <p class="panel-hint">Cochez les cours suivis avant d’utiliser cet outil.</p>
-              <div id="completed-courses" class="completed-courses"></div>
-            </div>
-          </details>
           <div class="plan-header">
             <div>
               <p class="eyebrow">3. Ma session</p>
