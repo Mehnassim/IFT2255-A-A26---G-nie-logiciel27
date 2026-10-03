@@ -1,4 +1,4 @@
-
+Flux 1 — Traiter la réponse à une demande
 ```mermaid
 
     swimlane-beta TD
