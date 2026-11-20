@@ -27,8 +27,22 @@ Ce qui reste à faire:
 
 # Installation
 
-1. telecharger le fichier zip et l'extraire
-2. cliquer sur le fichier index.html
+L’application utilise `fetch` pour communiquer avec l’API Planifium. Elle ne doit
+pas être ouverte directement avec `file://`, car les navigateurs bloquent les
+requêtes vers l’API depuis ce type de page.
+
+1. Télécharger le projet et l’extraire.
+2. Ouvrir un terminal dans le dossier du projet.
+3. Démarrer un serveur local :
+
+   ```bash
+   cd pageweb
+   python3 -m http.server 8000
+   ```
+
+4. Ouvrir [http://localhost:8000](http://localhost:8000) dans le navigateur.
+
+Pour arrêter le serveur, retourner au terminal et appuyer sur `Ctrl+C`.
 
 
 
@@ -49,4 +63,3 @@ Github copilot: Utilisé pour commit et aide avec les commandes git.
 # Diagramme
 
 [Diagramme](Diagramme)
-

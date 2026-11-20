@@ -1,64 +1,11 @@
-const courses = [
-    { "field": "informatique", "code": "IFT1005", "name": "Design et développement Web", "prerequis": []},
-    { "field": "informatique", "code": "IFT1015", "name": "Programmation 1", "prerequis": [] },
-    { "field": "informatique", "code": "IFT1025", "name": "Programmation 2", "prerequis": ["IFT1015"] },
-    { "field": "informatique", "code": "IFT2255", "name": "Génie logiciel", "prerequis": ["IFT1025"] },
-    { "field": "informatique", "code": "IFT1065", "name": "Structures discrètes en informatique", "prerequis": [] },
-    { "field": "informatique", "code": "IFT1215", "name": "Introduction aux systèmes informatiques", "prerequis": [] },
-    { "field": "informatique", "code": "IFT1227", "name": "Architecture des ordinateurs 1", "prerequis": ["IFT1065", "IFT1215"] },
-    { "field": "informatique", "code": "IFT1575", "name": "Modèles de recherche opérationnelle", "prerequis": [] },
-    { "field": "informatique", "code": "IFT2015", "name": "Structures de données", "prerequis": ["IFT1025", "IFT1065"] },
-    { "field": "informatique", "code": "IFT2035", "name": "Concepts des langages de programmation", "prerequis": ["IFT1025"] },
-    { "field": "informatique", "code": "IFT2105", "name": "Introduction à l'informatique théorique", "prerequis": ["IFT1015","IFT1065"] },
-    { "field": "informatique", "code": "IFT2125", "name": "Introduction à l'algorithmique", "prerequis": ["IFT2015"] },
-    { "field": "informatique", "code": "IFT2245", "name": "Systèmes d'exploitation", "prerequis": ["IFT1227", "IFT2035"] },
-    { "field": "informatique", "code": "IFT2505", "name": "Optimisation linéaire", "prerequis": [] },
-    { "field": "informatique", "code": "IFT3065", "name": "Langages de programmation et compilation", "prerequis": ["IFT2035"] },
-    { "field": "informatique", "code": "IFT3275", "name": "Sécurité informatique", "prerequis": [] },
-    { "field": "informatique", "code": "IFT3295", "name": "Bio-informatique", "prerequis": ["IFT2015"] },
-    { "field": "informatique", "code": "IFT3325", "name": "Téléinformatique", "prerequis": ["IFT2245"] },
-    { "field": "informatique", "code": "IFT3395", "name": "Fondements de l'apprentissage machine", "prerequis": ["IFT2125"] },
-    { "field": "informatique", "code": "IFT3700", "name": "Introduction à la science des données", "prerequis": ["IFT2015"] },
-    { "field": "informatique", "code": "IFT3913", "name": "Qualité du logiciel et métriques", "prerequis": ["IFT2255"] },
+let courses = [];
 
-    { "field": "mathematiques", "code": "MAT1400", "name": "Calcul 1", "prerequis": [] },
-    { "field": "mathematiques", "code": "MAT1500", "name": "Mathématiques discrètes", "prerequis": [] },
-    { "field": "mathematiques", "code": "MAT1600", "name": "Algèbre linéaire", "prerequis": [] },
-    { "field": "mathematiques", "code": "STT1700", "name": "Introduction à la statistique", "prerequis": [] },
-    { "field": "mathematiques", "code": "MAT1000", "name": "Analyse 1", "prerequis": [] },
-    { "field": "mathematiques", "code": "MAT1720", "name": "Probabilités", "prerequis": [] },
-    { "field": "mathematiques", "code": "MAT1681", "name": "Math. assistées par ordinateur", "prerequis": ["MAT1400", "MAT1600"] },
-    { "field": "mathematiques", "code": "MAT2115", "name": "Équations différentielles", "prerequis": ["MAT1400", "MAT1600"] },
-    { "field": "mathematiques", "code": "MAT2050", "name": "Analyse 2", "prerequis": ["MAT1000"] },
-    { "field": "mathematiques", "code": "MAT2600", "name": "Algèbre 1", "prerequis": ["MAT1600"] },
-    { "field": "mathematiques", "code": "MAT2717", "name": "Processus stochastiques", "prerequis": ["MAT1600", "MAT1720"] },
-    { "field": "mathematiques", "code": "MAT3632", "name": "Théorie des nombres", "prerequis": ["MAT1500","MAT2600"] },
-    { "field": "mathematiques", "code": "MAT2100", "name": "Analyse 3", "prerequis": ["MAT1000"] },
-    { "field": "mathematiques", "code": "MAT2130", "name": "Variable complexe", "prerequis": ["MAT1000"] },
-    { "field": "mathematiques", "code": "MAT2611", "name": "Algèbre 2", "prerequis": ["MAT2600"] },
-    { "field": "mathematiques", "code": "MAT2719", "name": "Marches et graphes aléatoires", "prerequis": ["MAT1000","MAT1720"] },
-    { "field": "mathematiques", "code": "MAT2300", "name": "Géométrie différentielle", "prerequis": ["MAT1000", "MAT1600", "MAT1400"] },
-    { "field": "mathematiques", "code": "MAT2412", "name": "Analyse numérique", "prerequis": ["MAT1600", "MAT1400"] },
-
-
-    { "field": "chimie", "code": "CHM1301", "name": "Structure et réactivité moléculaire 1", "prerequis": [] },
-    { "field": "chimie", "code": "CHM1401", "name": "Chimie physique 1: thermodynamique chimique", "prerequis": [] },
-    { "field": "chimie", "code": "CHM1501", "name": "Chimie expérimentale 1", "prerequis": [] },
-    { "field": "chimie", "code": "CHM1503", "name": "Analyses moléculaires par spectroscopie", "prerequis": [] },
-    { "field": "chimie", "code": "CHM1510", "name": "Communication scientifique et carrières en chimie", "prerequis": [] },
-    { "field": "chimie", "code": "CHM1511", "name": "Numératie en chimie", "prerequis": [] },
-    { "field": "chimie", "code": "CHM1201", "name": "Structure atomique et moléculaire inorganique", "prerequis": [] },
-    { "field": "chimie", "code": "CHM1302", "name": "Structure et réactivité moléculaire 2", "prerequis": ["CHM1301"] },
-    { "field": "chimie", "code": "CHM1402", "name": "Chimie physique 2: équilibres et cinétique", "prerequis": ["CHM1401"] },
-    { "field": "chimie", "code": "CHM1502", "name": "Chimie expérimentale 2", "prerequis": ["CHM1501"] },
-    { "field": "chimie", "code": "CHM1602", "name": "Chimie de l’environnement : eaux et sols", "prerequis": [] },
-    { "field": "chimie", "code": "CHM2103", "name": "Électrochimie et énergie", "prerequis": ["CHM1401"] },
-    { "field": "chimie", "code": "CHM2201", "name": "Structure et propriétés des composés inorganiques", "prerequis": ["CHM1201"] },
-    { "field": "chimie", "code": "CHM2320", "name": "Laboratoire de principes de synthèse", "prerequis": ["CHM1201", "CHM1302", "CHM1502"] },
-    { "field": "chimie", "code": "CHM2411", "name": "Chimie physique 3 : quantique et spectroscopie", "prerequis": ["CHM1511"] },
-    { "field": "chimie", "code": "CHM2501", "name": "Chimie biologique et santé", "prerequis": ["CHM1302", "CHM1503", "CHM1402"] }
-
-  ];
+const API_BASE_URL = "https://planifium-api.onrender.com/api/v1";
+const PROGRAMS = {
+  informatique: [{ id: "117510", name: "Baccalauréat en informatique (B. Sc.)" }],
+  mathematiques: [{ id: "119010", name: "Baccalauréat en mathématiques (B. Sc.)" }],
+  chimie: [{ id: "106010", name: "Baccalauréat en chimie (B. Sc.)" }]
+};
 
 const sessions = [
   { id: "automne-2026", label: "Automne 2026", note: "Session précédente — les cours choisis sont considérés comme complétés.", past: true },
@@ -93,10 +40,18 @@ const catalogActivities = {
 };
 const labels = { informatique: "informatique", mathematiques: "mathématiques", chimie: "chimie" };
 let selectedField = "informatique";
+let selectedProgramId = PROGRAMS.informatique[0].id;
+let coursesLoading = true;
 let selectedSession = "automne-2026";
 let difficulty = "balanced";
 let courseFilter = "available";
 let catalogType = "courses";
+
+const registrationDeadlines = {
+  "automne-2026": "2026-09-16",
+  "hiver-2027": "2027-01-22",
+  "ete-2027": "2027-05-18"
+};
 const sessionPlans = { "automne-2026": [], "hiver-2027": [], "ete-2027": [], "automne-2027": [], "hiver-2028": [] };
 const selectedSchedules = {};
 const completedCourses = [];
@@ -128,6 +83,117 @@ const requestCount = document.querySelector("#request-count");
 const domainStep = document.querySelector("#field-step");
 const completedStep = document.querySelector("#completed-step");
 const plannerStep = document.querySelector("#planner-step");
+const apiStatus = document.querySelector("#api-status");
+const programSelect = document.querySelector("#program-select");
+const timelineLabel = document.querySelector("#timeline-label");
+const timelineBar = document.querySelector("#timeline-bar");
+const timelineStart = document.querySelector("#timeline-start");
+const timelineEnd = document.querySelector("#timeline-end");
+const todayMarker = document.querySelector("#today-marker");
+const timelineEvents = document.querySelector("#timeline-events");
+const timelineDetail = document.querySelector("#timeline-detail");
+
+function setApiStatus(message, state = "loading") {
+  apiStatus.textContent = message;
+  apiStatus.dataset.state = state;
+}
+
+async function fetchCourses(courseIds) {
+  const coursesById = new Map();
+  const results = await Promise.allSettled(courseIds.map(async (courseId) => {
+    const params = new URLSearchParams({
+      courses_sigle: courseId,
+      response_level: "full"
+    });
+    const response = await fetch(`${API_BASE_URL}/courses?${params}`);
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!Array.isArray(data)) return null;
+    return data.find((course) => course.id === courseId) || null;
+  }));
+  results.forEach((result) => {
+    if (result.status === "fulfilled" && result.value) {
+      coursesById.set(result.value.id, result.value);
+    }
+  });
+  return coursesById;
+}
+
+async function loadPrograms() {
+  const programs = await Promise.all(Object.values(PROGRAMS).flat().map(async (program) => {
+    const response = await fetch(`${API_BASE_URL}/programs/${program.id}`);
+    if (!response.ok) throw new Error(`Le programme ${program.id} est inaccessible.`);
+    return response.json();
+  }));
+  programs.forEach((program) => {
+    const field = Object.keys(PROGRAMS).find((key) => PROGRAMS[key].some((item) => item.id === program.id));
+    const option = PROGRAMS[field].find((item) => item.id === program.id);
+    option.name = program.name;
+  });
+  renderProgramOptions();
+}
+
+function renderProgramOptions() {
+  const options = PROGRAMS[selectedField].map((program) =>
+    `<option value="${program.id}" ${program.id === selectedProgramId ? "selected" : ""}>${program.name}</option>`
+  ).join("");
+  programSelect.innerHTML = options;
+  programSelect.disabled = false;
+}
+
+async function loadCoursesFromApi(programId = selectedProgramId) {
+  coursesLoading = true;
+  setApiStatus("Chargement du catalogue Planifium…");
+  programSelect.disabled = true;
+  renderCourses();
+  try {
+    const programResponse = await fetch(`${API_BASE_URL}/programs/${programId}?include_courses_detail=true`);
+    if (!programResponse.ok) throw new Error(`Le programme ${programId} est inaccessible.`);
+    const program = await programResponse.json();
+    const programCourseDetails = Array.isArray(program.courses)
+      ? program.courses.filter((course) => course && typeof course === "object" && course.id)
+      : [];
+    const programCourseIds = Array.isArray(program.courses)
+      ? program.courses.map((course) => course.id || course).filter(Boolean)
+      : [];
+    if (!programCourseIds.length) throw new Error("Le programme ne contient aucun cours.");
+    const programCourses = await fetchCourses(programCourseIds);
+    programCourseDetails.forEach((course) => {
+      if (!programCourses.has(course.id)) programCourses.set(course.id, course);
+    });
+    if (!programCourses.size) throw new Error("L’API n’a retourné aucun cours pour ce programme.");
+    const allCourses = new Map(programCourses);
+    let pendingPrerequisites = [...new Set([...allCourses.values()]
+      .flatMap((course) => course.prerequisite_courses || []))]
+      .filter((id) => !allCourses.has(id));
+    while (pendingPrerequisites.length) {
+      const prerequisiteCourses = await fetchCourses(pendingPrerequisites);
+      prerequisiteCourses.forEach((course) => allCourses.set(course.id, course));
+      pendingPrerequisites = [...new Set([...prerequisiteCourses.values()]
+        .flatMap((course) => course.prerequisite_courses || []))]
+        .filter((id) => !allCourses.has(id));
+    }
+    courses = [...allCourses.values()].map((course) => ({
+        field: selectedField,
+        code: course.id,
+        name: course.name,
+        prerequis: course.prerequisite_courses || [],
+        credits: Number(course.credits) || 3,
+        schedules: courseDetails[course.id]?.schedules || ["Horaire à confirmer"],
+        availableTerms: course.available_terms
+      }));
+    setApiStatus(`Programme chargé · ${courses.length} cours disponibles.`, "success");
+    renderProgramOptions();
+    render();
+  } catch (error) {
+    console.error("Impossible de charger le programme Planifium.", error);
+    setApiStatus("Le catalogue Planifium est momentanément indisponible.", "error");
+    programSelect.disabled = false;
+  } finally {
+    coursesLoading = false;
+    renderCourses();
+  }
+}
 
 function showWorkflowStep(step) {
   [domainStep, completedStep, plannerStep, calendarStep].forEach((page) => {
@@ -187,10 +253,13 @@ function getTargetCredits() {
 
 function updatePlanningSettings() {
   const summerOption = sessionSelect.querySelector('option[value="ete-2027"]');
-  summerOption.disabled = !includeSummerInput.checked;
   const sessionCount = Math.max(1, Number(sessionTotalInput.value || 1));
-  sessionSelect.querySelectorAll("option").forEach((option, index) => {
-    option.disabled = index >= sessionCount || (option.value === "ete-2027" && !includeSummerInput.checked);
+  let enabledSessions = 0;
+  sessionSelect.querySelectorAll("option").forEach((option) => {
+    const isSummer = option.value === "ete-2027";
+    const canBeSelected = includeSummerInput.checked || !isSummer;
+    option.disabled = !canBeSelected || enabledSessions >= sessionCount;
+    if (canBeSelected && enabledSessions < sessionCount) enabledSessions += 1;
   });
   if (summerOption.disabled && selectedSession === "ete-2027") {
     selectedSession = "hiver-2027";
@@ -200,6 +269,43 @@ function updatePlanningSettings() {
     const firstEnabled = Array.from(sessionSelect.options).find((option) => !option.disabled);
     selectedSession = firstEnabled.value;
     sessionSelect.value = selectedSession;
+  }
+}
+
+function isRegistrationClosed(sessionId = selectedSession) {
+  const deadline = registrationDeadlines[sessionId];
+  if (!deadline) return false;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const limit = new Date(`${deadline}T23:59:59`);
+  return today > limit;
+}
+
+function getFutureRegistrationSession() {
+  return sessions.find((session) => !isRegistrationClosed(session.id));
+}
+
+function renderRegistrationAlert() {
+  if (!isRegistrationClosed()) {
+    scheduleAlert.hidden = true;
+    scheduleAlert.innerHTML = "";
+    return;
+  }
+  const session = sessions.find((item) => item.id === selectedSession);
+  const futureSession = getFutureRegistrationSession();
+  scheduleAlert.hidden = false;
+  scheduleAlert.innerHTML = `<strong>Inscription fermée — ${session.label}</strong>
+    <span>La période d’inscription pour cette session est terminée.</span>
+    ${futureSession ? `<button type="button" id="go-future-session" data-session="${futureSession.id}">Aller à ${futureSession.label} →</button>` : ""}`;
+
+  const futureButton = scheduleAlert.querySelector("#go-future-session");
+  if (futureButton) {
+    futureButton.addEventListener("click", () => {
+      selectedSession = futureButton.dataset.session;
+      sessionSelect.value = selectedSession;
+      updatePlanningSettings();
+      render();
+    });
   }
 }
 
@@ -225,6 +331,117 @@ function renderCompletedCourses() {
     }
     render();
   }));
+}
+
+function renderTimeTimeline() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const formatDate = (date) => new Intl.DateTimeFormat("fr-CA", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  }).format(date);
+  const parseDate = (value) => {
+    const date = new Date(`${value}T00:00:00`);
+    date.setHours(0, 0, 0, 0);
+    return date;
+  };
+
+  const importantDates = [
+    { date: "2026-09-01", label: "Rentrée du trimestre d’automne", type: "start" },
+    { date: "2026-09-16", label: "Limite pour modifier ou annuler un choix de cours", type: "choice" },
+    { date: "2026-09-30", label: "Journée nationale de la vérité et de la réconciliation", type: "holiday" },
+    { date: "2026-10-12", label: "Congé universitaire — Action de grâce", type: "holiday" },
+    { start: "2026-10-19", end: "2026-10-25", label: "Période d’activités libres", type: "period" },
+    { date: "2026-11-06", label: "Limite pour l’abandon avec frais", type: "abandon" },
+    { date: "2026-12-23", label: "Fin du trimestre d’automne", type: "end" },
+    { start: "2026-12-24", end: "2027-01-04", label: "Congés universitaires — Fêtes de fin d’année", type: "holiday" },
+    { date: "2027-01-07", label: "Rentrée du trimestre d’hiver", type: "start" },
+    { date: "2027-01-22", label: "Limite pour modifier ou annuler un choix de cours", type: "choice" },
+    { start: "2027-03-01", end: "2027-03-07", label: "Période d’activités libres", type: "period" },
+    { date: "2027-03-12", label: "Limite pour l’abandon avec frais", type: "abandon" },
+    { date: "2027-03-26", label: "Congé de Pâques", type: "holiday" },
+    { date: "2027-03-29", label: "Congé de Pâques", type: "holiday" },
+    { date: "2027-04-30", label: "Fin du trimestre d’hiver", type: "end" },
+    { date: "2027-05-03", label: "Rentrée du trimestre d’été", type: "start" },
+    { date: "2027-05-11", label: "Limite de choix de cours — session intensive", type: "choice" },
+    { date: "2027-05-18", label: "Limite de choix de cours — session régulière", type: "choice" },
+    { date: "2027-05-24", label: "Congé universitaire — Journée nationale des Patriotes", type: "holiday" },
+    { date: "2027-06-04", label: "Limite d’abandon avec frais — session intensive", type: "abandon" },
+    { date: "2027-06-23", label: "Fin du trimestre — session intensive", type: "end" },
+    { date: "2027-06-24", label: "Congé universitaire — Fête nationale du Québec", type: "holiday" },
+    { date: "2027-07-01", label: "Congé universitaire — Fête du Canada", type: "holiday" },
+    { date: "2027-07-09", label: "Limite d’abandon avec frais — session régulière", type: "abandon" },
+    { date: "2027-08-13", label: "Fin du trimestre — session régulière", type: "end" }
+  ];
+
+  const sessionRanges = {
+    "automne-2026": { name: "Automne 2026", start: "2026-09-01", end: "2026-12-23" },
+    "hiver-2027": { name: "Hiver 2027", start: "2027-01-07", end: "2027-04-30" },
+    "ete-2027": { name: "Été 2027", start: "2027-05-03", end: "2027-08-13" },
+    "automne-2027": { name: "Automne 2027", start: "2027-09-01", end: "2027-12-23" },
+    "hiver-2028": { name: "Hiver 2028", start: "2028-01-06", end: "2028-04-28" }
+  };
+  const session = sessionRanges[selectedSession] || sessionRanges["automne-2026"];
+  const start = parseDate(session.start);
+  start.setDate(start.getDate() - 14);
+  const end = parseDate(session.end);
+  end.setDate(end.getDate() + 14);
+  const totalMilliseconds = end.getTime() - start.getTime();
+
+  timelineLabel.textContent = `${session.name} — du ${formatDate(start)} au ${formatDate(end)} · 2 semaines avant/après`;
+  timelineStart.textContent = formatDate(start);
+  timelineEnd.textContent = formatDate(end);
+  timelineBar.innerHTML = '<div id="today-marker" class="today-marker"></div>';
+
+  const weekCount = Math.max(1, Math.round(totalMilliseconds / (7 * 24 * 60 * 60 * 1000)));
+  for (let week = 0; week < weekCount; week += 1) {
+    const segment = document.createElement("span");
+    segment.className = `timeline-week${week % 5 === 0 ? " major" : ""}`;
+    timelineBar.appendChild(segment);
+  }
+  timelineBar.style.gridTemplateColumns = `repeat(${weekCount}, 1fr)`;
+
+  const marker = timelineBar.querySelector("#today-marker");
+  if (today >= start && today <= end) {
+    const todayPosition = ((today.getTime() - start.getTime()) / totalMilliseconds) * 100;
+    marker.style.left = `${todayPosition}%`;
+    marker.hidden = false;
+  } else {
+    marker.hidden = true;
+  }
+  marker.setAttribute("aria-label", `Aujourd’hui : ${formatDate(today)}`);
+
+  const visibleEvents = importantDates
+    .map((event) => ({ ...event, eventDate: parseDate(event.date || event.start) }))
+    .filter((event) => event.eventDate >= start && event.eventDate <= end);
+
+  visibleEvents.forEach((event) => {
+    if (event.type !== "choice" && event.type !== "abandon") return;
+    const position = ((event.eventDate.getTime() - start.getTime()) / totalMilliseconds) * 100;
+    const barMarker = document.createElement("span");
+    barMarker.className = `timeline-bar-marker ${event.type}`;
+    barMarker.style.left = `${position}%`;
+    barMarker.title = `${event.label} — ${formatDate(event.eventDate)}`;
+    timelineBar.appendChild(barMarker);
+  });
+
+  timelineEvents.innerHTML = visibleEvents.map((event) => {
+    const position = ((event.eventDate.getTime() - start.getTime()) / totalMilliseconds) * 100;
+    const dateLabel = event.end
+      ? `${formatDate(event.eventDate)} – ${formatDate(parseDate(event.end))}`
+      : formatDate(event.eventDate);
+    return `<button type="button" class="timeline-event ${event.type}" data-event-label="${event.label}" data-event-date="${dateLabel}" style="left:${position}%" title="${event.label} — ${dateLabel}" aria-label="${event.label} — ${dateLabel}"><span></span></button>`;
+  }).join("");
+
+  timelineEvents.querySelectorAll(".timeline-event").forEach((button) => {
+    button.addEventListener("click", () => {
+      timelineEvents.querySelectorAll(".timeline-event").forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      timelineDetail.textContent = `${button.dataset.eventLabel} — ${button.dataset.eventDate}`;
+    });
+  });
 }
 
 function renderAlerts() {
@@ -274,6 +491,10 @@ function getCompatibleSchedule(course, plan) {
 }
 
 function placeCoursesAutomatically() {
+  if (isRegistrationClosed()) {
+    sessionPlans[selectedSession].length = 0;
+    return;
+  }
   const plan = sessionPlans[selectedSession];
   const completedBefore = earlierCourses();
   const targetCredits = getTargetCredits();
@@ -295,6 +516,12 @@ function placeCoursesAutomatically() {
 }
 
 function renderCourses() {
+  if (coursesLoading) {
+    list.innerHTML = '<div class="no-result">Chargement des cours…</div>';
+    availableCount.textContent = "0";
+    unavailableCount.textContent = "0";
+    return;
+  }
   if (catalogType !== "courses") {
     const query = search.value.toLowerCase().trim();
     const items = getCatalogItems().filter((item) => `${item.code} ${item.name}`.toLowerCase().includes(query));
@@ -307,6 +534,7 @@ function renderCourses() {
   const currentPlan = sessionPlans[selectedSession];
   const completedBefore = earlierCourses();
   const limit = difficultyLimits[difficulty];
+  const registrationClosed = isRegistrationClosed();
   const classified = getAvailableCourses().map((course) => {
     const missing = course.prereqs.filter((prereq) => !completedBefore.includes(prereq));
     const locked = missing.length > 0;
@@ -317,7 +545,7 @@ function renderCourses() {
     const tooManyCredits = currentMetrics.credits + course.credits > MAX_SESSION_CREDITS && !alreadyAdded;
     const scheduleConflict = !alreadyAdded && !getCompatibleSchedule(course, currentPlan);
     const scheduleOptions = course.schedules.map((schedule) => `<option value="${schedule}" ${getSchedule(course) === schedule ? "selected" : ""}>${schedule}</option>`).join("");
-    return { course, missing, locked, alreadyAdded, completedElsewhere, tooMany, tooManyCredits, scheduleConflict, unavailable: locked || alreadyAdded || completedElsewhere || tooMany || tooManyCredits };
+    return { course, missing, locked, alreadyAdded, completedElsewhere, tooMany, tooManyCredits, scheduleConflict, registrationClosed, unavailable: registrationClosed || locked || alreadyAdded || completedElsewhere || tooMany || tooManyCredits };
   });
   const matching = classified.filter(({ course }) => `${course.code} ${course.name}`.toLowerCase().includes(query));
   const available = matching.filter((item) => !item.unavailable);
@@ -328,15 +556,15 @@ function renderCourses() {
   }).length;
   unavailableCount.textContent = getAvailableCourses().length - Number(availableCount.textContent);
   const visible = courseFilter === "available" ? available : unavailable;
-  list.innerHTML = visible.length ? visible.map(({ course, missing, locked, alreadyAdded, completedElsewhere, tooMany, tooManyCredits, scheduleConflict, unavailable }) => {
+  list.innerHTML = visible.length ? visible.map(({ course, missing, locked, alreadyAdded, completedElsewhere, tooMany, tooManyCredits, scheduleConflict, registrationClosed, unavailable }) => {
     const scheduleOptions = course.schedules.map((schedule) => `<option value="${schedule}" ${getSchedule(course) === schedule ? "selected" : ""}>${schedule}</option>`).join("");
     const request = requestStatuses[course.code];
     const requiresRequest = course.contention === "élevé";
     return `<article class="course-card ${locked ? "locked" : ""}">
       <div class="course-info"><div class="course-code">${course.code}</div><div class="course-name">${course.name}</div>
-      ${alreadyAdded ? '<div class="prereq">Déjà ajouté à cette session</div>' : completedElsewhere ? '<div class="lock-note">Cours déjà complété dans une autre session</div>' : tooManyCredits ? '<div class="lock-note">Le plafond de 18 crédits est atteint</div>' : tooMany ? '<div class="lock-note">Limite de cette session atteinte</div>' : scheduleConflict ? '<div class="lock-note">Aucun horaire compatible avec cette session</div>' : course.prereqs.length ? `<div class="${locked ? "lock-note" : "prereq"}">${locked ? "Préalable à compléter avant cette session : " + missing.join(", ") : "Préalables complétés : " + course.prereqs.join(", ")}</div>` : "<div class=\"prereq\">Aucun préalable</div>"}<div class="contention ${course.contention}">Contingentement : ${course.contention}</div>${request ? `<div class="request-status">Demande : ${request}</div>` : ""}<label class="schedule-picker">Horaire<select data-schedule-code="${course.code}">${scheduleOptions}</select></label></div>
+      ${registrationClosed ? '<div class="lock-note">Inscription fermée — choisissez une session future</div>' : alreadyAdded ? '<div class="prereq">Déjà ajouté à cette session</div>' : completedElsewhere ? '<div class="lock-note">Cours déjà complété dans une autre session</div>' : tooManyCredits ? '<div class="lock-note">Le plafond de 18 crédits est atteint</div>' : tooMany ? '<div class="lock-note">Limite de cette session atteinte</div>' : scheduleConflict ? '<div class="lock-note">Aucun horaire compatible avec cette session</div>' : course.prereqs.length ? `<div class="${locked ? "lock-note" : "prereq"}">${locked ? "Préalable à compléter avant cette session : " + missing.join(", ") : "Préalables complétés : " + course.prereqs.join(", ")}</div>` : "<div class=\"prereq\">Aucun préalable</div>"}<div class="contention ${course.contention}">Contingentement : ${course.contention}</div>${request ? `<div class="request-status">Demande : ${request}</div>` : ""}<label class="schedule-picker">Horaire<select data-schedule-code="${course.code}">${scheduleOptions}</select></label></div>
       ${!requiresRequest ? `<button class="add-button" data-code="${course.code}" ${unavailable ? "disabled" : ""} aria-label="Ajouter ${course.code}">${alreadyAdded ? "✓" : "＋"}</button>` : ""}
-      ${requiresRequest && !alreadyAdded ? `<button class="request-button" data-request-code="${course.code}">${request ? "Annuler la demande" : "Demander une place"}</button>` : ""}
+      ${requiresRequest && !alreadyAdded ? `<button class="request-button" data-request-code="${course.code}" ${registrationClosed ? "disabled" : ""}>${registrationClosed ? "Inscription fermée" : request ? "Annuler la demande" : "Demander une place"}</button>` : ""}
     </article>`;
   }).join("") : '<div class="no-result">Aucun cours trouvé.</div>';
   list.querySelectorAll(".add-button:not(:disabled)").forEach((button) => button.addEventListener("click", () => {
@@ -428,6 +656,8 @@ function render() {
   renderPlan();
   renderValidation();
   renderAlerts();
+  renderRegistrationAlert();
+  renderTimeTimeline();
   renderRequests();
   renderCalendar();
 }
@@ -474,10 +704,17 @@ function downloadPlan() {
 
 document.querySelectorAll(".field-option").forEach((button) => button.addEventListener("click", () => {
   selectedField = button.dataset.field;
+  selectedProgramId = PROGRAMS[selectedField][0].id;
   document.querySelectorAll(".field-option").forEach((option) => option.classList.toggle("selected", option === button));
   search.value = "";
+  renderProgramOptions();
+  loadCoursesFromApi();
   render();
 }));
+programSelect.addEventListener("change", () => {
+  selectedProgramId = programSelect.value;
+  loadCoursesFromApi();
+});
 document.querySelector("#to-completed").addEventListener("click", () => showWorkflowStep(completedStep));
 document.querySelector("#back-to-domain").addEventListener("click", () => showWorkflowStep(domainStep));
 document.querySelector("#to-planner").addEventListener("click", () => showWorkflowStep(plannerStep));
@@ -536,6 +773,7 @@ document.querySelector("#reset-plan").addEventListener("click", () => {
   Object.keys(requestStatuses).forEach((code) => delete requestStatuses[code]);
   selectedSession = "automne-2026";
   selectedField = "informatique";
+  selectedProgramId = PROGRAMS.informatique[0].id;
   difficulty = "balanced";
   courseFilter = "available";
   catalogType = "courses";
@@ -544,6 +782,7 @@ document.querySelector("#reset-plan").addEventListener("click", () => {
   sessionSelect.value = selectedSession;
   search.value = "";
   document.querySelectorAll(".field-option").forEach((option) => option.classList.toggle("selected", option.dataset.field === selectedField));
+  renderProgramOptions();
   showWorkflowStep(domainStep);
   document.querySelectorAll(".difficulty-option").forEach((option) => option.classList.toggle("selected", option.dataset.difficulty === difficulty));
   document.querySelectorAll(".course-tab").forEach((tab) => {
@@ -558,3 +797,9 @@ document.querySelector("#reset-plan").addEventListener("click", () => {
 });
 render();
 showWorkflowStep(domainStep);
+loadPrograms()
+  .then(() => loadCoursesFromApi())
+  .catch((error) => {
+    console.error("Impossible de charger les programmes Planifium.", error);
+    setApiStatus("Impossible de charger les programmes Planifium.", "error");
+  });

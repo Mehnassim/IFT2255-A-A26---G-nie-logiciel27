@@ -42,6 +42,11 @@
             <span class="radio"></span>
           </button>
         </div>
+        <label class="program-picker">Programme
+          <select id="program-select" disabled>
+            <option>Chargement des programmes…</option>
+          </select>
+        </label>
         <div class="workflow-actions">
           <button id="to-completed" class="save-button">Continuer vers les cours complétés <span>→</span></button>
         </div>
@@ -67,7 +72,27 @@
             </div>
             <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Rechercher un cours" /></label>
           </div>
+          <div class="top-timeline" aria-label="Suivi du trimestre sélectionné">
+            <strong>Suivi du temps</strong>
+            <div class="timeline-block">
+              <div id="timeline-label" class="timeline-label"></div>
+              <div id="timeline-bar" class="timeline-bar">
+                <div id="today-marker" class="today-marker"></div>
+              </div>
+              <div class="timeline-dates">
+                <span id="timeline-start"></span>
+                <span id="timeline-end"></span>
+              </div>
+              <div id="timeline-events" class="timeline-events"></div>
+              <div class="timeline-legend" aria-label="Légende des dates importantes">
+                <span><i class="legend-choice"></i>Choix ou annulation</span>
+                <span><i class="legend-abandon"></i>Abandon avec frais</span>
+              </div>
+              <p id="timeline-detail" class="timeline-detail" aria-live="polite">Sélectionnez une date importante pour voir son détail.</p>
+            </div>
+          </div>
           <p class="hint">Les cours affichés tiennent compte des préalables et des horaires. Le contingentement est indicatif.</p>
+          <p id="api-status" class="api-status" role="status" aria-live="polite">Chargement du catalogue Planifium…</p>
           <div class="course-tabs" role="tablist" aria-label="Filtrer les cours">
             <button class="course-tab active" data-course-filter="available" role="tab" aria-selected="true">
               Inscription possible <span id="available-count">0</span>
@@ -147,7 +172,6 @@
           <details class="disclosure-panel notice-details">
             <summary>Alertes et échéances</summary>
             <div class="disclosure-content">
-              <div class="time-alert"><strong>Suivi du temps</strong><span>Les places et les demandes peuvent changer avant la date limite.</span></div>
               <div class="alerts-panel">
                 <div id="alerts-list"></div>
               </div>
