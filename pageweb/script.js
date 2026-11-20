@@ -53,6 +53,7 @@ const registrationDeadlines = {
   "ete-2027": "2027-05-18"
 };
 const sessionPlans = { "automne-2026": [], "hiver-2027": [], "ete-2027": [], "automne-2027": [], "hiver-2028": [] };
+const PLAN_STORAGE_KEY = "mon-cheminement-plan";
 const selectedSchedules = {};
 const completedCourses = [];
 const requestStatuses = {};
@@ -594,7 +595,7 @@ function renderPlan() {
 }
 
 function getScheduleSlot(schedule) {
-  const match = schedule.match(/^(\S+) (\d+):(\d+)[–-](\d+):(\d+)$/);
+  const match = schedule?.match(/^(\S+) (\d+):(\d+)[–-](\d+):(\d+)$/);
   if (!match) return null;
   return {
     day: match[1],
@@ -671,6 +672,60 @@ function getExportCourse(code) {
     schedule: selectedSchedules[code] || courseDetails[code]?.schedules?.[0] || "Horaire à confirmer",
     credits: courseDetails[code]?.credits || 3
   };
+}
+
+function savePlanLocally() {
+  try {
+    localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify({
+      sessionPlans,
+      selectedSchedules,
+      completedCourses,
+      selectedField,
+      selectedProgramId,
+      selectedSession,
+      difficulty,
+      sessionTotal: Number(sessionTotalInput.value || 1),
+      includeSummer: includeSummerInput.checked
+    }));
+  } catch (error) {
+    console.warn("Impossible d'enregistrer le plan dans ce navigateur.", error);
+  }
+}
+
+function restorePlan() {
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY));
+  } catch (error) {
+    console.warn("Impossible de lire le plan enregistré.", error);
+    return;
+  }
+  if (!saved) return;
+
+  const readCourseCodes = (codes) => Array.isArray(codes)
+    ? codes.filter((code) => typeof code === "string" && /^[a-z0-9 -]+$/i.test(code))
+    : [];
+  sessions.forEach(({ id }) => {
+    sessionPlans[id] = readCourseCodes(saved.sessionPlans?.[id]);
+  });
+  completedCourses.push(...readCourseCodes(saved.completedCourses));
+  Object.values(sessionPlans).flat().forEach((code) => {
+    const schedule = saved.selectedSchedules?.[code];
+    const options = courseDetails[code]?.schedules || ["Horaire à confirmer"];
+    if (options.includes(schedule)) selectedSchedules[code] = schedule;
+  });
+
+  if (Object.hasOwn(PROGRAMS, saved.selectedField)) selectedField = saved.selectedField;
+  const programs = PROGRAMS[selectedField];
+  selectedProgramId = programs.find((program) => program.id === saved.selectedProgramId)?.id || programs[0].id;
+  if (Object.hasOwn(sessionPlans, saved.selectedSession)) selectedSession = saved.selectedSession;
+  if (Object.hasOwn(difficultyLimits, saved.difficulty)) difficulty = saved.difficulty;
+  if (saved.sessionTotal > 0 && Number.isFinite(saved.sessionTotal)) sessionTotalInput.value = saved.sessionTotal;
+  includeSummerInput.checked = saved.includeSummer === true;
+  sessionSelect.value = selectedSession;
+  updatePlanningSettings();
+  document.querySelectorAll(".field-option").forEach((option) => option.classList.toggle("selected", option.dataset.field === selectedField));
+  document.querySelectorAll(".difficulty-option").forEach((option) => option.classList.toggle("selected", option.dataset.difficulty === difficulty));
 }
 
 function downloadPlan() {
@@ -761,10 +816,16 @@ document.querySelectorAll(".course-tab").forEach((button) => button.addEventList
   renderCourses();
 }));
 document.querySelector("#save-plan").addEventListener("click", (event) => {
+  savePlanLocally();
   downloadPlan();
   event.currentTarget.innerHTML = "Fichier téléchargé <span>✓</span>";
 });
 document.querySelector("#reset-plan").addEventListener("click", () => {
+  try {
+    localStorage.removeItem(PLAN_STORAGE_KEY);
+  } catch (error) {
+    console.warn("Impossible de supprimer le plan enregistré.", error);
+  }
   Object.keys(sessionPlans).forEach((sessionId) => {
     sessionPlans[sessionId].length = 0;
   });
@@ -795,6 +856,7 @@ document.querySelector("#reset-plan").addEventListener("click", () => {
   document.querySelector("#save-plan").innerHTML = "Enregistrer mon plan <span>→</span>";
   render();
 });
+restorePlan();
 render();
 showWorkflowStep(domainStep);
 loadPrograms()
