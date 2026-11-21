@@ -1,4 +1,8 @@
 let courses = [];
+const catalogByCode = new Map();
+const REFERENCE_SESSION = "automne-2026";
+const UNKNOWN_SCHEDULE = "Horaire non disponible";
+let catalogLoad = 0;
 
 const API_BASE_URL = "https://planifium-api.onrender.com/api/v1";
 const PROGRAMS = {
@@ -8,30 +12,31 @@ const PROGRAMS = {
 };
 
 const sessions = [
-  { id: "automne-2026", label: "Automne 2026", note: "Session précédente — les cours choisis sont considérés comme complétés.", past: true },
-  { id: "hiver-2027", label: "Hiver 2027", note: "Session actuelle — les cours ajoutés ici seront conservés.", past: false },
-  { id: "ete-2027", label: "Été 2027", note: "Session future — les préalables complétés avant cette session sont disponibles.", past: false },
-  { id: "automne-2027", label: "Automne 2027", note: "Session future — vous pouvez planifier jusqu’à un an à l’avance.", past: false },
-  { id: "hiver-2028", label: "Hiver 2028", note: "Session future — vous pouvez planifier jusqu’à un an à l’avance.", past: false }
+  { id: "automne-2026", label: "Automne 2026", note: "Session de référence" },
+  { id: "hiver-2027", label: "Hiver 2027", note: "Session future — les cours ajoutés sont des intentions." },
+  { id: "ete-2027", label: "Été 2027", note: "Session future — les cours ajoutés sont des intentions." },
+  { id: "automne-2027", label: "Automne 2027", note: "Session future — les cours ajoutés sont des intentions." },
+  { id: "hiver-2028", label: "Hiver 2028", note: "Session future — les cours ajoutés sont des intentions." }
 ];
-const courseDetails = {
-  IFT1005: { credits: 3, seats: "libre", schedules: ["Lun 13:00–16:00", "Mer 09:00–12:00"] },
-  IFT1015: { credits: 3, seats: "libre", schedules: ["Mar 09:00–12:00", "Jeu 13:00–16:00"] },
-  IFT1025: { credits: 3, seats: "pleine", schedules: ["Jeu 09:00–12:00", "Ven 13:00–16:00"] },
-  IFT2255: { credits: 3, seats: "libre", schedules: ["Mar 09:00–12:00", "Mer 18:00–21:00"] },
-  IFT1065: { credits: 3, seats: "libre", schedules: ["Mer 13:00–16:00", "Ven 09:00–12:00"] },
-  IFT1215: { credits: 3, seats: "pleine", schedules: ["Jeu 13:00–16:00", "Lun 09:00–12:00"] },
-  IFT1227: { credits: 3, seats: "libre", schedules: ["Mer 13:00–16:00", "Ven 13:00–16:00"] },
-  IFT2015: { credits: 3, seats: "libre", schedules: ["Ven 09:00–12:00", "Mar 18:00–21:00"] },
-  IFT2245: { credits: 3, seats: "libre", schedules: ["Jeu 13:00–16:00", "Lun 18:00–21:00"] },
-  IFT3275: { credits: 3, seats: "libre", schedules: ["Lun 13:00–16:00", "Jeu 09:00–12:00"] },
-  IFT3325: { credits: 3, seats: "pleine", schedules: ["Ven 09:00–12:00", "Mer 18:00–21:00"] },
-  IFT3913: { credits: 3, seats: "libre", schedules: ["Lun 13:00–16:00", "Jeu 18:00–21:00"] }
+// Créneaux de démonstration conservés du prototype.
+const demoSchedules = {
+  IFT1005: ["Lun 13:00–16:00", "Mer 09:00–12:00"],
+  IFT1015: ["Mar 09:00–12:00", "Jeu 13:00–16:00"],
+  IFT1025: ["Jeu 09:00–12:00", "Ven 13:00–16:00"],
+  IFT2255: ["Mar 09:00–12:00", "Mer 18:00–21:00"],
+  IFT1065: ["Mer 13:00–16:00", "Ven 09:00–12:00"],
+  IFT1215: ["Jeu 13:00–16:00", "Lun 09:00–12:00"],
+  IFT1227: ["Mer 13:00–16:00", "Ven 13:00–16:00"],
+  IFT2015: ["Ven 09:00–12:00", "Mar 18:00–21:00"],
+  IFT2245: ["Jeu 13:00–16:00", "Lun 18:00–21:00"],
+  IFT3275: ["Lun 13:00–16:00", "Jeu 09:00–12:00"],
+  IFT3325: ["Ven 09:00–12:00", "Mer 18:00–21:00"],
+  IFT3913: ["Lun 13:00–16:00", "Jeu 18:00–21:00"]
 };
 const catalogActivities = {
   projects: [
-    ["PROJ-INFO-01", "Projet intégrateur — application web", "Projet", "Date limite : 15 janvier"],
-    ["PROJ-INFO-02", "Laboratoire de recherche étudiant", "Recherche", "Réponse indicative : 5 jours"]
+    ["PROJ-INFO-01", "Projet intégrateur — application web", "Projet", "Date limite indicative : 15 janvier", "web"],
+    ["PROJ-INFO-02", "Laboratoire de recherche étudiant", "Recherche", "Réponse indicative : 5 jours", "donnees"]
   ],
   jobs: [
     ["POSTE-01", "Auxiliaire d'enseignement — programmation", "Poste", "Candidature avant le 20 janvier"],
@@ -44,19 +49,21 @@ let selectedProgramId = PROGRAMS.informatique[0].id;
 let coursesLoading = true;
 let selectedSession = "automne-2026";
 let difficulty = "balanced";
-let courseFilter = "available";
+let courseFilter = "all";
 let catalogType = "courses";
 
-const registrationDeadlines = {
-  "automne-2026": "2026-09-16",
-  "hiver-2027": "2027-01-22",
-  "ete-2027": "2027-05-18"
-};
 const sessionPlans = { "automne-2026": [], "hiver-2027": [], "ete-2027": [], "automne-2027": [], "hiver-2028": [] };
 const PLAN_STORAGE_KEY = "mon-cheminement-plan";
 const selectedSchedules = {};
 const completedCourses = [];
 const requestStatuses = {};
+const interestSelect = document.querySelector("#interest-select");
+const profileStatus = document.querySelector("#profile-status");
+const planStatus = document.querySelector("#plan-status");
+const PROJECTS_ACCEPTING_REQUESTS = new Set(["PROJ-INFO-01", "PROJ-INFO-02"]);
+const REQUEST_LIFETIME_DAYS = 14;
+const REMINDER_DAYS = 7;
+const DAY_MS = 86400000;
 const list = document.querySelector("#course-list");
 const search = document.querySelector("#search");
 const title = document.querySelector("#course-title");
@@ -90,7 +97,6 @@ const timelineLabel = document.querySelector("#timeline-label");
 const timelineBar = document.querySelector("#timeline-bar");
 const timelineStart = document.querySelector("#timeline-start");
 const timelineEnd = document.querySelector("#timeline-end");
-const todayMarker = document.querySelector("#today-marker");
 const timelineEvents = document.querySelector("#timeline-events");
 const timelineDetail = document.querySelector("#timeline-detail");
 
@@ -100,62 +106,46 @@ function setApiStatus(message, state = "loading") {
 }
 
 async function fetchCourses(courseIds) {
-  const coursesById = new Map();
-  const results = await Promise.allSettled(courseIds.map(async (courseId) => {
-    const params = new URLSearchParams({
-      courses_sigle: courseId,
-      response_level: "full"
-    });
-    const response = await fetch(`${API_BASE_URL}/courses?${params}`);
-    if (!response.ok) return null;
+  const batches = [];
+  for (let index = 0; index < courseIds.length; index += 30) {
+    batches.push(courseIds.slice(index, index + 30));
+  }
+  const results = await Promise.allSettled(batches.map(async (ids) => {
+    const params = new URLSearchParams({ courses_sigle: ids.join(","), response_level: "full" });
+    const response = await fetch(`${API_BASE_URL}/courses?${params}`, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) return [];
     const data = await response.json();
-    if (!Array.isArray(data)) return null;
-    return data.find((course) => course.id === courseId) || null;
+    return Array.isArray(data) ? data.filter((course) => ids.includes(course?.id)) : [];
   }));
-  results.forEach((result) => {
-    if (result.status === "fulfilled" && result.value) {
-      coursesById.set(result.value.id, result.value);
-    }
-  });
-  return coursesById;
-}
-
-async function loadPrograms() {
-  const programs = await Promise.all(Object.values(PROGRAMS).flat().map(async (program) => {
-    const response = await fetch(`${API_BASE_URL}/programs/${program.id}`);
-    if (!response.ok) throw new Error(`Le programme ${program.id} est inaccessible.`);
-    return response.json();
-  }));
-  programs.forEach((program) => {
-    const field = Object.keys(PROGRAMS).find((key) => PROGRAMS[key].some((item) => item.id === program.id));
-    const option = PROGRAMS[field].find((item) => item.id === program.id);
-    option.name = program.name;
-  });
-  renderProgramOptions();
+  return new Map(results.flatMap((result) => result.status === "fulfilled"
+    ? result.value.map((course) => [course.id, course])
+    : []));
 }
 
 function renderProgramOptions() {
   const options = PROGRAMS[selectedField].map((program) =>
-    `<option value="${program.id}" ${program.id === selectedProgramId ? "selected" : ""}>${program.name}</option>`
+    `<option value="${program.id}" ${program.id === selectedProgramId ? "selected" : ""}>${escapeHtml(program.name)}</option>`
   ).join("");
   programSelect.innerHTML = options;
   programSelect.disabled = false;
 }
 
 async function loadCoursesFromApi(programId = selectedProgramId) {
+  const load = ++catalogLoad;
+  courses = [];
   coursesLoading = true;
   setApiStatus("Chargement du catalogue Planifium…");
   programSelect.disabled = true;
   renderCourses();
   try {
-    const programResponse = await fetch(`${API_BASE_URL}/programs/${programId}?include_courses_detail=true`);
+    const programResponse = await fetch(`${API_BASE_URL}/programs/${programId}?include_courses_detail=true`, { signal: AbortSignal.timeout(12000) });
     if (!programResponse.ok) throw new Error(`Le programme ${programId} est inaccessible.`);
     const program = await programResponse.json();
     const programCourseDetails = Array.isArray(program.courses)
       ? program.courses.filter((course) => course && typeof course === "object" && course.id)
       : [];
     const programCourseIds = Array.isArray(program.courses)
-      ? program.courses.map((course) => course.id || course).filter(Boolean)
+      ? [...new Set(program.courses.map((course) => typeof course === "string" ? course : course?.id).filter(Boolean))]
       : [];
     if (!programCourseIds.length) throw new Error("Le programme ne contient aucun cours.");
     const programCourses = await fetchCourses(programCourseIds);
@@ -174,25 +164,44 @@ async function loadCoursesFromApi(programId = selectedProgramId) {
         .flatMap((course) => course.prerequisite_courses || []))]
         .filter((id) => !allCourses.has(id));
     }
-    courses = [...allCourses.values()].map((course) => ({
-        field: selectedField,
+    if (load !== catalogLoad) return;
+    const mappedCourses = new Map();
+    for (const course of allCourses.values()) {
+      const credits = Number(course.credits);
+      if (!/^[A-Z0-9 -]+$/i.test(course.id) || typeof course.name !== "string" ||
+        course.credits == null || course.credits === "" || !Number.isFinite(credits) || credits < 0) continue;
+      mappedCourses.set(course.id, {
         code: course.id,
         name: course.name,
-        prerequis: course.prerequisite_courses || [],
-        credits: Number(course.credits) || 3,
-        schedules: courseDetails[course.id]?.schedules || ["Horaire à confirmer"],
+        prerequisiteRule: course.requirements?.prerequisites,
+        prereqsKnown: Array.isArray(course.prerequisite_courses) || course.requirements?.status === "none",
+        prereqs: Array.isArray(course.prerequisite_courses)
+          ? course.prerequisite_courses.filter((code) => typeof code === "string" && /^[A-Z0-9 -]+$/i.test(code))
+          : [],
+        credits,
+        schedules: demoSchedules[course.id] || [UNKNOWN_SCHEDULE],
         availableTerms: course.available_terms
-      }));
-    setApiStatus(`Programme chargé · ${courses.length} cours disponibles.`, "success");
+      });
+    }
+    courses = [...programCourses.keys()].map((code) => mappedCourses.get(code)).filter(Boolean);
+    for (const [code, course] of mappedCourses) catalogByCode.set(code, course);
+    if (!courses.length) throw new Error("Aucun cours valide.");
+    coursesLoading = false;
+    const option = PROGRAMS[selectedField].find(({ id }) => id === programId);
+    if (option && typeof program.name === "string") option.name = program.name;
+    const partial = courses.some(({ prereqsKnown }) => !prereqsKnown) || courses.length < programCourseIds.length;
+    setApiStatus(`Programme chargé · ${courses.length} cours${partial ? " · Certaines fiches sont incomplètes" : ""}.`, "success");
     renderProgramOptions();
-    render();
   } catch (error) {
+    if (load !== catalogLoad) return;
     console.error("Impossible de charger le programme Planifium.", error);
     setApiStatus("Le catalogue Planifium est momentanément indisponible.", "error");
     programSelect.disabled = false;
   } finally {
-    coursesLoading = false;
-    renderCourses();
+    if (load === catalogLoad) {
+      coursesLoading = false;
+      render();
+    }
   }
 }
 
@@ -216,24 +225,31 @@ function renderCalendar() {
     else unscheduled.push(course);
   });
   calendarTitle.textContent = `Semaine de ${session.label}`;
-  calendarGrid.innerHTML = days.map((day) => `<div class="calendar-day"><h3>${day}</h3><div class="calendar-events">${coursesByDay[day].length ? coursesByDay[day].map((course) => `<article class="calendar-event"><strong>${course.code}</strong><span>${course.name}</span><small>${course.schedule}</small></article>`).join("") : '<p class="calendar-empty">Aucun cours</p>'}</div></div>`).join("");
-  if (unscheduled.length) calendarGrid.insertAdjacentHTML("beforeend", `<div class="calendar-unscheduled"><strong>Horaire à confirmer</strong><span>${unscheduled.map((course) => course.code).join(", ")}</span></div>`);
+  calendarGrid.innerHTML = days.map((day) => `<div class="calendar-day"><h3>${day}</h3><div class="calendar-events">${coursesByDay[day].length ? coursesByDay[day].map((course) => `<article class="calendar-event"><strong>${course.code}</strong><span>${escapeHtml(course.name)}</span><small>${course.schedule}</small></article>`).join("") : '<p class="calendar-empty">Aucun cours</p>'}</div></div>`).join("");
+  if (unscheduled.length) calendarGrid.insertAdjacentHTML("beforeend", `<div class="calendar-unscheduled"><strong>Horaire non disponible</strong><span>${unscheduled.map((course) => course.code).join(", ")}</span></div>`);
 }
 
 function getAvailableCourses() {
-  const fieldCourses = courses.filter((course) => course.field === selectedField);
-  return fieldCourses.map((course, index) => ({
-    code: course.code,
-    name: course.name,
-    prereqs: course.prerequis || [],
-    contention: index >= fieldCourses.length * 0.66 ? "élevé" : index >= fieldCourses.length * 0.33 ? "moyen" : "faible",
-    ...(courseDetails[course.code] || { credits: 3, seats: "libre", schedules: ["Horaire à confirmer"] })
-  }));
+  return courses;
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function getPlannedCourses(plan = sessionPlans[selectedSession]) {
+  return plan.map((code) => catalogByCode.get(code) || {
+    code, name: "Fiche indisponible", credits: 0, schedules: [UNKNOWN_SCHEDULE]
+  });
 }
 
 function getCatalogItems() {
   if (catalogType === "courses") return getAvailableCourses();
-  return catalogActivities[catalogType].map(([code, name, type, detail]) => ({ code, name, prereqs: [], seats: "libre", schedules: [detail], type }));
+  return catalogActivities[catalogType]
+    .filter(([, , , , interest]) => !interestSelect.value || !interest || interestSelect.value === interest)
+    .map(([code, name, type, detail]) => ({ code, name, schedules: [detail], type }));
 }
 
 function getSchedule(course) {
@@ -241,15 +257,11 @@ function getSchedule(course) {
 }
 
 function getPlanMetrics(plan = sessionPlans[selectedSession]) {
-  const selected = getAvailableCourses().filter((course) => plan.includes(course.code));
+  const selected = getPlannedCourses(plan);
   return {
     credits: selected.reduce((total, course) => total + course.credits, 0),
     hours: selected.length * 3
   };
-}
-
-function getTargetCredits() {
-  return MAX_SESSION_CREDITS;
 }
 
 function updatePlanningSettings() {
@@ -273,46 +285,59 @@ function updatePlanningSettings() {
   }
 }
 
-function isRegistrationClosed(sessionId = selectedSession) {
-  const deadline = registrationDeadlines[sessionId];
-  if (!deadline) return false;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const limit = new Date(`${deadline}T23:59:59`);
-  return today > limit;
+function isPlanningClosed(sessionId = selectedSession) {
+  return sessionId === REFERENCE_SESSION;
 }
 
-function getFutureRegistrationSession() {
-  return sessions.find((session) => !isRegistrationClosed(session.id));
+function getFirstFutureSession() {
+  return sessions.find((session) => !isPlanningClosed(session.id));
 }
 
-function renderRegistrationAlert() {
-  if (!isRegistrationClosed()) {
+function renderReferenceSessionAlert() {
+  if (!isPlanningClosed()) {
     scheduleAlert.hidden = true;
     scheduleAlert.innerHTML = "";
     return;
   }
   const session = sessions.find((item) => item.id === selectedSession);
-  const futureSession = getFutureRegistrationSession();
+  const futureSession = getFirstFutureSession();
   scheduleAlert.hidden = false;
-  scheduleAlert.innerHTML = `<strong>Inscription fermée — ${session.label}</strong>
-    <span>La période d’inscription pour cette session est terminée.</span>
+  scheduleAlert.innerHTML = `<strong>Session de référence — ${session.label}</strong>
+    <span>Choisissez une session future pour planifier des intentions.</span>
     ${futureSession ? `<button type="button" id="go-future-session" data-session="${futureSession.id}">Aller à ${futureSession.label} →</button>` : ""}`;
 
   const futureButton = scheduleAlert.querySelector("#go-future-session");
   if (futureButton) {
     futureButton.addEventListener("click", () => {
-      selectedSession = futureButton.dataset.session;
-      sessionSelect.value = selectedSession;
-      updatePlanningSettings();
+      const target = sessionSelect.querySelector(`option[value="${futureButton.dataset.session}"]`);
+      if (target.disabled) {
+        planStatus.textContent = "Augmentez le nombre de sessions à planifier pour accéder à cette session.";
+        return;
+      }
+      if (!savePlanLocally({ selectedSession: target.value })) return;
+      selectedSession = sessionSelect.value = target.value;
       render();
     });
   }
 }
 
-function earlierCourses() {
-  const currentIndex = sessions.findIndex((session) => session.id === selectedSession);
-  return [...completedCourses, ...sessions.slice(0, currentIndex).flatMap((session) => sessionPlans[session.id])];
+function earlierCourses(sessionId = selectedSession) {
+  const currentIndex = sessions.findIndex((session) => session.id === sessionId);
+  const eligible = [...completedCourses];
+  if (!isFutureSession(sessionId)) return eligible;
+  const programCourses = new Map(courses.map((course) => [course.code, course]));
+  for (const { id } of sessions.slice(0, currentIndex)) {
+    const earlier = sessionPlans[id].filter((code) => {
+      const course = programCourses.get(code);
+      return course && isOfferedInSession(course, id) && satisfiesPrerequisites(course, eligible);
+    });
+    eligible.push(...earlier);
+  }
+  return eligible;
+}
+
+function isFutureSession(sessionId = selectedSession) {
+  return sessions.findIndex(({ id }) => id === sessionId) > sessions.findIndex(({ id }) => id === REFERENCE_SESSION);
 }
 
 function plannedAnywhere(code) {
@@ -320,15 +345,15 @@ function plannedAnywhere(code) {
 }
 
 function renderCompletedCourses() {
-  completedCoursesList.innerHTML = getAvailableCourses().map((course) =>
-    `<label class="completed-course"><input type="checkbox" data-completed-code="${course.code}" ${completedCourses.includes(course.code) ? "checked" : ""}><span><strong>${course.code}</strong> ${course.name}</span></label>`
+  const codes = new Set([...completedCourses, ...courses.flatMap((course) => [course.code, ...course.prereqs])]);
+  completedCoursesList.innerHTML = getPlannedCourses([...codes]).map((course) =>
+    `<label class="completed-course"><input type="checkbox" data-completed-code="${course.code}" ${completedCourses.includes(course.code) ? "checked" : ""}><span><strong>${course.code}</strong> ${escapeHtml(course.name)}</span></label>`
   ).join("");
   completedCoursesList.querySelectorAll("[data-completed-code]").forEach((checkbox) => checkbox.addEventListener("change", () => {
     const code = checkbox.dataset.completedCode;
-    if (checkbox.checked && !completedCourses.includes(code)) completedCourses.push(code);
-    if (!checkbox.checked) {
-      const index = completedCourses.indexOf(code);
-      if (index >= 0) completedCourses.splice(index, 1);
+    const next = checkbox.checked ? [...new Set([...completedCourses, code])] : completedCourses.filter((item) => item !== code);
+    if (savePlanLocally({ completedCourses: next }, document.querySelector("#completed-status"))) {
+      completedCourses.splice(0, completedCourses.length, ...next);
     }
     render();
   }));
@@ -445,19 +470,21 @@ function renderTimeTimeline() {
   });
 }
 
-function renderAlerts() {
-  const alerts = [
-    { level: "info", text: "Les choix des sessions futures sont des intentions et ne réservent pas de place." },
-    { level: "warning", text: "La date limite d'inscription approche dans 5 jours." }
-  ];
-  const currentPlan = sessionPlans[selectedSession];
-  const elevated = getAvailableCourses().filter((course) => currentPlan.includes(course.code) && course.contention === "élevé");
-  elevated.forEach((course) => alerts.push({ level: "warning", text: `${course.code} a un contingentement élevé.` }));
-  Object.entries(requestStatuses).forEach(([code, status]) => alerts.push({ level: "info", text: `${code} : demande ${status.toLowerCase()}.` }));
-  alertsList.innerHTML = alerts.map((alert) => `<span class="alert-item ${alert.level}">${alert.text}</span>`).join("");
+function requestStatus(request, now = new Date()) {
+  return now > new Date(request.deadline) ? "Expirée" : "En attente";
 }
 
-function renderRequests() {
+function renderAlerts(now = new Date()) {
+  const alerts = ['<span class="alert-item info">Les choix des sessions futures sont des intentions et ne réservent pas de place.</span>'];
+  Object.entries(requestStatuses).forEach(([code, request]) => {
+    const remaining = new Date(request.deadline) - now;
+    if (remaining < 0) alerts.push(`<span class="alert-item warning">${code} : demande simulée expirée.</span>`);
+    else if (remaining <= REMINDER_DAYS * DAY_MS) alerts.push(`<span class="alert-item warning">${code} : la demande simulée arrive à échéance.</span>`);
+  });
+  alertsList.innerHTML = alerts.join("");
+}
+
+function renderRequests(now = new Date()) {
   const requests = Object.entries(requestStatuses);
   requestCount.textContent = requests.length;
   viewRequestsButton.disabled = requests.length === 0;
@@ -465,16 +492,21 @@ function renderRequests() {
     requestsPanel.hidden = true;
     viewRequestsButton.setAttribute("aria-expanded", "false");
   }
-  requestsList.innerHTML = requests.length ? requests.map(([code, status]) => {
-    const course = courses.find((item) => item.code === code);
-    return `<div class="request-row"><span><strong>${code}</strong> ${course?.name || "Cours"}</span><small>${status}</small></div>`;
-  }).join("") : '<p class="empty-requests">Aucune demande envoyée.</p>';
+  requestsList.innerHTML = requests.length ? requests.map(([code, request]) => {
+    const project = catalogActivities.projects.find(([id]) => id === code);
+    const date = new Date(request.deadline).toLocaleDateString("fr-CA");
+    return `<div class="request-row"><span><strong>${code}</strong> ${project[1]}</span><small>${requestStatus(request, now)} · échéance simulée le ${date}</small></div>`;
+  }).join("") : '<p class="empty-requests">Aucune demande simulée.</p>';
 }
 
-function toggleRequest(code) {
-  requestStatuses[code] = requestStatuses[code] ? "" : "en attente";
-  if (!requestStatuses[code]) delete requestStatuses[code];
+function createRequest(code, now = new Date()) {
+  if (!PROJECTS_ACCEPTING_REQUESTS.has(code) || requestStatuses[code]) return false;
+  requestStatuses[code] = {
+    sentAt: now.toISOString(),
+    deadline: new Date(now.getTime() + REQUEST_LIFETIME_DAYS * DAY_MS).toISOString()
+  };
   render();
+  return true;
 }
 
 function schedulesOverlap(firstSchedule, secondSchedule) {
@@ -484,168 +516,209 @@ function schedulesOverlap(firstSchedule, secondSchedule) {
     firstSlot.start < secondSlot.end && secondSlot.start < firstSlot.end;
 }
 
-function getCompatibleSchedule(course, plan) {
-  const plannedCourses = getAvailableCourses().filter((item) => plan.includes(item.code));
-  return course.schedules.find((schedule) =>
-    plannedCourses.every((plannedCourse) => !schedulesOverlap(schedule, getSchedule(plannedCourse)))
-  ) || null;
+function hasScheduleConflict(schedule, plan, code) {
+  return getPlannedCourses(plan).some((course) =>
+    course.code !== code && schedulesOverlap(schedule, getSchedule(course)));
 }
 
-function placeCoursesAutomatically() {
-  if (isRegistrationClosed()) {
-    sessionPlans[selectedSession].length = 0;
+function getCompatibleSchedule(course, plan, schedules = selectedSchedules) {
+  return course.schedules.find((schedule) => getPlannedCourses(plan).every((planned) =>
+    !schedulesOverlap(schedule, schedules[planned.code] || planned.schedules[0]))) || null;
+}
+
+function courseBlockReason(course, plan, schedules = selectedSchedules) {
+  if (isPlanningClosed()) return "Choisissez une session future";
+  if (plannedAnywhere(course.code)) return "Déjà pris ou réussi";
+  if (!isOfferedInSession(course)) return "Cours absent de cette session";
+  if (!course.prereqsKnown) return "Préalables non disponibles";
+  if (!satisfiesPrerequisites(course, earlierCourses())) return "Préalable manquant";
+  const { credits, hours } = getPlanMetrics(plan);
+  if (credits + course.credits > MAX_SESSION_CREDITS) return "Le plafond de 18 crédits serait dépassé";
+  if (hours + 3 > difficultyLimits[difficulty]) return "Limite de charge de cette session atteinte";
+  if (!getCompatibleSchedule(course, plan, schedules)) return "Conflit d’horaire";
+  return "";
+}
+
+function satisfiesPrerequisites(course, eligibleCodes) {
+  function evaluate(rule) {
+    if (!rule || typeof rule !== "object") return false;
+    if (rule.type === "course") return eligibleCodes.includes(rule.id);
+    if (!Array.isArray(rule.items)) return false;
+    if (rule.type === "any") return rule.items.some(evaluate);
+    if (rule.type === "all") return rule.items.every(evaluate);
+    return false;
+  }
+
+  return course.prereqsKnown && (course.prerequisiteRule
+    ? evaluate(course.prerequisiteRule)
+    : course.prereqs.every((code) => eligibleCodes.includes(code)));
+}
+
+function describePrerequisites(course) {
+  if (!course.prereqsKnown) return "Préalables non disponibles";
+  const items = course.prerequisiteRule?.items;
+  const alternatives = course.prerequisiteRule?.type === "any" && items?.every((item) => item.type === "course");
+  return course.prereqs.length
+    ? "Préalables : " + course.prereqs.join(alternatives ? " ou " : ", ")
+    : "Aucun préalable";
+}
+
+function isOfferedInSession(course, sessionId = selectedSession) {
+  const season = { automne: "autumn", hiver: "winter", ete: "summer" }[sessionId.split("-")[0]];
+  return course.availableTerms?.[season] !== false;
+}
+
+function updateSessionPlan(next, schedules = selectedSchedules) {
+  if (!savePlanLocally({ sessionPlans: { ...sessionPlans, [selectedSession]: next }, selectedSchedules: schedules }, planStatus)) return false;
+  sessionPlans[selectedSession] = next;
+  Object.assign(selectedSchedules, schedules);
+  return true;
+}
+
+function addCourse(course) {
+  const plan = sessionPlans[selectedSession];
+  const existingProblem = getPlanProblem();
+  const reason = existingProblem || courseBlockReason(course, plan);
+  if (reason) {
+    planStatus.textContent = reason;
+    return false;
+  }
+  const schedule = selectedSchedules[course.code] || getCompatibleSchedule(course, plan);
+  if (!schedule || hasScheduleConflict(schedule, plan, course.code)) {
+    planStatus.textContent = "Conflit d’horaire. Choisissez un autre créneau.";
+    return false;
+  }
+  return updateSessionPlan([...plan, course.code], { ...selectedSchedules, [course.code]: schedule });
+}
+
+function fillPlan() {
+  const problem = getPlanProblem();
+  if (problem) {
+    planStatus.textContent = problem;
     return;
   }
-  const plan = sessionPlans[selectedSession];
-  const completedBefore = earlierCourses();
-  const targetCredits = getTargetCredits();
-  plan.length = 0;
-  const remaining = getAvailableCourses().filter((course) =>
-    !plannedAnywhere(course.code) &&
-    course.prereqs.every((prereq) => completedBefore.includes(prereq))
-  );
-  for (const course of remaining) {
-    const metrics = getPlanMetrics(plan);
-    if (metrics.credits >= targetCredits) break;
-    if (metrics.credits + course.credits > MAX_SESSION_CREDITS) continue;
-    if (difficulty !== "intense" && metrics.hours + 3 > difficultyLimits[difficulty]) continue;
-    const compatibleSchedule = getCompatibleSchedule(course, plan);
-    if (!compatibleSchedule) continue;
-    selectedSchedules[course.code] = compatibleSchedule;
-    plan.push(course.code);
+  const next = [...sessionPlans[selectedSession]];
+  const schedules = { ...selectedSchedules };
+  for (const course of getAvailableCourses()) {
+    if (courseBlockReason(course, next, schedules)) continue;
+    const schedule = getCompatibleSchedule(course, next, schedules);
+    if (!schedule) continue;
+    next.push(course.code);
+    schedules[course.code] = schedule;
   }
+  if (next.length > sessionPlans[selectedSession].length) updateSessionPlan(next, schedules);
+  render();
 }
 
 function renderCourses() {
-  if (coursesLoading) {
-    list.innerHTML = '<div class="no-result">Chargement des cours…</div>';
-    availableCount.textContent = "0";
-    unavailableCount.textContent = "0";
-    return;
-  }
+  const query = search.value.toLowerCase().trim();
+  const matches = (item) => `${item.code} ${item.name}`.toLowerCase().includes(query);
   if (catalogType !== "courses") {
-    const query = search.value.toLowerCase().trim();
-    const items = getCatalogItems().filter((item) => `${item.code} ${item.name}`.toLowerCase().includes(query));
-    list.innerHTML = items.map((item) => `<article class="course-card"><div class="course-info"><div class="course-code">${item.type}</div><div class="course-name">${item.name}</div><div class="schedule">${item.schedules[0]}</div></div><button class="add-button" disabled title="Planification de cours seulement">i</button></article>`).join("");
+    const items = getCatalogItems().filter(matches);
+    list.innerHTML = items.length ? items.map((item) => {
+      const request = requestStatuses[item.code];
+      const action = request ? requestStatus(request) : "Simuler une demande";
+      return `<article class="course-card"><div class="course-info"><div class="course-code">${item.type}</div><div class="course-name">${item.name}</div><div class="schedule">${item.schedules[0]}</div></div>
+        ${PROJECTS_ACCEPTING_REQUESTS.has(item.code) ? `<button class="request-button" data-request-code="${item.code}" ${request ? "disabled" : ""}>${action}</button>` : ""}
+      </article>`;
+    }).join("") : '<div class="no-result">Aucune activité trouvée.</div>';
+    list.querySelectorAll("[data-request-code]").forEach((button) => button.addEventListener("click", () => createRequest(button.dataset.requestCode)));
     availableCount.textContent = items.length;
     unavailableCount.textContent = 0;
     return;
   }
-  const query = search.value.toLowerCase().trim();
-  const currentPlan = sessionPlans[selectedSession];
-  const completedBefore = earlierCourses();
-  const limit = difficultyLimits[difficulty];
-  const registrationClosed = isRegistrationClosed();
-  const classified = getAvailableCourses().map((course) => {
-    const missing = course.prereqs.filter((prereq) => !completedBefore.includes(prereq));
-    const locked = missing.length > 0;
-    const alreadyAdded = currentPlan.includes(course.code);
-    const completedElsewhere = plannedAnywhere(course.code) && !alreadyAdded;
-    const currentMetrics = getPlanMetrics(currentPlan);
-    const tooMany = difficulty !== "intense" && currentMetrics.hours + 3 > limit && !alreadyAdded;
-    const tooManyCredits = currentMetrics.credits + course.credits > MAX_SESSION_CREDITS && !alreadyAdded;
-    const scheduleConflict = !alreadyAdded && !getCompatibleSchedule(course, currentPlan);
-    const scheduleOptions = course.schedules.map((schedule) => `<option value="${schedule}" ${getSchedule(course) === schedule ? "selected" : ""}>${schedule}</option>`).join("");
-    return { course, missing, locked, alreadyAdded, completedElsewhere, tooMany, tooManyCredits, scheduleConflict, registrationClosed, unavailable: registrationClosed || locked || alreadyAdded || completedElsewhere || tooMany || tooManyCredits };
-  });
-  const matching = classified.filter(({ course }) => `${course.code} ${course.name}`.toLowerCase().includes(query));
-  const available = matching.filter((item) => !item.unavailable);
-  const unavailable = matching.filter((item) => item.unavailable);
-  availableCount.textContent = getAvailableCourses().filter((course) => {
-    const item = classified.find((entry) => entry.course.code === course.code);
-    return !item.unavailable;
-  }).length;
-  unavailableCount.textContent = getAvailableCourses().length - Number(availableCount.textContent);
-  const visible = courseFilter === "available" ? available : unavailable;
-  list.innerHTML = visible.length ? visible.map(({ course, missing, locked, alreadyAdded, completedElsewhere, tooMany, tooManyCredits, scheduleConflict, registrationClosed, unavailable }) => {
-    const scheduleOptions = course.schedules.map((schedule) => `<option value="${schedule}" ${getSchedule(course) === schedule ? "selected" : ""}>${schedule}</option>`).join("");
-    const request = requestStatuses[course.code];
-    const requiresRequest = course.contention === "élevé";
-    return `<article class="course-card ${locked ? "locked" : ""}">
-      <div class="course-info"><div class="course-code">${course.code}</div><div class="course-name">${course.name}</div>
-      ${registrationClosed ? '<div class="lock-note">Inscription fermée — choisissez une session future</div>' : alreadyAdded ? '<div class="prereq">Déjà ajouté à cette session</div>' : completedElsewhere ? '<div class="lock-note">Cours déjà complété dans une autre session</div>' : tooManyCredits ? '<div class="lock-note">Le plafond de 18 crédits est atteint</div>' : tooMany ? '<div class="lock-note">Limite de cette session atteinte</div>' : scheduleConflict ? '<div class="lock-note">Aucun horaire compatible avec cette session</div>' : course.prereqs.length ? `<div class="${locked ? "lock-note" : "prereq"}">${locked ? "Préalable à compléter avant cette session : " + missing.join(", ") : "Préalables complétés : " + course.prereqs.join(", ")}</div>` : "<div class=\"prereq\">Aucun préalable</div>"}<div class="contention ${course.contention}">Contingentement : ${course.contention}</div>${request ? `<div class="request-status">Demande : ${request}</div>` : ""}<label class="schedule-picker">Horaire<select data-schedule-code="${course.code}">${scheduleOptions}</select></label></div>
-      ${!requiresRequest ? `<button class="add-button" data-code="${course.code}" ${unavailable ? "disabled" : ""} aria-label="Ajouter ${course.code}">${alreadyAdded ? "✓" : "＋"}</button>` : ""}
-      ${requiresRequest && !alreadyAdded ? `<button class="request-button" data-request-code="${course.code}" ${registrationClosed ? "disabled" : ""}>${registrationClosed ? "Inscription fermée" : request ? "Annuler la demande" : "Demander une place"}</button>` : ""}
+  if (coursesLoading || apiStatus.dataset.state === "error") {
+    list.textContent = apiStatus.textContent;
+    availableCount.textContent = unavailableCount.textContent = "0";
+    return;
+  }
+  const plan = sessionPlans[selectedSession];
+  const matching = getAvailableCourses().filter(matches).map((course) => ({ course, reason: courseBlockReason(course, plan) }));
+  const available = matching.filter(({ reason }) => !reason);
+  availableCount.textContent = available.length;
+  unavailableCount.textContent = matching.length - available.length;
+  const visible = query || courseFilter === "all" ? matching
+    : courseFilter === "available" ? available : matching.filter(({ reason }) => reason);
+  list.innerHTML = visible.length ? visible.map(({ course, reason }) => {
+    const preferred = selectedSchedules[course.code] || getCompatibleSchedule(course, plan) || course.schedules[0];
+    const options = course.schedules.map((schedule) => `<option ${preferred === schedule ? "selected" : ""}>${schedule}</option>`).join("");
+    const plannedPrereqs = satisfiesPrerequisites(course, completedCourses) ? []
+      : course.prereqs.filter((code) => !completedCourses.includes(code) && earlierCourses().includes(code));
+    return `<article class="course-card ${reason ? "locked" : ""}">
+      <div class="course-info"><div class="course-code">${course.code}</div><div class="course-name">${escapeHtml(course.name)}</div>
+        <div>${course.credits} crédits</div>
+        <div class="prereq">${describePrerequisites(course)}</div>
+        ${plannedPrereqs.length ? `<div class="prereq">Préalables planifiés : ${plannedPrereqs.join(", ")}</div>` : ""}
+        ${reason ? `<div class="lock-note">${reason}</div>` : ""}
+        <label class="schedule-picker">Horaire<select data-schedule-code="${course.code}">${options}</select></label>
+      </div>
+      <button class="add-button" data-code="${course.code}" ${reason ? "disabled" : ""} aria-label="Ajouter ${course.code}">${plan.includes(course.code) ? "✓" : "＋"}</button>
     </article>`;
   }).join("") : '<div class="no-result">Aucun cours trouvé.</div>';
   list.querySelectorAll(".add-button:not(:disabled)").forEach((button) => button.addEventListener("click", () => {
-    const course = getAvailableCourses().find((item) => item.code === button.dataset.code);
-    const plan = sessionPlans[selectedSession];
-    if (!course || getPlanMetrics(plan).credits + course.credits > MAX_SESSION_CREDITS) return;
-    selectedSchedules[course.code] = getSchedule(course);
-    plan.push(course.code);
-    render();
+    const course = getAvailableCourses().find(({ code }) => code === button.dataset.code);
+    if (course && addCourse(course)) render();
   }));
   list.querySelectorAll("[data-schedule-code]").forEach((select) => select.addEventListener("change", () => {
-    selectedSchedules[select.dataset.scheduleCode] = select.value;
+    const code = select.dataset.scheduleCode;
+    const owner = sessions.find(({ id }) => sessionPlans[id].includes(code));
+    if (!owner) selectedSchedules[code] = select.value;
+    else if (hasScheduleConflict(select.value, sessionPlans[owner.id], code)) planStatus.textContent = "Conflit d’horaire. Le créneau précédent est conservé.";
+    else if (savePlanLocally({ selectedSchedules: { ...selectedSchedules, [code]: select.value } }, planStatus)) selectedSchedules[code] = select.value;
     render();
   }));
-  list.querySelectorAll("[data-request-code]").forEach((button) => button.addEventListener("click", () => toggleRequest(button.dataset.requestCode)));
 }
 
 function renderPlan() {
   const currentPlan = sessionPlans[selectedSession];
-  const selected = getAvailableCourses().filter((course) => currentPlan.includes(course.code));
+  const selected = getPlannedCourses(currentPlan);
   count.textContent = `${selected.length} cours`;
-  planList.innerHTML = selected.length ? selected.map((course) => `<div class="planned-course"><div><strong>${course.code}</strong><span>${course.name}</span><small>${getSchedule(course)}</small></div><button class="remove-button" data-code="${course.code}" aria-label="Retirer ${course.code}">×</button></div>`).join("") : '<div class="empty-state"><span>＋</span><p>Ajoutez des cours depuis la liste pour construire cette session.</p></div>';
+  planList.innerHTML = selected.length ? selected.map((course) => `<div class="planned-course"><div><strong>${course.code}</strong><span>${escapeHtml(course.name)}</span><small>${getSchedule(course)}${isFutureSession() ? " · Intention" : ""}</small></div><button class="remove-button" data-code="${course.code}" aria-label="Retirer ${course.code}">×</button></div>`).join("") : '<div class="empty-state"><span>＋</span><p>Ajoutez des cours depuis la liste pour construire cette session.</p></div>';
   planList.querySelectorAll(".remove-button").forEach((button) => button.addEventListener("click", () => {
-    sessionPlans[selectedSession] = sessionPlans[selectedSession].filter((code) => code !== button.dataset.code);
-    render();
+    if (updateSessionPlan(currentPlan.filter((code) => code !== button.dataset.code))) render();
   }));
 }
 
 function getScheduleSlot(schedule) {
   const match = schedule?.match(/^(\S+) (\d+):(\d+)[–-](\d+):(\d+)$/);
   if (!match) return null;
-  return {
-    day: match[1],
-    start: Number(match[2]) * 60 + Number(match[3]),
-    end: Number(match[4]) * 60 + Number(match[5])
-  };
+  const [, day, startHour, startMinute, endHour, endMinute] = match;
+  if (!["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].includes(day) ||
+    Number(startMinute) >= 60 || Number(endMinute) >= 60) return null;
+  const start = Number(startHour) * 60 + Number(startMinute);
+  const end = Number(endHour) * 60 + Number(endMinute);
+  return start < end && end <= 1440 ? { day, start, end } : null;
 }
 
-function findScheduleConflicts() {
-  const selected = getAvailableCourses().filter((course) => sessionPlans[selectedSession].includes(course.code));
-  const conflicts = [];
-  selected.forEach((first, index) => {
-    selected.slice(index + 1).forEach((second) => {
-      const firstSlot = getScheduleSlot(getSchedule(first));
-      const secondSlot = getScheduleSlot(getSchedule(second));
-      if (firstSlot && secondSlot && firstSlot.day === secondSlot.day &&
-        firstSlot.start < secondSlot.end && secondSlot.start < firstSlot.end) {
-        conflicts.push(`${first.code} et ${second.code}`);
-      }
-    });
-  });
-  return conflicts;
+function getPlanProblem(sessionId = selectedSession) {
+  const plan = sessionPlans[sessionId];
+  if (!plan.length) return "";
+  if (coursesLoading || apiStatus.dataset.state === "error") return "Validation en attente du catalogue.";
+  const available = new Map(getAvailableCourses().map((course) => [course.code, course]));
+  const outside = plan.filter((code) => !available.has(code));
+  if (outside.length) return `Cours hors du programme : ${outside.join(", ")}.`;
+  const unavailable = plan.filter((code) => !isOfferedInSession(available.get(code), sessionId));
+  if (unavailable.length) return `Cours absents de cette session : ${unavailable.join(", ")}.`;
+  const eligibleCodes = earlierCourses(sessionId);
+  const missing = plan.filter((code) => !satisfiesPrerequisites(available.get(code), eligibleCodes));
+  if (missing.length) return `Préalables à vérifier : ${missing.join(", ")}.`;
+  if (getPlanMetrics(plan).credits > MAX_SESSION_CREDITS) return "Le plafond de 18 crédits est dépassé.";
+  const conflicts = getPlannedCourses(plan).filter((course) => hasScheduleConflict(getSchedule(course), plan, course.code));
+  if (conflicts.length) return `Conflit d’horaire : ${conflicts.map(({ code }) => code).join(", ")}.`;
+  return "";
 }
 
 function renderValidation() {
-  const currentPlan = sessionPlans[selectedSession];
-  const invalid = currentPlan.filter((code) => {
-    const course = getAvailableCourses().find((item) => item.code === code);
-    return course && course.prereqs.some((prereq) => !earlierCourses().includes(prereq));
-  });
-  const conflicts = findScheduleConflicts();
-  const { credits, hours } = getPlanMetrics(currentPlan);
+  const { credits, hours } = getPlanMetrics();
+  const problem = getPlanProblem();
   document.querySelector("#constraint-summary").textContent = `${credits} / ${MAX_SESSION_CREDITS} crédits · ${hours} h / semaine`;
   document.querySelector("#constraints").classList.toggle("over-limit", credits > MAX_SESSION_CREDITS || hours > 18);
-  if (!currentPlan.length) {
-    validation.className = "validation neutral";
-    validation.innerHTML = '<span class="validation-icon">i</span><div><strong>Vérification des préalables</strong><p>Ajoutez un cours pour commencer.</p></div>';
-  } else if (invalid.length) {
-    validation.className = "validation invalid";
-    validation.innerHTML = `<span class="validation-icon">!</span><div><strong>Préalables à vérifier</strong><p>${invalid.join(", ")} nécessite(nt) un cours complété dans une session précédente.</p></div>`;
-  } else if (conflicts.length) {
-    validation.className = "validation invalid";
-    validation.innerHTML = `<span class="validation-icon">!</span><div><strong>Conflit d’horaire</strong><p>${conflicts.join("; ")} se chevauchent dans cette session.</p></div>`;
-  } else if (difficulty !== "intense" && hours > difficultyLimits[difficulty]) {
-    validation.className = "validation invalid";
-    validation.innerHTML = `<span class="validation-icon">!</span><div><strong>Session trop chargée</strong><p>Cette session dépasse la limite de ${difficultyLimits[difficulty]} heures par semaine.</p></div>`;
-  } else {
-    validation.className = "validation valid";
-    validation.innerHTML = '<span class="validation-icon">✓</span><div><strong>Session conforme</strong><p>Les préalables ont été complétés avant cette session.</p></div>';
-  }
+  const populated = sessionPlans[selectedSession].length > 0;
+  validation.className = `validation ${problem ? "invalid" : populated ? "valid" : "neutral"}`;
+  const icon = problem ? "!" : populated ? "✓" : "i";
+  const label = problem ? "Plan à vérifier" : populated ? "Session conforme" : "Vérification du plan";
+  const detail = problem || (populated ? "Vérifié selon les données disponibles." : "Ajoutez un cours pour commencer.");
+  validation.innerHTML = `<span class="validation-icon">${icon}</span><div><strong>${label}</strong><p>${detail}</p></div>`;
 }
 
 function render() {
@@ -657,24 +730,19 @@ function render() {
   renderPlan();
   renderValidation();
   renderAlerts();
-  renderRegistrationAlert();
+  renderReferenceSessionAlert();
   renderTimeTimeline();
   renderRequests();
   renderCalendar();
 }
 
 function getExportCourse(code) {
-  const course = courses.find((item) => item.code === code);
-  if (!course) return { code, name: "Cours inconnu" };
-  return {
-    code: course.code,
-    name: course.name,
-    schedule: selectedSchedules[code] || courseDetails[code]?.schedules?.[0] || "Horaire à confirmer",
-    credits: courseDetails[code]?.credits || 3
-  };
+  const course = catalogByCode.get(code);
+  if (!course) return { code, name: "Fiche indisponible", schedule: UNKNOWN_SCHEDULE };
+  return { code, name: course.name, schedule: getSchedule(course), credits: course.credits };
 }
 
-function savePlanLocally() {
+function savePlanLocally(overrides = {}, status = planStatus) {
   try {
     localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify({
       sessionPlans,
@@ -685,10 +753,19 @@ function savePlanLocally() {
       selectedSession,
       difficulty,
       sessionTotal: Number(sessionTotalInput.value || 1),
-      includeSummer: includeSummerInput.checked
+      includeSummer: includeSummerInput.checked,
+      interest: interestSelect.value,
+      ...overrides
     }));
+    profileStatus.textContent = "";
+    document.querySelector("#completed-status").textContent = "";
+    planStatus.textContent = "";
+    return true;
   } catch (error) {
-    console.warn("Impossible d'enregistrer le plan dans ce navigateur.", error);
+    status.textContent = status === planStatus
+      ? "La modification du plan n’a pas été enregistrée."
+      : "La modification du profil n’a pas été enregistrée.";
+    return false;
   }
 }
 
@@ -700,10 +777,11 @@ function restorePlan() {
     console.warn("Impossible de lire le plan enregistré.", error);
     return;
   }
-  if (!saved) return;
+  if (!saved || typeof saved !== "object") return;
+  interestSelect.value = ["web", "donnees"].includes(saved.interest) ? saved.interest : "";
 
   const readCourseCodes = (codes) => Array.isArray(codes)
-    ? codes.filter((code) => typeof code === "string" && /^[a-z0-9 -]+$/i.test(code))
+    ? [...new Set(codes.filter((code) => typeof code === "string" && /^[a-z0-9 -]+$/i.test(code)))]
     : [];
   sessions.forEach(({ id }) => {
     sessionPlans[id] = readCourseCodes(saved.sessionPlans?.[id]);
@@ -711,7 +789,7 @@ function restorePlan() {
   completedCourses.push(...readCourseCodes(saved.completedCourses));
   Object.values(sessionPlans).flat().forEach((code) => {
     const schedule = saved.selectedSchedules?.[code];
-    const options = courseDetails[code]?.schedules || ["Horaire à confirmer"];
+    const options = [...(demoSchedules[code] || []), UNKNOWN_SCHEDULE, "Horaire à confirmer"];
     if (options.includes(schedule)) selectedSchedules[code] = schedule;
   });
 
@@ -735,10 +813,13 @@ function downloadPlan() {
       id: selectedField,
       name: labels[selectedField]
     },
+    programId: selectedProgramId,
+    interest: interestSelect.value,
     completedCourses: completedCourses.map(getExportCourse),
     sessions: sessions.map((session) => ({
       id: session.id,
       name: session.label,
+      status: isFutureSession(session.id) ? "Intention" : "Plan",
       courses: sessionPlans[session.id].map(getExportCourse)
     })),
     settings: {
@@ -757,21 +838,36 @@ function downloadPlan() {
   URL.revokeObjectURL(url);
 }
 
-document.querySelectorAll(".field-option").forEach((button) => button.addEventListener("click", () => {
-  selectedField = button.dataset.field;
-  selectedProgramId = PROGRAMS[selectedField][0].id;
-  document.querySelectorAll(".field-option").forEach((option) => option.classList.toggle("selected", option === button));
+function changeProgram(field, programId) {
+  if (!savePlanLocally({ selectedField: field, selectedProgramId: programId }, profileStatus)) {
+    renderProgramOptions();
+    return;
+  }
+  selectedField = field;
+  selectedProgramId = programId;
+  document.querySelectorAll(".field-option").forEach((option) =>
+    option.classList.toggle("selected", option.dataset.field === field));
   search.value = "";
   renderProgramOptions();
   loadCoursesFromApi();
-  render();
+}
+
+document.querySelectorAll(".field-option").forEach((button) => button.addEventListener("click", () => {
+  const field = button.dataset.field;
+  changeProgram(field, PROGRAMS[field][0].id);
 }));
-programSelect.addEventListener("change", () => {
-  selectedProgramId = programSelect.value;
-  loadCoursesFromApi();
+programSelect.addEventListener("change", () => changeProgram(selectedField, programSelect.value));
+
+let savedInterest = interestSelect.value;
+interestSelect.addEventListener("change", () => {
+  if (savePlanLocally({}, profileStatus)) savedInterest = interestSelect.value;
+  else interestSelect.value = savedInterest;
+  renderCourses();
 });
 document.querySelector("#to-completed").addEventListener("click", () => showWorkflowStep(completedStep));
 document.querySelector("#back-to-domain").addEventListener("click", () => showWorkflowStep(domainStep));
+document.querySelector("#edit-profile").addEventListener("click", () => showWorkflowStep(domainStep));
+document.querySelector("#deadline-alerts").addEventListener("toggle", () => renderAlerts());
 document.querySelector("#to-planner").addEventListener("click", () => showWorkflowStep(plannerStep));
 document.querySelector("#view-calendar").addEventListener("click", () => {
   renderCalendar();
@@ -779,25 +875,39 @@ document.querySelector("#view-calendar").addEventListener("click", () => {
 });
 document.querySelector("#back-to-planner").addEventListener("click", () => showWorkflowStep(plannerStep));
 viewRequestsButton.addEventListener("click", () => {
+  renderRequests();
   requestsPanel.hidden = !requestsPanel.hidden;
   viewRequestsButton.setAttribute("aria-expanded", String(!requestsPanel.hidden));
 });
 sessionSelect.addEventListener("change", () => {
-  selectedSession = sessionSelect.value;
-  updatePlanningSettings();
+  if (savePlanLocally({ selectedSession: sessionSelect.value })) selectedSession = sessionSelect.value;
+  else sessionSelect.value = selectedSession;
   render();
 });
 document.querySelectorAll(".difficulty-option").forEach((button) => button.addEventListener("click", () => {
+  if (!savePlanLocally({ difficulty: button.dataset.difficulty })) return;
   difficulty = button.dataset.difficulty;
   document.querySelectorAll(".difficulty-option").forEach((option) => option.classList.toggle("selected", option === button));
-  placeCoursesAutomatically();
   render();
 }));
+let savedSessionTotal = sessionTotalInput.value;
+let savedIncludeSummer = includeSummerInput.checked;
 function refreshFromPlanningSettings() {
+  const previousSession = selectedSession;
   updatePlanningSettings();
-  placeCoursesAutomatically();
+  if (savePlanLocally()) {
+    savedSessionTotal = sessionTotalInput.value;
+    savedIncludeSummer = includeSummerInput.checked;
+  } else {
+    selectedSession = previousSession;
+    sessionSelect.value = previousSession;
+    sessionTotalInput.value = savedSessionTotal;
+    includeSummerInput.checked = savedIncludeSummer;
+    updatePlanningSettings();
+  }
   render();
 }
+document.querySelector("#fill-plan").addEventListener("click", fillPlan);
 sessionTotalInput.addEventListener("input", refreshFromPlanningSettings);
 includeSummerInput.addEventListener("change", refreshFromPlanningSettings);
 document.querySelectorAll(".catalog-tab").forEach((button) => button.addEventListener("click", () => {
@@ -815,16 +925,23 @@ document.querySelectorAll(".course-tab").forEach((button) => button.addEventList
   });
   renderCourses();
 }));
-document.querySelector("#save-plan").addEventListener("click", (event) => {
-  savePlanLocally();
+document.querySelector("#save-plan").addEventListener("click", () => {
+  for (const session of sessions) {
+    const problem = getPlanProblem(session.id);
+    if (problem) {
+      planStatus.textContent = `${session.label} · ${problem}`;
+      return;
+    }
+  }
   downloadPlan();
-  event.currentTarget.innerHTML = "Fichier téléchargé <span>✓</span>";
+  planStatus.textContent = "Fichier JSON téléchargé.";
 });
 document.querySelector("#reset-plan").addEventListener("click", () => {
   try {
     localStorage.removeItem(PLAN_STORAGE_KEY);
   } catch (error) {
-    console.warn("Impossible de supprimer le plan enregistré.", error);
+    planStatus.textContent = "Impossible de supprimer le plan enregistré.";
+    return;
   }
   Object.keys(sessionPlans).forEach((sessionId) => {
     sessionPlans[sessionId].length = 0;
@@ -836,10 +953,15 @@ document.querySelector("#reset-plan").addEventListener("click", () => {
   selectedField = "informatique";
   selectedProgramId = PROGRAMS.informatique[0].id;
   difficulty = "balanced";
-  courseFilter = "available";
+  courseFilter = "all";
   catalogType = "courses";
   sessionTotalInput.value = "3";
   includeSummerInput.checked = false;
+  savedSessionTotal = sessionTotalInput.value;
+  savedIncludeSummer = false;
+  savedInterest = interestSelect.value = "";
+  profileStatus.textContent = planStatus.textContent = "";
+  document.querySelector("#completed-status").textContent = "";
   sessionSelect.value = selectedSession;
   search.value = "";
   document.querySelectorAll(".field-option").forEach((option) => option.classList.toggle("selected", option.dataset.field === selectedField));
@@ -853,15 +975,18 @@ document.querySelector("#reset-plan").addEventListener("click", () => {
   });
   document.querySelectorAll(".catalog-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.catalog === catalogType));
   updatePlanningSettings();
-  document.querySelector("#save-plan").innerHTML = "Enregistrer mon plan <span>→</span>";
-  render();
+  loadCoursesFromApi();
 });
 restorePlan();
+savedInterest = interestSelect.value;
+savedSessionTotal = sessionTotalInput.value;
+savedIncludeSummer = includeSummerInput.checked;
+renderProgramOptions();
 render();
 showWorkflowStep(domainStep);
-loadPrograms()
-  .then(() => loadCoursesFromApi())
-  .catch((error) => {
-    console.error("Impossible de charger les programmes Planifium.", error);
-    setApiStatus("Impossible de charger les programmes Planifium.", "error");
-  });
+loadCoursesFromApi();
+window.addEventListener("focus", () => {
+  renderAlerts();
+  renderRequests();
+  if (catalogType !== "courses") renderCourses();
+});

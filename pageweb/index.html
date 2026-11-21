@@ -47,6 +47,14 @@
             <option>Chargement des programmes…</option>
           </select>
         </label>
+        <label class="program-picker">Intérêt
+          <select id="interest-select">
+            <option value="">Tous les intérêts</option>
+            <option value="web">Développement web</option>
+            <option value="donnees">Science des données</option>
+          </select>
+        </label>
+        <p id="profile-status" role="status"></p>
         <div class="workflow-actions">
           <button id="to-completed" class="save-button">Continuer vers les cours complétés <span>→</span></button>
         </div>
@@ -55,7 +63,8 @@
       <section class="field-picker workflow-page" id="completed-step" hidden aria-hidden="true">
         <p class="eyebrow">2. Votre progression</p>
         <h2>Cours déjà complétés</h2>
-        <p class="panel-hint">Cochez les cours suivis avant d’utiliser cet outil.</p>
+        <p class="panel-hint">Cochez les cours réussis avant d’utiliser cet outil.</p>
+        <p id="completed-status" role="status"></p>
         <div id="completed-courses" class="completed-courses workflow-completed-list"></div>
         <div class="workflow-actions workflow-actions-between">
           <button id="back-to-domain" class="reset-button">← Domaine</button>
@@ -65,12 +74,13 @@
 
       <section class="planner workflow-page" id="planner-step" hidden aria-hidden="true">
         <div class="course-column">
+          <button type="button" id="edit-profile" class="calendar-button">Modifier le profil</button>
           <div class="section-heading">
             <div>
               <p class="eyebrow">2. Cours disponibles</p>
               <h2 id="course-title">Cours d’informatique</h2>
             </div>
-            <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Rechercher un cours" /></label>
+            <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Rechercher une activité" aria-label="Rechercher une activité" /></label>
           </div>
           <div class="top-timeline" aria-label="Suivi du trimestre sélectionné">
             <strong>Suivi du temps</strong>
@@ -91,11 +101,12 @@
               <p id="timeline-detail" class="timeline-detail" aria-live="polite">Sélectionnez une date importante pour voir son détail.</p>
             </div>
           </div>
-          <p class="hint">Les cours affichés tiennent compte des préalables et des horaires. Le contingentement est indicatif.</p>
+          <p class="hint">Les cours affichés tiennent compte des préalables et des horaires. Les horaires de démonstration sont indicatifs.</p>
           <p id="api-status" class="api-status" role="status" aria-live="polite">Chargement du catalogue Planifium…</p>
           <div class="course-tabs" role="tablist" aria-label="Filtrer les cours">
-            <button class="course-tab active" data-course-filter="available" role="tab" aria-selected="true">
-              Inscription possible <span id="available-count">0</span>
+            <button class="course-tab active" data-course-filter="all" role="tab" aria-selected="true">Tous les cours</button>
+            <button class="course-tab" data-course-filter="available" role="tab" aria-selected="false">
+              Ajout possible <span id="available-count">0</span>
             </button>
             <button class="course-tab" data-course-filter="unavailable" role="tab" aria-selected="false">
               Non disponibles <span id="unavailable-count">0</span>
@@ -139,7 +150,9 @@
             </div>
             <span id="course-count" class="count">0 cours</span>
           </div>
-          <p id="session-note" class="session-note">Session actuelle — les cours ajoutés ici seront conservés.</p>
+          <p class="panel-hint">La planification et l’exportation ne créent aucune inscription officielle.</p>
+          <p id="plan-status" role="status"></p>
+          <p id="session-note" class="session-note">Session de référence</p>
           <div id="schedule-alert" class="schedule-alert" role="status" hidden></div>
           <details class="disclosure-panel session-details" open>
             <summary>Détails de la session</summary>
@@ -151,6 +164,7 @@
                   <button class="difficulty-option selected" data-difficulty="balanced">Équilibrée <small>max. 12 h / semaine</small></button>
                   <button class="difficulty-option" data-difficulty="intense">Chargée <small>13 h et +</small></button>
                 </div>
+                <button type="button" id="fill-plan" class="calendar-button">Compléter automatiquement</button>
               </div>
               <div id="validation" class="validation neutral">
                 <span class="validation-icon">i</span>
@@ -159,7 +173,7 @@
               <div id="constraints" class="constraints">
                 <strong>Contraintes de la session</strong>
                 <span id="constraint-summary">0 / 18 crédits · 0 h / semaine</span>
-                <small>Plafond : 18 crédits par session et 18 h par semaine.</small>
+                <small>Plafond : 18 crédits par session. La charge horaire est estimée.</small>
               </div>
             </div>
           </details>
@@ -169,7 +183,7 @@
               <p>Ajoutez des cours depuis la liste pour construire votre session.</p>
             </div>
           </div>
-          <details class="disclosure-panel notice-details">
+          <details id="deadline-alerts" class="disclosure-panel notice-details">
             <summary>Alertes et échéances</summary>
             <div class="disclosure-content">
               <div class="alerts-panel">
@@ -178,16 +192,16 @@
             </div>
           </details>
           <button id="view-requests" class="requests-button" type="button" aria-expanded="false">
-            Voir les demandes envoyées <span id="request-count">0</span>
+            Voir les demandes simulées <span id="request-count">0</span>
           </button>
           <div id="requests-panel" class="requests-panel" hidden>
-            <strong>Demandes envoyées</strong>
+            <strong>Demandes simulées</strong>
             <div id="requests-list"></div>
           </div>
           <div class="plan-actions">
             <button id="reset-plan" class="reset-button">Réinitialiser</button>
             <button id="view-calendar" class="calendar-button">Voir le calendrier</button>
-            <button id="save-plan" class="save-button">Enregistrer mon plan <span>→</span></button>
+            <button id="save-plan" class="save-button">Exporter mon plan en JSON <span>→</span></button>
           </div>
         </aside>
       </section>

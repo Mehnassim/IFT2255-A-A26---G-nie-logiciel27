@@ -1,0 +1,35 @@
+{
+  "programmes": {
+    "117510": ["IFT1015", "IFT1025", "IFT1005", "IFT1065", "IFT2015", "IFT2245", "IFT3275", "IFT3913", "IFT2255"],
+    "119010": ["MAT1400"]
+  },
+  "cours": {
+    "IFT1015": "Programmation 1",
+    "IFT1016": "Programmation 1 (variante d’essai)",
+    "IFT1025": "Programmation 2",
+    "IFT1005": "Design et développement Web",
+    "IFT1065": "Structures discrètes en informatique",
+    "IFT2015": "Structures de données",
+    "IFT2245": "Systèmes d’exploitation",
+    "IFT3275": "Génie logiciel avancé",
+    "IFT3913": "Qualité du logiciel",
+    "IFT2255": "Génie logiciel",
+    "MAT1400": "Calcul 1"
+  },
+  "plafond": {
+    "plan": ["IFT1005", "IFT1015", "IFT1065", "IFT2015", "IFT2245"],
+    "ajout18": "IFT3913",
+    "refus21": "IFT3275"
+  },
+  "demandes": {
+    "projet": "PROJ-INFO-01",
+    "envoi": "2026-11-12T12:00:00-05:00",
+    "rappel": "2026-11-19T12:00:00-05:00",
+    "echeance": "2026-11-26T12:00:00-05:00",
+    "apresEcheance": "2026-11-27T12:00:00-05:00"
+  },
+  "conflit": {
+    "IFT1015": ["Lun 08:00–11:00"],
+    "IFT1005": ["Lun 10:00–12:00"]
+  }
+}

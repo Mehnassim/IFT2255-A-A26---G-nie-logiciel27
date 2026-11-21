@@ -3,27 +3,28 @@
 Réalisé pour le cours IFT2255, `Mon cheminement` nous permet de concevoir un outil qui sert à accompagner l'étudiant dans son choix de cours et dans la planification de son cheminenemet.
 Une fois sa planification terminée, l'étudiant peut transmettre cette planification au TGDE ou procéder lui-même à son inscription sur la plateforme de l'établissement.
 
-# État d'avancement
+# État du prototype
 
-Le prototype présent dans le dossier sert à rendre nos décisions de conception observables et discutables:
+Le catalogue regroupe les cours Planifium du programme choisi et les projets et postes de démonstration. Le profil, les cours réussis et les plans par session sont enregistrés automatiquement en JSON dans `localStorage`. Les plans conservent les sigles et les créneaux choisis. Au rechargement, le catalogue fournit les fiches et les crédits. L’export JSON permet de télécharger le plan.
 
-- Configuration du profil d'un étudiant avec ses intérêts.
-- Planification d'activités pour une session;
-- Définition des exigences du programme (Avertissement lorsq'un préalable est manquant)..
-- Planification à plusieurs sessions.
+- Automne 2026 est la session de référence B3. Les choix des sessions suivantes portent le statut « Intention ». Un préalable planifié dans une session antérieure peut autoriser une intention et reste distinct d’un cours réussi.
+- Le plan signale les cours devenus hors programme. Un ajout refusé pour préalable, doublon, plafond de 18 crédits ou conflit d’horaire laisse le plan sauvegardé intact. Une erreur d’écriture conserve le profil ou le plan précédent.
+- Les créneaux de démonstration et les dates du calendrier sont indicatifs. La disponibilité saisonnière vient de Planifium lorsqu’elle est fournie. Les horaires réels par section et les places disponibles ne sont pas intégrés.
+- Les demandes de projet sont simulées en mémoire. Pour reproduire T11, la simulation fixe une échéance 14 jours après la création et affiche l’alerte à 7 jours ou moins. Une demande sans réponse devient « Expirée » après l’échéance. Elle disparaît au rechargement.
+- L’inscription officielle, l’envoi au TGDE, les réponses des superviseurs, les notifications externes, les blocs d’exigences du programme et le stockage serveur décrit en B2 et B4 restent hors prototype. Après effacement du stockage du navigateur, le catalogue peut être rechargé depuis Planifium et les données personnelles sont perdues. L’import d’un export JSON reste à réaliser.
 
-Ce qui est simulé par le prototype présent:
+# Vérifier les scénarios B3
 
-- Disponibilité réelle des places.
-- Réponses des personnes qui encadrent ou des organisations
-- Le système officiel d'inscription.
+Depuis la racine du dépôt avec Node.js 18 ou plus récent :
 
-Ce qui reste à faire:
+```sh
+node --check pageweb/script.js
+node --test tests/phase2.test.cjs
+```
 
-- Suivi d'une demande
-- Exportation et restauration d'un état de planification.
-- Traitement de réponse à titre indicatif
+Les tests exécutent le script du prototype avec un catalogue et un stockage simulés. Ils couvrent T01 à T19 et une vérification B4 supplémentaire. Les données de `tests/phase2-fixtures.json` fixent notamment le plan à 15 crédits, les dates de la demande et les créneaux du lundi de 8 h à 11 h et de 10 h à 12 h.
 
+Pour un essai en navigateur, démarrez le serveur local ci-dessous, ouvrez la planification en informatique et choisissez **Hiver 2027**. Recherchez et ajoutez **IFT1015**, puis rechargez la page pour retrouver l’intention. Sélectionnez **Automne 2027** et recherchez **IFT1025** pour vérifier le préalable planifié. Le bouton **Modifier le profil** permet de changer le programme ou l’intérêt. L’onglet **Projets** permet de simuler une demande et d’en consulter le suivi.
 
 # Installation
 
