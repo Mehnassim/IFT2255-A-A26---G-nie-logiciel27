@@ -61,7 +61,10 @@ async function prototype({ saved, storage, offline = false } = {}) {
     if (offline) throw new Error("Panne d’essai");
     const { pathname, searchParams } = new URL(url);
     const id = pathname.split("/").at(-1);
-    if (id !== "courses") return { ok: true, json: async () => ({ id, courses: fixtures.programmes[id] }) };
+    if (id !== "courses") {
+      const structure = id === "117510" ? fixtures.structureInformatique : {};
+      return { ok: true, json: async () => ({ id, courses: fixtures.programmes[id], ...structure }) };
+    }
     const data = searchParams.get("courses_sigle").split(",").map((code) => {
       const course = { id: code, name: fixtures.cours[code], credits: 3, prerequisite_courses: [] };
       if (code === "IFT2255") course.available_terms = { winter: false, autumn: true };
@@ -277,4 +280,26 @@ test("B4 — disponibilité saisonnière et échec d’écriture d’un ajout", 
   assert(!app.add("IFT1015"));
   assert.match(app.node("plan-status").textContent, /pas été enregistrée/);
   assert.equal(app.run("sessionPlans[selectedSession].length"), 0);
+});
+
+test("Le remplissage privilégie les cours admissibles du tronc commun", async () => {
+  const app = await prototype({ saved: { selectedSession: winter, difficulty: "light" } });
+  const cards = app.catalog("courses");
+  assert.match(cards, /IFT1015[\s\S]*?Obligatoire \(tronc commun\)/);
+  assert(cards.indexOf("IFT1015") < cards.indexOf("IFT3275"));
+  app.node("fill-plan").fire("click");
+  assert.deepEqual(app.persisted().sessionPlans[winter], ["IFT1015", "IFT1065"]);
+});
+
+test("Le tronc commun tolère les fiches de cours dans les blocs", async () => {
+  const app = await prototype();
+  const required = app.run(`JSON.stringify([...getRequiredCourseCodes({
+    paths: [{ segments: ["commun", "orientation-a"] }, { segments: ["commun", "orientation-b"] }],
+    segments: [
+      { id: "commun", blocs: [{ type: "Obligatoire", courses: [{ id: "IFT1015" }, "IFT1065"] }] },
+      { id: "orientation-a", blocs: [{ type: "Obligatoire", courses: ["IFT3275"] }] },
+      { id: "orientation-b", blocs: [] }
+    ]
+  })].sort())`);
+  assert.equal(required, '["IFT1015","IFT1065"]');
 });

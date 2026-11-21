@@ -1,7 +1,21 @@
 {
   "programmes": {
-    "117510": ["IFT1015", "IFT1025", "IFT1005", "IFT1065", "IFT2015", "IFT2245", "IFT3275", "IFT3913", "IFT2255"],
+    "117510": ["IFT3275", "IFT1015", "IFT1025", "IFT1005", "IFT1065", "IFT2015", "IFT2245", "IFT3913", "IFT2255"],
     "119010": ["MAT1400"]
+  },
+  "structureInformatique": {
+    "paths": [
+      { "segments": ["commun", "orientation-a"] },
+      { "segments": ["commun", "orientation-b"] }
+    ],
+    "segments": [
+      { "id": "commun", "blocs": [
+        { "type": "Obligatoire", "courses": ["IFT1015", "IFT1025", "IFT1065"] },
+        { "type": "Option", "courses": ["IFT3913"] }
+      ] },
+      { "id": "orientation-a", "blocs": [{ "type": "Obligatoire", "courses": ["IFT3275"] }] },
+      { "id": "orientation-b", "blocs": [] }
+    ]
   },
   "cours": {
     "IFT1015": "Programmation 1",

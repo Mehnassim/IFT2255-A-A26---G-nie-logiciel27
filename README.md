@@ -11,7 +11,7 @@ Le catalogue regroupe les cours Planifium du programme choisi et les projets et 
 - Le plan signale les cours devenus hors programme. Un ajout refusé pour préalable, doublon, plafond de 18 crédits ou conflit d’horaire laisse le plan sauvegardé intact. Une erreur d’écriture conserve le profil ou le plan précédent.
 - Les créneaux de démonstration et les dates du calendrier sont indicatifs. La disponibilité saisonnière vient de Planifium lorsqu’elle est fournie. Les horaires réels par section et les places disponibles ne sont pas intégrés.
 - Les demandes de projet sont simulées en mémoire. Pour reproduire T11, la simulation fixe une échéance 14 jours après la création et affiche l’alerte à 7 jours ou moins. Une demande sans réponse devient « Expirée » après l’échéance. Elle disparaît au rechargement.
-- L’inscription officielle, l’envoi au TGDE, les réponses des superviseurs, les notifications externes, les blocs d’exigences du programme et le stockage serveur décrit en B2 et B4 restent hors prototype. Après effacement du stockage du navigateur, le catalogue peut être rechargé depuis Planifium et les données personnelles sont perdues. L’import d’un export JSON reste à réaliser.
+- L’inscription officielle, l’envoi au TGDE, les réponses des superviseurs, les notifications externes et le stockage serveur décrit en B2 et B4 restent hors prototype. Les segments communs aux chemins du programme sont lus depuis Planifium pour signaler les cours obligatoires du tronc commun. Après effacement du stockage du navigateur, le catalogue peut être rechargé depuis Planifium et les données personnelles sont perdues. L’import d’un export JSON reste à réaliser.
 
 # Vérifier les scénarios B3
 
@@ -34,7 +34,16 @@ requêtes vers l’API depuis ce type de page.
 
 1. Télécharger le projet et l’extraire.
 2. Ouvrir un terminal dans le dossier du projet.
-3. Démarrer un serveur local :
+3. Démarrer un serveur local. Dans PowerShell sous Windows :
+
+   ```powershell
+   cd pageweb
+   python -m http.server 8000
+   ```
+
+   Si le terminal est déjà dans `pageweb`, lancez seulement la deuxième commande. Si Windows reconnaît `py` à la place de `python`, utilisez `py -m http.server 8000`.
+
+   Sous macOS ou Linux :
 
    ```bash
    cd pageweb
@@ -63,4 +72,4 @@ Github copilot: Utilisé pour commit et aide avec les commandes git.
 
 # Diagramme
 
-[Diagramme](Diagramme)
+[Diagrammes](Diagrammes)

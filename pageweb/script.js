@@ -130,6 +130,36 @@ function renderProgramOptions() {
   programSelect.disabled = false;
 }
 
+function getRequiredCourseCodes(program) {
+  if (!program || typeof program !== "object") return new Set();
+
+  const segmentEntries = Array.isArray(program.segments) ? program.segments : [];
+  const segments = new Map(segmentEntries
+    .filter((segment) => segment && typeof segment.id === "string")
+    .map((segment) => [segment.id, segment]));
+  const paths = Array.isArray(program.paths) ? program.paths : [];
+  let segmentIds = [];
+
+  if (paths.length) {
+    const commonSegmentIds = paths
+      .map((path) => Array.isArray(path?.segments) ? path.segments : [])
+      .filter((ids) => ids.every((id) => typeof id === "string"));
+    if (commonSegmentIds.length) {
+      segmentIds = commonSegmentIds[0].filter((id) =>
+        commonSegmentIds.every((ids) => ids.includes(id)));
+    }
+  } else if (segments.size === 1) {
+    segmentIds = [...segments.keys()];
+  }
+
+  return new Set(segmentIds.flatMap((id) =>
+    (segments.get(id)?.blocs || []).filter((bloc) =>
+      bloc && bloc.type === "Obligatoire")
+      .flatMap((bloc) => (Array.isArray(bloc.courses) ? bloc.courses : [])
+        .map((course) => typeof course === "string" ? course : course?.id)
+        .filter((code) => typeof code === "string"))));
+}
+
 async function loadCoursesFromApi(programId = selectedProgramId) {
   const load = ++catalogLoad;
   courses = [];
@@ -141,6 +171,7 @@ async function loadCoursesFromApi(programId = selectedProgramId) {
     const programResponse = await fetch(`${API_BASE_URL}/programs/${programId}?include_courses_detail=true`, { signal: AbortSignal.timeout(12000) });
     if (!programResponse.ok) throw new Error(`Le programme ${programId} est inaccessible.`);
     const program = await programResponse.json();
+    const requiredCodes = getRequiredCourseCodes(program);
     const programCourseDetails = Array.isArray(program.courses)
       ? program.courses.filter((course) => course && typeof course === "object" && course.id)
       : [];
@@ -172,6 +203,7 @@ async function loadCoursesFromApi(programId = selectedProgramId) {
         course.credits == null || course.credits === "" || !Number.isFinite(credits) || credits < 0) continue;
       mappedCourses.set(course.id, {
         code: course.id,
+        required: requiredCodes.has(course.id),
         name: course.name,
         prerequisiteRule: course.requirements?.prerequisites,
         prereqsKnown: Array.isArray(course.prerequisite_courses) || course.requirements?.status === "none",
@@ -183,7 +215,8 @@ async function loadCoursesFromApi(programId = selectedProgramId) {
         availableTerms: course.available_terms
       });
     }
-    courses = [...programCourses.keys()].map((code) => mappedCourses.get(code)).filter(Boolean);
+    courses = programCourseIds.map((code) => mappedCourses.get(code)).filter(Boolean)
+      .sort((first, second) => Number(second.required) - Number(first.required));
     for (const [code, course] of mappedCourses) catalogByCode.set(code, course);
     if (!courses.length) throw new Error("Aucun cours valide.");
     coursesLoading = false;
@@ -646,7 +679,7 @@ function renderCourses() {
       : course.prereqs.filter((code) => !completedCourses.includes(code) && earlierCourses().includes(code));
     return `<article class="course-card ${reason ? "locked" : ""}">
       <div class="course-info"><div class="course-code">${course.code}</div><div class="course-name">${escapeHtml(course.name)}</div>
-        <div>${course.credits} crédits</div>
+        <div>${course.credits} crédits${course.required ? " · Obligatoire (tronc commun)" : ""}</div>
         <div class="prereq">${describePrerequisites(course)}</div>
         ${plannedPrereqs.length ? `<div class="prereq">Préalables planifiés : ${plannedPrereqs.join(", ")}</div>` : ""}
         ${reason ? `<div class="lock-note">${reason}</div>` : ""}
