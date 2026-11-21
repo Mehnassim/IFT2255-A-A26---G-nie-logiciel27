@@ -1,0 +1,226 @@
+<mxfile host="app.diagrams.net" agent="Muse">
+  <diagram name="B1 - C4 niveau 3 (squelette)" id="b1-squelette-v3">
+    <mxGraphModel dx="2497" dy="1603" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="swimlane;startSize=0;dashed=1;recursiveResize=0;container=0;" value="" vertex="1">
+          <mxGeometry height="900" width="1300" x="550" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="transfert" parent="boundary" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Transfert du plan&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;transmet le plan finalisé à la TGDE pour inscription&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101.47" width="230" x="20" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-28" edge="1" parent="boundary" source="alertes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="catalogue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alertes" parent="boundary" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Gestion des alertes&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;surveille échéances et places libérées, déclenche les notifications&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="204" x="410" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-17" edge="1" parent="boundary" source="conformite" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="catalogue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conformite" parent="boundary" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Validation du programme&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 16px; text-align: start;&quot;&gt;vérifie plafond de crédits et blocs de cours&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101.47" width="230" x="860" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-15" edge="1" parent="boundary" source="ta5329-xpGOzsQY0wKr8-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="catalogue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-2" parent="boundary" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Validation des préalables&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 16px; text-align: start;&quot;&gt;vérifie que les préalables d&#39;une activité sont satisfaits&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101.47" width="230" x="320" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-16" edge="1" parent="boundary" source="ta5329-xpGOzsQY0wKr8-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="catalogue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-3" parent="boundary" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Validation de l&#39;horaire&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 16px; text-align: start;&quot;&gt;détecte les conflits d&#39;horaire dans un plan&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101.47" width="230" x="590" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-10" parent="boundary" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Synchronisation du catalogue&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 16px; text-align: start;&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 16px; text-align: start; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;met à jour la BD locale depuis l&#39;API de cours&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101.47" width="230" x="1020" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-12" edge="1" parent="boundary" source="planification" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="ta5329-xpGOzsQY0wKr8-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-13" edge="1" parent="boundary" source="planification" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="ta5329-xpGOzsQY0wKr8-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-14" edge="1" parent="boundary" source="planification" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="conformite">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="planification" parent="boundary" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Gestion des plans&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;crée et modifie les plans de session des étudiants&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101.47" width="230" x="480" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="catalogue" parent="boundary" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Accès au catalogue&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp;sert les données de cours aux autres composants&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="204" x="550" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-18" parent="boundary" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=7;" value="&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 11px; text-align: start;&quot;&gt;fait vérifier les préalables&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" x="325" y="171.47000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-19" parent="boundary" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; text-align: start;&quot;&gt;&lt;font&gt;&amp;nbsp;fait vérifier les conflits&lt;/font&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="155" x="560" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-20" parent="boundary" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=8;" value="&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 12px; text-align: start;&quot;&gt;fait vérifier crédits et blocs&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="260" x="754" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-22" parent="boundary" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=7;" value="&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 11px; text-align: start;&quot;&gt;obtient les données du cours&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" x="420" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-24" parent="boundary" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=7;" value="&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 11px; text-align: start;&quot;&gt;obtient les données du cours&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" x="600" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-23" parent="boundary" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=7;" value="&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 11px; text-align: start;&quot;&gt;obtient les données du cours&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" x="754" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-27" parent="boundary" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=7;" value="&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 11px; text-align: start;&quot;&gt;signale les échéances dépassées&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="210" x="335" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="demandes" parent="boundary" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Gestion des demandes&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;envoie les demandes d&#39;activités encadrées et suit leurs états et échéances&lt;/div&gt;" vertex="1">
+          <mxGeometry height="101.47" width="230" x="-10" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-26" edge="1" parent="boundary" source="demandes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="alertes">
+          <mxGeometry relative="1" x="-0.1421" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="380" />
+              <mxPoint x="450" y="380" />
+              <mxPoint x="450" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-33" edge="1" parent="boundary" source="planification" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="transfert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-34" parent="boundary" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=7;" value="&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 11px; text-align: start;&quot;&gt;transmet le plan finalisé&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="204" x="106" y="171.47" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_label" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;API Applicative [Conteneur]&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="340" x="990" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="app_web" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Application Web&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;interface de planification de l&#39;étudiant&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="340" x="990" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="api_cours" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;API de cours&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;fournit les données officielles des cours et activités : descriptions, préalables, horaires, places&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="340" x="1960" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="bdd" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Base de données locale&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;profils, plans, catalogue local, demandes&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="340" x="800" y="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="notif" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;Service de notifications&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;alertes d&#39;échéances et de places, relances de demandes&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="340" x="1190" y="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="superviseur_group" parent="1" style="group;fillColor=none;strokeColor=default;" vertex="1">
+          <mxGeometry height="250" width="280" x="120" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="sup_head" parent="superviseur_group" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="" vertex="1">
+          <mxGeometry height="60" width="60" x="110" y="52.5" as="geometry" />
+        </mxCell>
+        <mxCell id="sup_body" parent="superviseur_group" style="shape=or;whiteSpace=wrap;html=1;shapeInside=1;rotation=-90;" value="" vertex="1">
+          <mxGeometry height="95" width="60" x="110" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="sup_text" parent="superviseur_group" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;Superviseur&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;reçoit demandes et y répond&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="280" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="tgde_group" parent="1" style="group;strokeColor=default;" vertex="1">
+          <mxGeometry height="250" width="280" x="120" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="tgde_head" parent="tgde_group" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="" vertex="1">
+          <mxGeometry height="60" width="60" x="110" y="42.5" as="geometry" />
+        </mxCell>
+        <mxCell id="tgde_body" parent="tgde_group" style="shape=or;whiteSpace=wrap;html=1;shapeInside=1;rotation=-90;" value="" vertex="1">
+          <mxGeometry height="95" width="70" x="105" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="tgde_text" parent="tgde_group" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;TGDE&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;reçoit plans finalisés pour l&#39;inscription&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="280" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="app_web" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="planification" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1l" parent="e1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="envoie les actions de planification" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="demandes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="superviseur_group" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2l" parent="e2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="transmet les demandes" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="superviseur_group" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="demandes" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3l" parent="e3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="répond aux demandes" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="transfert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="tgde_group" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4l" parent="e4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="transmet le plan finalisé" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="ta5329-xpGOzsQY0wKr8-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="api_cours" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5l" parent="e5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="récupère les données et synchronise" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="alertes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="notif" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6l" parent="e6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Déclenche" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="catalogue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="bdd" value="">
+          <mxGeometry relative="1" x="0.1242" as="geometry">
+            <Array as="points">
+              <mxPoint x="1202" y="950" />
+              <mxPoint x="1630" y="950" />
+              <mxPoint x="1630" y="1590" />
+              <mxPoint x="970" y="1590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7l" parent="e7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="lit le catalogue local" vertex="1">
+          <mxGeometry relative="1" x="0.1242" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="planification" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="bdd" value="">
+          <mxGeometry relative="1" x="0.0083" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="440" />
+              <mxPoint x="60" y="440" />
+              <mxPoint x="60" y="1280" />
+              <mxPoint x="868" y="1280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8l" parent="e8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="lit et écrit les plans" vertex="1">
+          <mxGeometry relative="1" x="0.0083" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="demandes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="bdd" value="">
+          <mxGeometry relative="1" x="0.006" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="735" />
+              <mxPoint x="880" y="735" />
+              <mxPoint x="880" y="1300" />
+              <mxPoint x="960" y="1300" />
+              <mxPoint x="960" y="1330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9l" parent="e9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Lit et écrit les demandes" vertex="1">
+          <mxGeometry relative="1" x="0.006" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-29" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=7;" value="&lt;span style=&quot;font-family: optimisticAI, &amp;quot;optimisticAI Fallback&amp;quot;, Optimistic, system-ui, sans-serif; font-size: 11px; text-align: start;&quot;&gt;vérifie les places libérées&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="134" x="1030" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-31" edge="1" parent="1" source="ta5329-xpGOzsQY0wKr8-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="bdd">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1742.5" y="1650" />
+              <mxPoint x="885" y="1650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=10;" value="écrit le catalogue" vertex="1">
+          <mxGeometry height="30" width="60" x="1730" y="1480" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
