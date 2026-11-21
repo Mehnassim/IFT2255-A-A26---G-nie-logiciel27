@@ -63,4 +63,4 @@ Github copilot: Utilisé pour commit et aide avec les commandes git.
 
 # Diagramme
 
-[Diagramme](Diagramme)
+[Diagrammes](Diagrammes)
