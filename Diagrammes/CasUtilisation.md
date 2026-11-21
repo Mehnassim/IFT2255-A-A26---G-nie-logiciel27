@@ -5,9 +5,9 @@
 
 ```mermaid
 flowchart LR
-    student["👩‍🎓 Personne étudiante<br/><b>Acteur principal</b>"]
-    system["🏛️ Système institutionnel<br/><b>Acteur externe</b>"]
-    supervisor["👤 Superviseur<br/><b>Acteur secondaire</b>"]
+    student["Personne étudiante<br/><b>Acteur principal</b>"]
+    system["Système institutionnel<br/><b>Acteur externe</b>"]
+    supervisor["Superviseur<br/><b>Acteur secondaire</b>"]
 
     subgraph MC["Mon cheminement"]
         direction TB
@@ -53,17 +53,3 @@ flowchart LR
     class cu1,cu2,cu3,cu4,cu5,cu6,cu7,cu8,cu9,cu10 usecase
     class MC boundary
 ```
-
-## Acteurs
-
-| Acteur | Rôle |
-|---|---|
-| Personne étudiante | Principal utilisateur de la plateforme |
-| Système institutionnel | Fournit les données, alertes et règles de conformité |
-| Superviseur | Reçoit les demandes et communique leur suivi |
-
-## Relations principales
-
-- **Ajouter une activité** inclut automatiquement **Vérifier la conformité du plan**.
-- **Planifier une session future** inclut également **Vérifier la conformité du plan**.
-- **Envoyer une demande au superviseur** peut étendre le processus d’**Ajout d’une activité**.
