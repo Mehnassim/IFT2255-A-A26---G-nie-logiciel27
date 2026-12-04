@@ -24,7 +24,7 @@ node --test tests/phase2.test.cjs
 
 Les tests exécutent le script du prototype avec un catalogue et un stockage simulés. Ils couvrent T01 à T19 et une vérification B4 supplémentaire. Les données de `tests/phase2-fixtures.json` fixent notamment le plan à 15 crédits, les dates de la demande et les créneaux du lundi de 8 h à 11 h et de 10 h à 12 h.
 
-Pour un essai en navigateur, démarrez le serveur local ci-dessous, ouvrez la planification en informatique et choisissez **Hiver 2027**. Recherchez et ajoutez **IFT1015**, puis rechargez la page pour retrouver l’intention. Sélectionnez **Automne 2027** et recherchez **IFT1025** pour vérifier le préalable planifié. Le bouton **Modifier le profil** permet de changer le programme ou l’intérêt. L’onglet **Projets** permet de simuler une demande et d’en consulter le suivi.
+Test automatique.
 
 # Installation
 
