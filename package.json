@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node server/index.cjs",
-    "test": "node --test tests"
+    "test": "node --test tests/phase2.test.cjs tests/backend.test.cjs"
   },
   "engines": { "node": ">=18" }
 }
