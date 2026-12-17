@@ -2,6 +2,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const { test } = require("node:test");
+const PlanningRules = require("../pageweb/planning-rules.js");
+const { CatalogService, getRequiredCourseCodes } = require("../server/catalog.cjs");
+const { PlanService } = require("../server/plan.cjs");
 
 const source = fs.readFileSync("pageweb/script.js", "utf8");
 const html = fs.readFileSync("pageweb/index.html", "utf8");
@@ -24,7 +27,7 @@ function element(properties = {}) {
   };
 }
 
-async function prototype({ saved, storage, offline = false } = {}) {
+async function prototype({ saved, storage, offline = false, schedules = {} } = {}) {
   const elements = new Map();
   for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) elements.set("#" + id, element());
   const sessionSelect = elements.get("#session-select");
@@ -57,7 +60,7 @@ async function prototype({ saved, storage, offline = false } = {}) {
     },
     removeItem: (key) => storage.delete(key)
   };
-  const fetch = async (url) => {
+  const upstreamFetch = async (url) => {
     if (offline) throw new Error("Panne d’essai");
     const { pathname, searchParams } = new URL(url);
     const id = pathname.split("/").at(-1);
@@ -76,8 +79,25 @@ async function prototype({ saved, storage, offline = false } = {}) {
     });
     return { ok: true, json: async () => data };
   };
+  const catalogService = new CatalogService({ fetch: upstreamFetch, now: () => 0 });
+  const planService = new PlanService(catalogService);
+  let failValidation = false;
+  const fetch = async (url, options = {}) => {
+    if (url === "/api/plans/validate" && options.method === "POST") {
+      if (failValidation) throw new Error("Serveur indisponible");
+      const { status, body } = await planService.validate(JSON.parse(options.body));
+      return { ok: status === 200, json: async () => body };
+    }
+    const match = url.match(/^\/api\/programs\/(\d+)\/catalog$/);
+    assert(match, "Le navigateur doit utiliser le backend REST");
+    const catalog = await catalogService.getCatalog(match[1]);
+    for (const course of catalog.courses) {
+      if (schedules[course.code]) course.schedules = schedules[course.code];
+    }
+    return { ok: true, json: async () => JSON.parse(JSON.stringify(catalog)) };
+  };
   const context = vm.createContext({
-    document, fetch, localStorage, URL, URLSearchParams, Blob, AbortSignal,
+    document, fetch, PlanningRules, localStorage, URL, URLSearchParams, Blob, AbortSignal,
     window: { addEventListener() {} }, console: { error() {}, warn() {} }
   });
   const run = (code) => vm.runInContext(code, context);
@@ -88,6 +108,7 @@ async function prototype({ saved, storage, offline = false } = {}) {
     storage,
     persisted: () => JSON.parse(storage.get(storageKey) ?? "null"),
     failWrites: () => { failWrite = true; },
+    failValidation: () => { failValidation = true; },
     downloads: () => downloads,
     node: (id) => elements.get("#" + id),
     select: (id, value, event = "change") => {
@@ -154,7 +175,7 @@ test("T06 — échec de sauvegarde du profil", async () => {
 test("T07 — l’un des deux préalables Planifium suffit", async () => {
   for (const code of ["IFT1015", "IFT1016"]) {
     const app = await prototype({ saved: { selectedSession: winter, completedCourses: [code] } });
-    assert(app.add("IFT1025"));
+    assert(await app.add("IFT1025"));
     assert.deepEqual(app.persisted().sessionPlans[winter], ["IFT1025"]);
   }
 });
@@ -164,9 +185,9 @@ test("T08 — 15 + 3 accepté, 18 + 3 refusé", async () => {
   const app = await prototype({ saved: {
     selectedSession: winter, sessionPlans: { [winter]: plan }, difficulty: "intense"
   } });
-  assert(app.add(ajout18));
+  assert(await app.add(ajout18));
   const snapshot = app.storage.get(storageKey);
-  assert(!app.add(refus21));
+  assert(!await app.add(refus21));
   assert.match(app.node("plan-status").textContent, /18 crédits/);
   assert.equal(app.run("getPlanMetrics().credits"), 18);
   assert.equal(app.storage.get(storageKey), snapshot);
@@ -174,7 +195,7 @@ test("T08 — 15 + 3 accepté, 18 + 3 refusé", async () => {
 
 test("T09 — préalable manquant", async () => {
   const app = await prototype({ saved: { selectedSession: winter } });
-  assert(!app.add("IFT1025"));
+  assert(!await app.add("IFT1025"));
   assert.match(app.node("plan-status").textContent, /Préalable manquant/);
   assert.deepEqual(app.run("JSON.stringify(sessionPlans[selectedSession])"), "[]");
 });
@@ -207,19 +228,19 @@ test("T12 — demande sans réponse expirée", async () => {
 test("T13 — intention en hiver 2027 et restauration du plan JSON", async () => {
   const app = await prototype();
   app.select("session-select", winter);
-  assert(app.add("IFT1015"));
+  assert(await app.add("IFT1015"));
   const restored = await prototype({ storage: app.storage });
   assert.deepEqual(restored.persisted().sessionPlans[winter], ["IFT1015"]);
   assert.deepEqual(restored.persisted().sessionPlans["automne-2026"], []);
   assert.match(restored.node("plan-list").innerHTML, /IFT1015.*Intention/s);
-  restored.node("save-plan").fire("click");
+  await restored.node("save-plan").fire("click");
   assert.equal(restored.downloads(), 1);
 });
 
 test("T14 — un préalable planifié plus tôt permet une intention", async () => {
   const app = await prototype({ saved: { selectedSession: autumn, sessionPlans: { [winter]: ["IFT1015"] } } });
   assert.match(app.catalog("courses"), /Préalables planifiés : IFT1015/);
-  assert(app.add("IFT1025"));
+  assert(await app.add("IFT1025"));
   assert.deepEqual(app.persisted().completedCourses, []);
   app.run("render()");
   assert.match(app.node("plan-list").innerHTML, /IFT1025.*Intention/s);
@@ -227,7 +248,7 @@ test("T14 — un préalable planifié plus tôt permet une intention", async () 
 
 test("T15 — doublon refusé entre sessions", async () => {
   const app = await prototype({ saved: { selectedSession: autumn, sessionPlans: { [winter]: ["IFT1015"] } } });
-  assert(!app.add("IFT1015"));
+  assert(!await app.add("IFT1015"));
   assert.match(app.node("plan-status").textContent, /Déjà pris/);
 });
 
@@ -256,28 +277,25 @@ test("T18 — changement d’intérêt et relecture du profil", async () => {
 });
 
 test("T19 — chevauchement refusé, plan enregistré intact", async () => {
-  const app = await prototype({ saved: { selectedSession: winter } });
-  for (const [code, schedules] of Object.entries(fixtures.conflit)) {
-    app.run(`courses.find(({ code }) => code === "${code}").schedules = ${JSON.stringify(schedules)}`);
-  }
-  assert(app.add("IFT1015"));
+  const app = await prototype({ saved: { selectedSession: winter }, schedules: fixtures.conflit });
+  assert(await app.add("IFT1015"));
   const snapshot = app.storage.get(storageKey);
-  assert(!app.add("IFT1005"));
+  assert(!await app.add("IFT1005"));
   assert.match(app.node("plan-status").textContent, /Conflit d’horaire/);
   assert.equal(app.storage.get(storageKey), snapshot);
   app.run('sessionPlans[selectedSession].push("IFT1005"); renderValidation()');
   assert.match(app.node("validation").innerHTML, /Conflit d’horaire/);
-  app.node("save-plan").fire("click");
+  await app.node("save-plan").fire("click");
   assert.equal(app.downloads(), 0);
   assert.equal(app.storage.get(storageKey), snapshot);
 });
 
 test("B4 — disponibilité saisonnière et échec d’écriture d’un ajout", async () => {
   const app = await prototype({ saved: { selectedSession: winter, completedCourses: ["IFT1025"] } });
-  assert(!app.add("IFT2255"));
+  assert(!await app.add("IFT2255"));
   assert.match(app.node("plan-status").textContent, /absent de cette session/);
   app.failWrites();
-  assert(!app.add("IFT1015"));
+  assert(!await app.add("IFT1015"));
   assert.match(app.node("plan-status").textContent, /pas été enregistrée/);
   assert.equal(app.run("sessionPlans[selectedSession].length"), 0);
 });
@@ -287,19 +305,37 @@ test("Le remplissage privilégie les cours admissibles du tronc commun", async (
   const cards = app.catalog("courses");
   assert.match(cards, /IFT1015[\s\S]*?Obligatoire \(tronc commun\)/);
   assert(cards.indexOf("IFT1015") < cards.indexOf("IFT3275"));
-  app.node("fill-plan").fire("click");
+  await app.node("fill-plan").fire("click");
   assert.deepEqual(app.persisted().sessionPlans[winter], ["IFT1015", "IFT1065"]);
 });
 
 test("Le tronc commun tolère les fiches de cours dans les blocs", async () => {
-  const app = await prototype();
-  const required = app.run(`JSON.stringify([...getRequiredCourseCodes({
+  const required = JSON.stringify([...getRequiredCourseCodes({
     paths: [{ segments: ["commun", "orientation-a"] }, { segments: ["commun", "orientation-b"] }],
     segments: [
       { id: "commun", blocs: [{ type: "Obligatoire", courses: [{ id: "IFT1015" }, "IFT1065"] }] },
       { id: "orientation-a", blocs: [{ type: "Obligatoire", courses: ["IFT3275"] }] },
       { id: "orientation-b", blocs: [] }
     ]
-  })].sort())`);
+  })].sort());
   assert.equal(required, '["IFT1015","IFT1065"]');
+});
+
+
+test("Backend - panne de validation : aucune sauvegarde", async () => {
+  const app = await prototype({ saved: { selectedSession: winter } });
+  const snapshot = app.storage.get(storageKey);
+  app.failValidation();
+  assert(!await app.add("IFT1015"));
+  assert.match(app.node("plan-status").textContent, /serveur de validation est indisponible/);
+  assert.equal(app.storage.get(storageKey), snapshot);
+});
+
+test("Backend - les préalables ne peuvent pas être contournés côté navigateur", async () => {
+  const app = await prototype({ saved: { selectedSession: winter } });
+  const snapshot = app.storage.get(storageKey);
+  app.run('Object.assign(courses.find(course => course.code === "IFT1025"), { prereqs: [], prerequisiteRule: null })');
+  assert(!await app.add("IFT1025"));
+  assert.match(app.node("plan-status").textContent, /Préalable manquant/);
+  assert.equal(app.storage.get(storageKey), snapshot);
 });

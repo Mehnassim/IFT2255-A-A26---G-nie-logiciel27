@@ -17,5 +17,5 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Exécuter les tests B3
-        run: node --test tests/phase2.test.cjs
+      - name: Exécuter les tests B3 et REST
+        run: npm test

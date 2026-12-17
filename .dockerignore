@@ -1,0 +1,12 @@
+# Inclure uniquement les fichiers requis par le Dockerfile.
+**
+!Dockerfile
+!.dockerignore
+!package.json
+!pageweb/
+!pageweb/**
+!server/
+!server/**
+!tests/
+!tests/**
+**/node_modules

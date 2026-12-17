@@ -1,0 +1,10 @@
+{
+  "name": "mon-cheminement",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.cjs",
+    "test": "node --test tests"
+  },
+  "engines": { "node": ">=18" }
+}
