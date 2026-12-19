@@ -1,7 +1,7 @@
 let courses = [];
 const catalogByCode = new Map();
 const { REFERENCE_SESSION, UNKNOWN_SCHEDULE, MAX_SESSION_CREDITS, difficultyLimits,
-  demoSchedules, satisfiesPrerequisites, getScheduleSlot, schedulesOverlap } = PlanningRules;
+  satisfiesPrerequisites, getScheduleSlot, schedulesOverlap } = PlanningRules;
 let catalogLoad = 0;
 
 const API_BASE_URL = "/api";
@@ -38,7 +38,11 @@ let courseFilter = "all";
 let catalogType = "courses";
 
 const sessionPlans = { "automne-2026": [], "hiver-2027": [], "ete-2027": [], "automne-2027": [], "hiver-2028": [] };
-const PLAN_STORAGE_KEY = "mon-cheminement-plan";
+// Utilisé uniquement pour migrer une ancienne sauvegarde vers SQLite.
+const LEGACY_STORAGE_KEY = "mon-cheminement-plan";
+let stateRevision = 0;
+let stateReady = false;
+let stateSaving = false;
 const selectedSchedules = {};
 const completedCourses = [];
 const requestStatuses = {};
@@ -191,7 +195,9 @@ function getPlanMetrics(plan = sessionPlans[selectedSession]) {
 
 function updatePlanningSettings() {
   const summerOption = sessionSelect.querySelector('option[value="ete-2027"]');
-  const sessionCount = Math.max(1, Number(sessionTotalInput.value || 1));
+  const rawCount = Number(sessionTotalInput.value || 1);
+  const sessionCount = Math.min(sessions.length, Math.max(1, Math.trunc(Number.isFinite(rawCount) ? rawCount : 1)));
+  sessionTotalInput.value = String(sessionCount);
   let enabledSessions = 0;
   sessionSelect.querySelectorAll("option").forEach((option) => {
     const isSummer = option.value === "ete-2027";
@@ -233,13 +239,13 @@ function renderReferenceSessionAlert() {
 
   const futureButton = scheduleAlert.querySelector("#go-future-session");
   if (futureButton) {
-    futureButton.addEventListener("click", () => {
+    futureButton.addEventListener("click", async () => {
       const target = sessionSelect.querySelector(`option[value="${futureButton.dataset.session}"]`);
       if (target.disabled) {
         planStatus.textContent = "Augmentez le nombre de sessions à planifier pour accéder à cette session.";
         return;
       }
-      if (!savePlanLocally({ selectedSession: target.value })) return;
+      if (!await savePlan({ selectedSession: target.value })) return;
       selectedSession = sessionSelect.value = target.value;
       render();
     });
@@ -274,32 +280,17 @@ function renderCompletedCourses() {
   completedCoursesList.innerHTML = getPlannedCourses([...codes]).map((course) =>
     `<label class="completed-course"><input type="checkbox" data-completed-code="${course.code}" ${completedCourses.includes(course.code) ? "checked" : ""}><span><strong>${course.code}</strong> ${escapeHtml(course.name)}</span></label>`
   ).join("");
-  completedCoursesList.querySelectorAll("[data-completed-code]").forEach((checkbox) => checkbox.addEventListener("change", () => {
+  completedCoursesList.querySelectorAll("[data-completed-code]").forEach((checkbox) => checkbox.addEventListener("change", async () => {
     const code = checkbox.dataset.completedCode;
     const next = checkbox.checked ? [...new Set([...completedCourses, code])] : completedCourses.filter((item) => item !== code);
-    if (savePlanLocally({ completedCourses: next }, document.querySelector("#completed-status"))) {
+    if (await savePlan({ completedCourses: next }, document.querySelector("#completed-status"))) {
       completedCourses.splice(0, completedCourses.length, ...next);
     }
     render();
   }));
 }
 
-function renderTimeTimeline() {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const formatDate = (date) => new Intl.DateTimeFormat("fr-CA", {
-    day: "numeric",
-    month: "short",
-    year: "numeric"
-  }).format(date);
-  const parseDate = (value) => {
-    const date = new Date(`${value}T00:00:00`);
-    date.setHours(0, 0, 0, 0);
-    return date;
-  };
-
-  const importantDates = [
+const importantDates = [
     { date: "2026-09-01", label: "Rentrée du trimestre d’automne", type: "start" },
     { date: "2026-09-16", label: "Limite pour modifier ou annuler un choix de cours", type: "choice" },
     { date: "2026-09-30", label: "Journée nationale de la vérité et de la réconciliation", type: "holiday" },
@@ -326,6 +317,23 @@ function renderTimeTimeline() {
     { date: "2027-07-09", label: "Limite d’abandon avec frais — session régulière", type: "abandon" },
     { date: "2027-08-13", label: "Fin du trimestre — session régulière", type: "end" }
   ];
+
+function renderTimeTimeline() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const formatDate = (date) => new Intl.DateTimeFormat("fr-CA", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  }).format(date);
+  const parseDate = (value) => {
+    const date = new Date(`${value}T00:00:00`);
+    date.setHours(0, 0, 0, 0);
+    return date;
+  };
+
+
 
   const sessionRanges = {
     "automne-2026": { name: "Automne 2026", start: "2026-09-01", end: "2026-12-23" },
@@ -406,6 +414,9 @@ function renderAlerts(now = new Date()) {
     if (remaining < 0) alerts.push(`<span class="alert-item warning">${code} : demande simulée expirée.</span>`);
     else if (remaining <= REMINDER_DAYS * DAY_MS) alerts.push(`<span class="alert-item warning">${code} : la demande simulée arrive à échéance.</span>`);
   });
+  const today = now.toISOString().slice(0, 10);
+  const nextDeadlines = importantDates.filter((event) => ["choice", "abandon"].includes(event.type) && event.date >= today).slice(0, 2);
+  for (const event of nextDeadlines) alerts.push(`<span class="alert-item info">${event.date} : ${event.label} (date indicative).</span>`);
   alertsList.innerHTML = alerts.join("");
 }
 
@@ -424,12 +435,14 @@ function renderRequests(now = new Date()) {
   }).join("") : '<p class="empty-requests">Aucune demande simulée.</p>';
 }
 
-function createRequest(code, now = new Date()) {
+async function createRequest(code, now = new Date()) {
   if (!PROJECTS_ACCEPTING_REQUESTS.has(code) || requestStatuses[code]) return false;
-  requestStatuses[code] = {
+  const request = {
     sentAt: now.toISOString(),
     deadline: new Date(now.getTime() + REQUEST_LIFETIME_DAYS * DAY_MS).toISOString()
   };
+  if (!await savePlan({ requestStatuses: { ...requestStatuses, [code]: request } })) return false;
+  requestStatuses[code] = request;
   render();
   return true;
 }
@@ -470,15 +483,17 @@ function isOfferedInSession(course, sessionId = selectedSession) {
   return PlanningRules.isOfferedInSession(course, sessionId);
 }
 
-function updateSessionPlan(next, schedules = selectedSchedules) {
-  if (!savePlanLocally({ sessionPlans: { ...sessionPlans, [selectedSession]: next }, selectedSchedules: schedules }, planStatus)) return false;
-  sessionPlans[selectedSession] = next;
-  Object.assign(selectedSchedules, schedules);
+async function updateSessionPlan(next, schedules = selectedSchedules) {
+  const session = selectedSession;
+  const nextSchedules = { ...schedules };
+  if (!await savePlan({ sessionPlans: { ...sessionPlans, [session]: next }, selectedSchedules: nextSchedules }, planStatus)) return false;
+  sessionPlans[session] = next;
+  Object.keys(selectedSchedules).forEach((code) => delete selectedSchedules[code]);
+  Object.assign(selectedSchedules, nextSchedules);
   return true;
 }
 
-// Le navigateur conserve les données personnelles, mais le serveur vérifie
-// les règles sur son propre catalogue avant toute sauvegarde d'un ajout.
+// Le serveur vérifie les règles sur son propre catalogue avant la sauvegarde SQLite.
 let planValidationPending = false;
 
 function planSnapshot() {
@@ -523,7 +538,7 @@ async function commitValidatedPlan(next, schedules) {
       planStatus.textContent = "Le plan ou le profil a changé. Réessayez.";
       return false;
     }
-    return updateSessionPlan(next, schedules);
+    return await updateSessionPlan(next, schedules);
   } catch (error) {
     planStatus.textContent = "Le serveur de validation est indisponible. Le plan est inchangé.";
     return false;
@@ -616,12 +631,12 @@ function renderCourses() {
     const course = getAvailableCourses().find(({ code }) => code === button.dataset.code);
     if (course && await addCourse(course)) render();
   }));
-  list.querySelectorAll("[data-schedule-code]").forEach((select) => select.addEventListener("change", () => {
+  list.querySelectorAll("[data-schedule-code]").forEach((select) => select.addEventListener("change", async () => {
     const code = select.dataset.scheduleCode;
     const owner = sessions.find(({ id }) => sessionPlans[id].includes(code));
     if (!owner) selectedSchedules[code] = select.value;
     else if (hasScheduleConflict(select.value, sessionPlans[owner.id], code)) planStatus.textContent = "Conflit d’horaire. Le créneau précédent est conservé.";
-    else if (savePlanLocally({ selectedSchedules: { ...selectedSchedules, [code]: select.value } }, planStatus)) selectedSchedules[code] = select.value;
+    else if (await savePlan({ selectedSchedules: { ...selectedSchedules, [code]: select.value } }, planStatus)) selectedSchedules[code] = select.value;
     render();
   }));
 }
@@ -631,9 +646,26 @@ function renderPlan() {
   const selected = getPlannedCourses(currentPlan);
   count.textContent = `${selected.length} cours`;
   planList.innerHTML = selected.length ? selected.map((course) => `<div class="planned-course"><div><strong>${course.code}</strong><span>${escapeHtml(course.name)}</span><small>${getSchedule(course)}${isFutureSession() ? " · Intention" : ""}</small></div><button class="remove-button" data-code="${course.code}" aria-label="Retirer ${course.code}">×</button></div>`).join("") : '<div class="empty-state"><span>＋</span><p>Ajoutez des cours depuis la liste pour construire cette session.</p></div>';
-  planList.querySelectorAll(".remove-button").forEach((button) => button.addEventListener("click", () => {
-    if (updateSessionPlan(currentPlan.filter((code) => code !== button.dataset.code))) render();
+  planList.querySelectorAll(".remove-button").forEach((button) => button.addEventListener("click", async () => {
+    await removeCourse(button.dataset.code);
   }));
+}
+
+async function removeCourse(code) {
+  if (isPlanningClosed()) {
+    planStatus.textContent = "La session de référence est fermée.";
+    return false;
+  }
+  const plan = sessionPlans[selectedSession];
+  if (!plan.includes(code)) {
+    planStatus.textContent = "Ce cours ne figure pas dans le plan.";
+    return false;
+  }
+  const schedules = { ...selectedSchedules };
+  delete schedules[code];
+  if (!await updateSessionPlan(plan.filter((item) => item !== code), schedules)) return false;
+  render();
+  return true;
 }
 
 function getPlanProblem(sessionId = selectedSession) {
@@ -645,6 +677,8 @@ function getPlanProblem(sessionId = selectedSession) {
   if (outside.length) return `Cours hors du programme : ${outside.join(", ")}.`;
   const unavailable = plan.filter((code) => !isOfferedInSession(available.get(code), sessionId));
   if (unavailable.length) return `Cours absents de cette session : ${unavailable.join(", ")}.`;
+  const otherCodes = [...completedCourses, ...sessions.filter(({ id }) => id !== sessionId).flatMap(({ id }) => sessionPlans[id])];
+  if (new Set(plan).size !== plan.length || plan.some((code) => otherCodes.includes(code))) return "Déjà pris ou réussi.";
   const eligibleCodes = earlierCourses(sessionId);
   const missing = plan.filter((code) => !satisfiesPrerequisites(available.get(code), eligibleCodes));
   if (missing.length) return `Préalables à vérifier : ${missing.join(", ")}.`;
@@ -688,41 +722,83 @@ function getExportCourse(code) {
   return { code, name: course.name, schedule: getSchedule(course), credits: course.credits };
 }
 
-function savePlanLocally(overrides = {}, status = planStatus) {
+function serializeState(overrides = {}) {
+  return {
+    sessionPlans,
+    selectedSchedules,
+    completedCourses,
+    requestStatuses,
+    selectedField,
+    selectedProgramId,
+    selectedSession,
+    difficulty,
+    sessionTotal: Number(sessionTotalInput.value || 1),
+    includeSummer: includeSummerInput.checked,
+    interest: interestSelect.value,
+    ...overrides
+  };
+}
+
+async function writeState(method, path, state) {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method, headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ revision: stateRevision, ...(state ? { state } : {}) }),
+    signal: AbortSignal.timeout(60000)
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.reason || "Stockage indisponible.");
+  stateRevision = result.revision;
+}
+
+async function savePlan(overrides = {}, status = planStatus) {
+  const message = status === planStatus
+    ? "La modification du plan n'a pas été enregistrée."
+    : "La modification du profil n'a pas été enregistrée.";
+  if (!stateReady || stateSaving) {
+    status.textContent = message + " Rechargez la page ou attendez la sauvegarde en cours.";
+    return false;
+  }
+  stateSaving = true;
   try {
-    localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify({
-      sessionPlans,
-      selectedSchedules,
-      completedCourses,
-      selectedField,
-      selectedProgramId,
-      selectedSession,
-      difficulty,
-      sessionTotal: Number(sessionTotalInput.value || 1),
-      includeSummer: includeSummerInput.checked,
-      interest: interestSelect.value,
-      ...overrides
-    }));
+    await writeState("PUT", "/state", serializeState(overrides));
     profileStatus.textContent = "";
     document.querySelector("#completed-status").textContent = "";
     planStatus.textContent = "";
     return true;
   } catch (error) {
-    status.textContent = status === planStatus
-      ? "La modification du plan n’a pas été enregistrée."
-      : "La modification du profil n’a pas été enregistrée.";
+    status.textContent = message + " " + error.message;
     return false;
+  } finally {
+    stateSaving = false;
   }
 }
 
-function restorePlan() {
-  let saved;
+async function loadState() {
   try {
-    saved = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY));
+    const response = await fetch(`${API_BASE_URL}/state`, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error("Stockage indisponible.");
+    const result = await response.json();
+    stateRevision = result.revision;
+    if (result.state) {
+      restorePlan(result.state);
+    } else if (stateRevision === 0) {
+      // Si une ancienne version du projet a enregistré un plan dans ce
+      // navigateur, le transférer une seule fois, sans l'effacer avant succès.
+      let legacy = null;
+      try { legacy = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY)); } catch {}
+      if (legacy && typeof legacy === "object") {
+        restorePlan(legacy);
+        await writeState("POST", "/state/import", serializeState());
+        try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch {}
+      }
+    }
+    stateReady = true;
   } catch (error) {
-    console.warn("Impossible de lire le plan enregistré.", error);
-    return;
+    profileStatus.textContent = planStatus.textContent = "Le stockage SQLite est indisponible. Rechargez la page avant de modifier le plan.";
   }
+}
+
+function restorePlan(saved) {
   if (!saved || typeof saved !== "object") return;
   interestSelect.value = ["web", "donnees"].includes(saved.interest) ? saved.interest : "";
 
@@ -733,10 +809,13 @@ function restorePlan() {
     sessionPlans[id] = readCourseCodes(saved.sessionPlans?.[id]);
   });
   completedCourses.push(...readCourseCodes(saved.completedCourses));
-  Object.values(sessionPlans).flat().forEach((code) => {
-    const schedule = saved.selectedSchedules?.[code];
-    const options = [...(demoSchedules[code] || []), UNKNOWN_SCHEDULE, "Horaire à confirmer"];
-    if (options.includes(schedule)) selectedSchedules[code] = schedule;
+  Object.entries(saved.selectedSchedules || {}).forEach(([code, schedule]) => {
+    if (/^[a-z0-9 -]+$/i.test(code) && typeof schedule === "string" &&
+        (getScheduleSlot(schedule) || schedule === UNKNOWN_SCHEDULE)) selectedSchedules[code] = schedule;
+  });
+  Object.entries(saved.requestStatuses || {}).forEach(([code, request]) => {
+    if (PROJECTS_ACCEPTING_REQUESTS.has(code) && request && Number.isFinite(Date.parse(request.deadline)) &&
+        Number.isFinite(Date.parse(request.sentAt))) requestStatuses[code] = request;
   });
 
   if (Object.hasOwn(PROGRAMS, saved.selectedField)) selectedField = saved.selectedField;
@@ -784,8 +863,8 @@ function downloadPlan() {
   URL.revokeObjectURL(url);
 }
 
-function changeProgram(field, programId) {
-  if (!savePlanLocally({ selectedField: field, selectedProgramId: programId }, profileStatus)) {
+async function changeProgram(field, programId) {
+  if (!await savePlan({ selectedField: field, selectedProgramId: programId }, profileStatus)) {
     renderProgramOptions();
     return;
   }
@@ -795,7 +874,7 @@ function changeProgram(field, programId) {
     option.classList.toggle("selected", option.dataset.field === field));
   search.value = "";
   renderProgramOptions();
-  loadCoursesFromApi();
+  await loadCoursesFromApi();
 }
 
 document.querySelectorAll(".field-option").forEach((button) => button.addEventListener("click", () => {
@@ -805,8 +884,9 @@ document.querySelectorAll(".field-option").forEach((button) => button.addEventLi
 programSelect.addEventListener("change", () => changeProgram(selectedField, programSelect.value));
 
 let savedInterest = interestSelect.value;
-interestSelect.addEventListener("change", () => {
-  if (savePlanLocally({}, profileStatus)) savedInterest = interestSelect.value;
+interestSelect.addEventListener("change", async () => {
+  const interest = interestSelect.value;
+  if (await savePlan({ interest }, profileStatus)) savedInterest = interestSelect.value = interest;
   else interestSelect.value = savedInterest;
   renderCourses();
 });
@@ -825,23 +905,24 @@ viewRequestsButton.addEventListener("click", () => {
   requestsPanel.hidden = !requestsPanel.hidden;
   viewRequestsButton.setAttribute("aria-expanded", String(!requestsPanel.hidden));
 });
-sessionSelect.addEventListener("change", () => {
-  if (savePlanLocally({ selectedSession: sessionSelect.value })) selectedSession = sessionSelect.value;
+sessionSelect.addEventListener("change", async () => {
+  const session = sessionSelect.value;
+  if (await savePlan({ selectedSession: session })) selectedSession = sessionSelect.value = session;
   else sessionSelect.value = selectedSession;
   render();
 });
-document.querySelectorAll(".difficulty-option").forEach((button) => button.addEventListener("click", () => {
-  if (!savePlanLocally({ difficulty: button.dataset.difficulty })) return;
+document.querySelectorAll(".difficulty-option").forEach((button) => button.addEventListener("click", async () => {
+  if (!await savePlan({ difficulty: button.dataset.difficulty })) return;
   difficulty = button.dataset.difficulty;
   document.querySelectorAll(".difficulty-option").forEach((option) => option.classList.toggle("selected", option === button));
   render();
 }));
 let savedSessionTotal = sessionTotalInput.value;
 let savedIncludeSummer = includeSummerInput.checked;
-function refreshFromPlanningSettings() {
+async function refreshFromPlanningSettings() {
   const previousSession = selectedSession;
   updatePlanningSettings();
-  if (savePlanLocally()) {
+  if (await savePlan()) {
     savedSessionTotal = sessionTotalInput.value;
     savedIncludeSummer = includeSummerInput.checked;
   } else {
@@ -854,7 +935,7 @@ function refreshFromPlanningSettings() {
   render();
 }
 document.querySelector("#fill-plan").addEventListener("click", fillPlan);
-sessionTotalInput.addEventListener("input", refreshFromPlanningSettings);
+sessionTotalInput.addEventListener("change", refreshFromPlanningSettings);
 includeSummerInput.addEventListener("change", refreshFromPlanningSettings);
 document.querySelectorAll(".catalog-tab").forEach((button) => button.addEventListener("click", () => {
   catalogType = button.dataset.catalog;
@@ -871,6 +952,33 @@ document.querySelectorAll(".course-tab").forEach((button) => button.addEventList
   });
   renderCourses();
 }));
+async function verifyCurrentPlan() {
+  const problem = getPlanProblem();
+  if (problem) { planStatus.textContent = problem; return false; }
+  if (!sessionPlans[selectedSession].length) {
+    planStatus.textContent = "Ajoutez un cours pour vérifier le plan.";
+    return false;
+  }
+  if (planValidationPending || stateSaving) return false;
+  const snapshot = JSON.stringify(planSnapshot());
+  planValidationPending = true;
+  try {
+    if (!await validateOnServer({ ...JSON.parse(snapshot), mode: "check" })) return false;
+    if (JSON.stringify(planSnapshot()) !== snapshot) {
+      planStatus.textContent = "Le plan a changé. Réessayez.";
+      return false;
+    }
+    planStatus.textContent = "Le serveur confirme que la session est conforme.";
+    return true;
+  } catch {
+    planStatus.textContent = "Le serveur de validation est indisponible.";
+    return false;
+  } finally {
+    planValidationPending = false;
+  }
+}
+
+document.querySelector("#verify-plan").addEventListener("click", verifyCurrentPlan);
 document.querySelector("#save-plan").addEventListener("click", async () => {
   for (const session of sessions) {
     const problem = getPlanProblem(session.id);
@@ -900,12 +1008,17 @@ document.querySelector("#save-plan").addEventListener("click", async () => {
     planValidationPending = false;
   }
 });
-document.querySelector("#reset-plan").addEventListener("click", () => {
+document.querySelector("#reset-plan").addEventListener("click", async () => {
+  if (!stateReady || stateSaving || planValidationPending) return;
+  stateSaving = true;
   try {
-    localStorage.removeItem(PLAN_STORAGE_KEY);
+    await writeState("DELETE", "/state");
+    try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch {}
   } catch (error) {
-    planStatus.textContent = "Impossible de supprimer le plan enregistré.";
+    planStatus.textContent = "Impossible de supprimer le plan enregistré. " + error.message;
     return;
+  } finally {
+    stateSaving = false;
   }
   Object.keys(sessionPlans).forEach((sessionId) => {
     sessionPlans[sessionId].length = 0;
@@ -941,14 +1054,17 @@ document.querySelector("#reset-plan").addEventListener("click", () => {
   updatePlanningSettings();
   loadCoursesFromApi();
 });
-restorePlan();
-savedInterest = interestSelect.value;
-savedSessionTotal = sessionTotalInput.value;
-savedIncludeSummer = includeSummerInput.checked;
-renderProgramOptions();
-render();
-showWorkflowStep(domainStep);
-loadCoursesFromApi();
+async function initialize() {
+  await loadState();
+  savedInterest = interestSelect.value;
+  savedSessionTotal = sessionTotalInput.value;
+  savedIncludeSummer = includeSummerInput.checked;
+  renderProgramOptions();
+  render();
+  showWorkflowStep(domainStep);
+  await loadCoursesFromApi();
+}
+const initialization = initialize();
 window.addEventListener("focus", () => {
   renderAlerts();
   renderRequests();

@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node server/index.cjs",
-    "test": "node --test tests/phase2.test.cjs tests/backend.test.cjs"
+    "start": "python -m server.main",
+    "test": "python -m tests.run_tests"
   },
   "engines": { "node": ">=18" }
 }

@@ -1,4 +1,4 @@
-// Règles pures communes au navigateur et à l'API REST.
+// Règles d'affichage et de prévalidation du navigateur (le backend Python valide à nouveau).
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.PlanningRules = factory();
@@ -8,21 +8,6 @@
   const MAX_SESSION_CREDITS = 18;
   const difficultyLimits = { light: 6, balanced: 12, intense: Infinity };
   const SESSION_IDS = ["automne-2026", "hiver-2027", "ete-2027", "automne-2027", "hiver-2028"];
-
-  const demoSchedules = {
-    IFT1005: ["Lun 13:00–16:00", "Mer 09:00–12:00"],
-    IFT1015: ["Mar 09:00–12:00", "Jeu 13:00–16:00"],
-    IFT1025: ["Jeu 09:00–12:00", "Ven 13:00–16:00"],
-    IFT2255: ["Mar 09:00–12:00", "Mer 18:00–21:00"],
-    IFT1065: ["Mer 13:00–16:00", "Ven 09:00–12:00"],
-    IFT1215: ["Jeu 13:00–16:00", "Lun 09:00–12:00"],
-    IFT1227: ["Mer 13:00–16:00", "Ven 13:00–16:00"],
-    IFT2015: ["Ven 09:00–12:00", "Mar 18:00–21:00"],
-    IFT2245: ["Jeu 13:00–16:00", "Lun 18:00–21:00"],
-    IFT3275: ["Lun 13:00–16:00", "Jeu 09:00–12:00"],
-    IFT3325: ["Ven 09:00–12:00", "Mer 18:00–21:00"],
-    IFT3913: ["Lun 13:00–16:00", "Jeu 18:00–21:00"]
-  };
 
   function satisfiesPrerequisites(course, eligibleCodes) {
     function evaluate(rule) {
@@ -63,5 +48,5 @@
   }
 
   return { REFERENCE_SESSION, UNKNOWN_SCHEDULE, MAX_SESSION_CREDITS, difficultyLimits, SESSION_IDS,
-    demoSchedules, satisfiesPrerequisites, isOfferedInSession, getScheduleSlot, schedulesOverlap };
+    satisfiesPrerequisites, isOfferedInSession, getScheduleSlot, schedulesOverlap };
 });

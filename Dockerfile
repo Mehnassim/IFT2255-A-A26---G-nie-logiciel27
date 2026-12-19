@@ -1,17 +1,25 @@
-FROM node:22-alpine
+FROM python:3.12-slim-bookworm
 
 WORKDIR /app
 
-# L'application utilise uniquement les modules natifs de Node.js.
-COPY --chown=node:node package.json ./
-COPY --chown=node:node pageweb/ ./pageweb/
-COPY --chown=node:node server/ ./server/
-COPY --chown=node:node tests/ ./tests/
+# Node.js : tests JavaScript du frontend uniquement.
+RUN apt-get update && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY pageweb/ ./pageweb/
+COPY server/ ./server/
+COPY tests/ ./tests/
+RUN useradd --create-home app && mkdir -p /app/data && chown app:app /app/data
 
 ENV HOST=0.0.0.0
 ENV PORT=8000
+ENV DATABASE_PATH=/app/data/mon-cheminement.sqlite3
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
-USER node
+USER app
 EXPOSE 8000
 
-CMD ["node", "server/index.cjs"]
+CMD ["python", "-m", "server.main"]
