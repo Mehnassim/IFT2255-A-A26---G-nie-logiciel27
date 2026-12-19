@@ -2,11 +2,13 @@
 **
 !Dockerfile
 !.dockerignore
-!package.json
+!requirements.txt
 !pageweb/
 !pageweb/**
 !server/
 !server/**
 !tests/
 !tests/**
+**/__pycache__
+**/*.pyc
 **/node_modules
