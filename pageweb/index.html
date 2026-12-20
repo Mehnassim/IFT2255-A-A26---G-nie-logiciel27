@@ -9,38 +9,34 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <header class="topbar sequence-reveal sequence-header">
+    <header class="topbar">
       <a class="brand" href="#">Mon cheminement</a>
-      <span class="student">Prototype de planification</span>
+      <ol class="steps" aria-label="Étapes de planification">
+        <li>Profil</li>
+        <li>Cours réussis</li>
+        <li>Planification</li>
+      </ol>
     </header>
 
     <main class="layout">
-      <section class="intro sequence-reveal sequence-intro">
-        <p class="eyebrow">Planification de session</p>
-        <h1>Planifier une session</h1>
-        <p>Sélectionnez un domaine et vérifiez les contraintes avant d’ajouter des cours.</p>
+      <section class="intro">
+        <h1>Planifier ma session</h1>
       </section>
 
-      <section class="field-picker workflow-page sequence-reveal sequence-field active" id="field-step">
-        <div>
-          <p class="eyebrow">1. Votre domaine d’études</p>
-          <h2>Domaine d’études</h2>
-        </div>
+      <section class="field-picker workflow-page active" id="field-step">
+        <h2>Domaine d’études</h2>
         <div class="field-options" role="group" aria-label="Domaine d'études">
           <button class="field-option selected" data-field="informatique">
-            <span class="field-icon blue">⌘</span>
-            <span><strong>Informatique</strong><small>Programmation et systèmes</small></span>
             <span class="radio"></span>
+            <strong>Informatique</strong>
           </button>
           <button class="field-option" data-field="mathematiques">
-            <span class="field-icon purple">∑</span>
-            <span><strong>Mathématiques</strong><small>Analyse et algèbre</small></span>
             <span class="radio"></span>
+            <strong>Mathématiques</strong>
           </button>
           <button class="field-option" data-field="chimie">
-            <span class="field-icon orange">⚗</span>
-            <span><strong>Chimie</strong><small>Sciences moléculaires</small></span>
             <span class="radio"></span>
+            <strong>Chimie</strong>
           </button>
         </div>
         <label class="program-picker">Programme
@@ -48,7 +44,7 @@
             <option>Chargement des programmes…</option>
           </select>
         </label>
-        <label class="program-picker">Intérêt
+        <label class="program-picker">Centre d’intérêt
           <select id="interest-select">
             <option value="">Tous les intérêts</option>
             <option value="web">Développement web</option>
@@ -57,19 +53,18 @@
         </label>
         <p id="profile-status" role="status"></p>
         <div class="workflow-actions">
-          <button id="to-completed" class="save-button">Continuer vers les cours complétés <span>→</span></button>
+          <button id="to-completed" class="save-button">Continuer <span aria-hidden="true">→</span></button>
         </div>
       </section>
 
       <section class="field-picker workflow-page" id="completed-step" hidden aria-hidden="true">
-        <p class="eyebrow">2. Votre progression</p>
-        <h2>Cours déjà complétés</h2>
-        <p class="panel-hint">Cochez les cours réussis avant d’utiliser cet outil.</p>
+        <h2>Cours réussis</h2>
+        <p class="panel-hint">Cochez les cours que vous avez déjà réussis pour vérifier les préalables.</p>
         <p id="completed-status" role="status"></p>
         <div id="completed-courses" class="completed-courses workflow-completed-list"></div>
         <div class="workflow-actions workflow-actions-between">
-          <button id="back-to-domain" class="reset-button">← Domaine</button>
-          <button id="to-planner" class="save-button">Continuer vers la planification <span>→</span></button>
+          <button id="back-to-domain" class="reset-button">← Retour</button>
+          <button id="to-planner" class="save-button">Planifier <span aria-hidden="true">→</span></button>
         </div>
       </section>
 
@@ -78,10 +73,9 @@
           <button type="button" id="edit-profile" class="calendar-button">Modifier le profil</button>
           <div class="section-heading">
             <div>
-              <p class="eyebrow">2. Cours disponibles</p>
               <h2 id="course-title">Cours d’informatique</h2>
             </div>
-            <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Rechercher une activité" aria-label="Rechercher une activité" /></label>
+            <label class="search"><input id="search" type="search" placeholder="Rechercher une activité" aria-label="Rechercher une activité" /></label>
           </div>
           <div class="top-timeline" aria-label="Suivi du trimestre sélectionné">
             <strong>Suivi du temps</strong>
@@ -137,7 +131,7 @@
           </div>
           <div class="plan-header">
             <div>
-              <p class="eyebrow">3. Ma session</p>
+              <p class="eyebrow">Ma session</p>
               <label class="session-picker">
                 <span class="visually-hidden">Session sélectionnée</span>
                 <select id="session-select" aria-label="Choisir une session">
@@ -220,6 +214,6 @@
       </section>
     </main>
 
-    <footer class="sequence-reveal sequence-footer"><span>Mon cheminement</span><span>Planification indicative</span></footer>
+    <footer>Ce plan est indicatif et ne constitue pas une inscription officielle.</footer>
   </body>
 </html>
