@@ -153,3 +153,28 @@ test("CU conformité - vérification explicite du serveur", async () => {
   assert.match(app.node("plan-status").textContent, /indisponible/);
 });
 
+test("Bloc 01Y — privilégier une option du programme avant BIO1203, même si BIO1203 arrive en premier", async () => {
+  const remaining = ["BIO1203", "COM2001", "ECN1050", "IFT3913"];
+  const completedCourses = fixtures.programmes["117510"].filter((code) => !remaining.includes(code));
+  const app = await prototype({ saved: { selectedSession: winter, difficulty: "light", completedCourses } });
+  const cards = app.catalog("courses");
+  assert(cards.indexOf("IFT3913") < cards.indexOf("BIO1203"));
+  assert.match(cards, /BIO1203[\s\S]*?Autres disciplines \(bloc 01Y\)/);
+  app.run('courses.sort((a, b) => Number(b.code === "BIO1203") - Number(a.code === "BIO1203"))');
+
+  await app.node("fill-plan").fire("click");
+
+  assert.deepEqual((await app.persisted()).sessionPlans[winter], ["IFT3913", "BIO1203"]);
+});
+
+test("Bloc 01Y — compter les crédits réussis et planifiés sans bloquer l’ajout manuel", async () => {
+  const completedCourses = fixtures.programmes["117510"].filter((code) => !["COM2001", "ECN1050"].includes(code));
+  const app = await prototype({ saved: {
+    selectedSession: winter, completedCourses, sessionPlans: { [autumn]: ["COM2001"] }
+  } });
+
+  await app.node("fill-plan").fire("click");
+
+  assert.deepEqual((await app.persisted()).sessionPlans[winter], []);
+  assert(await app.add("ECN1050"));
+});
