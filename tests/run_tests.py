@@ -1,4 +1,5 @@
-"""Commande unique : tests Python, puis scénarios B3 JS contre FastAPI."""
+"""Lance les deux phases de tests ou seulement la phase demandée."""
+import argparse
 import os
 from pathlib import Path
 import socket
@@ -14,10 +15,16 @@ from tests.fixture_server import fixture_app
 
 
 def main():
-    suite = unittest.defaultTestLoader.discover("tests", pattern="test_*.py")
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful():
-        return 1
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase", choices=("2", "3"), help="Limiter les tests à cette phase")
+    phase = parser.parse_args().phase
+    phases = [phase] if phase else ["2", "3"]
+    if "3" in phases:
+        suite = unittest.defaultTestLoader.discover("tests", pattern="test_*.py")
+        result = unittest.TextTestRunner(verbosity=2).run(suite)
+        if not result.wasSuccessful():
+            return 1
+    scripts = [f"tests/phase{number}.test.cjs" for number in phases]
     with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen()
@@ -34,7 +41,7 @@ def main():
             if not server.started:
                 raise RuntimeError("Le serveur de test ne démarre pas.")
             env = {**os.environ, "TEST_API_URL": f"http://127.0.0.1:{port}"}
-            return subprocess.run(["node", "--test", "tests/phase2.test.cjs"], env=env).returncode
+            return subprocess.run(["node", "--test", *scripts], env=env).returncode
         finally:
             server.should_exit = True
             thread.join(timeout=10)

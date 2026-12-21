@@ -1,4 +1,4 @@
-"""Tests HTTP et SQLite sans accès à Planifium."""
+"""Phase 3 — Tests HTTP et SQLite sans accès à Planifium."""
 import asyncio
 import sqlite3
 import tempfile

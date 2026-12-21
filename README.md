@@ -124,11 +124,18 @@ Une sauvegarde met à jour les tables concernées au sein d'une transaction SQLi
 - L'appel Planifium et la validation sont déplacés vers FastAPI. Le navigateur conserve un contrôle immédiat de l'interface, mais une modification d'ajout ou de créneau doit aussi passer le contrôle serveur.
 - Un retrait en session future reste possible et peut rendre un cours ultérieur non conforme ; la validation le signale. La session de référence est fermée. Les dates d'inscription officielles ne sont pas vérifiées car il s'agit d'intentions de planification.
 - L'export du plan en JSON ne constitue pas un transfert automatique au TGDE. L'import d'un fichier JSON exporté reste hors périmètre ; la migration automatique de localStorage est distincte.
-- Les numéros des quatre cas retenus correspondent à la liste soumise pour la validation technique. Les diagrammes des phases précédentes et le rapport doivent être harmonisés avec celle-ci.
+- La numérotation des cas au choix suit la validation technique de la phase 3. Les cas CU4 (conformité), CU5 (retrait), CU1 (profil) et CU8 (alertes) correspondent respectivement aux cas CU6, CU5, CU10 et CU3 de la phase 2.
 
 ## Tests automatisés
 
-`python -m tests.run_tests` exécute les tests Python de l'API REST, du catalogue et de SQLite, puis les scénarios B3 du frontend en JavaScript contre un serveur FastAPI de test avec une base temporaire. Les 19 tests B3 sont conservés et complétés par des tests de retrait, de conformité, de persistance, de concurrence et de panne. T10 et T13 vérifient maintenant la conservation en SQLite, et T11/T12 utilisent des dates injectées.
+La commande `python -m tests.run_tests` lance les 48 tests. Pour exécuter une seule phase, utiliser la commande correspondante.
+
+| Phase | Fichiers | Commande |
+| --- | --- | --- |
+| Phase 2 — 19 cas de B3 (T01 à T19) | `tests/phase2.test.cjs` | `python -m tests.run_tests --phase 2` |
+| Phase 3 — 29 tests supplémentaires | `tests/phase3.test.cjs` (15) et `tests/test_backend.py` (14) | `python -m tests.run_tests --phase 3` |
+
+Les tests utilisent un serveur FastAPI de test, une base SQLite temporaire et un catalogue Planifium simulé. T10 et T13 vérifient la conservation en SQLite. T11 et T12 utilisent des dates injectées.
 
 ## Équipe
 
@@ -142,4 +149,12 @@ ChatGPT : aide à la création du frontend, au développement et à la migration
 
 ## Diagrammes
 
-[Diagrammes](Diagrammes)
+Les sources modifiables avec Draw.io et leurs images sont dans [Diagrammes/Phase3](Diagrammes/Phase3). Les [diagrammes des phases précédentes](Diagrammes) sont conservés.
+
+| Diagramme | Source Draw.io | Image |
+| --- | --- | --- |
+| B1 – Composants du serveur | [Source](Diagrammes/Phase3/B1-Composants.drawio) | [PNG](Diagrammes/Phase3/B1-Composants.png) |
+| B2 – Classes et données du domaine | [Source](Diagrammes/Phase3/B2-Classes.drawio) | [PNG](Diagrammes/Phase3/B2-Classes.png) |
+| D3.1 – Chercher un cours et voir son détail | [Source](Diagrammes/Phase3/D3-1-Recherche.drawio) | [PNG](Diagrammes/Phase3/D3-1-Recherche.png) |
+| D3.2 – Ajouter un cours à une session | [Source](Diagrammes/Phase3/D3-2-Ajout.drawio) | [PNG](Diagrammes/Phase3/D3-2-Ajout.png) |
+| D3.3 – Retirer une activité du plan | [Source](Diagrammes/Phase3/D3-3-Retrait.drawio) | [PNG](Diagrammes/Phase3/D3-3-Retrait.png) |
