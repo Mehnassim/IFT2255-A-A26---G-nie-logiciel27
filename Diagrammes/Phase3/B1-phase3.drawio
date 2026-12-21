@@ -1,0 +1,112 @@
+<mxfile host="app.diagrams.net" agent="Muse">
+  <diagram name="B1 - C4 niveau 3 (phase 3)" id="b1-squelette-v3">
+    <mxGraphModel dx="2054" dy="1111" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1230" pageHeight="967" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="swimlane;startSize=0;dashed=1;recursiveResize=0;container=0;fontFamily=Arial;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="600" width="1190" x="20" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="conformite" parent="boundary" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#ffffff;fontSize=18;spacing=0;fontFamily=Arial;fontColor=#000000;" value="&lt;b style=&quot;font-size:21px&quot;&gt;Vérification du plan (PlanService)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Vérifie les préalables, les concomitants,&lt;br&gt;le plafond de crédits et les conflits&lt;br&gt;d’horaire." vertex="1">
+          <mxGeometry height="119" width="402" x="99" y="233" as="geometry" />
+        </mxCell>
+        <mxCell id="planification" parent="boundary" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#ffffff;fontSize=18;spacing=0;fontFamily=Arial;fontColor=#000000;" value="&lt;b style=&quot;font-size:21px&quot;&gt;Gestion des plans (main.py)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Reçoit les requêtes du navigateur&lt;br&gt;et retourne le résultat en JSON." vertex="1">
+          <mxGeometry height="98" width="416" x="387" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="catalogue" parent="boundary" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#ffffff;fontSize=18;spacing=0;fontFamily=Arial;fontColor=#000000;" value="&lt;b style=&quot;font-size:21px&quot;&gt;Accès au catalogue (CatalogService)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Récupère les fiches de cours et les&lt;br&gt;conserve en mémoire cinq minutes." vertex="1">
+          <mxGeometry height="112" width="402" x="99" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="gestion_etat" parent="boundary" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#ffffff;fontSize=18;spacing=0;fontFamily=Arial;fontColor=#000000;" value="&lt;b style=&quot;font-size:21px&quot;&gt;Gestion du profil (StateService)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Compare les révisions du profil et&lt;br&gt;demande une nouvelle vérification&lt;br&gt;lors d’un ajout." vertex="1">
+          <mxGeometry height="119" width="402" x="702" y="233" as="geometry" />
+        </mxCell>
+        <mxCell id="stockage" parent="boundary" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#ffffff;fontSize=18;spacing=0;fontFamily=Arial;fontColor=#000000;" value="&lt;b style=&quot;font-size:21px&quot;&gt;Sauvegarde (Database)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lit et enregistre le profil et les plans&lt;br&gt;dans une transaction SQLite." vertex="1">
+          <mxGeometry height="112" width="402" x="702" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-17" edge="1" parent="1" source="conformite" style="edgeStyle=none;rounded=0;strokeColor=#000000;strokeWidth=1.4;endArrow=none;endSize=10;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endFill=0;" target="catalogue" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-14" edge="1" parent="1" source="planification" style="edgeStyle=none;rounded=0;strokeColor=default;strokeWidth=1.4;endArrow=none;endSize=10;dashed=1;exitX=0.18269230769230768;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endFill=0;" target="conformite" value="">
+          <mxGeometry relative="1" x="0.0041" as="geometry">
+            <Array as="points">
+              <mxPoint x="483" y="365" />
+              <mxPoint x="320" y="365" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app_web" parent="1" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#ffffff;fontSize=18;spacing=0;fontFamily=Arial;fontColor=#000000;" value="&lt;b style=&quot;font-size:21px&quot;&gt;Application Web (script.js)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Prépare le plan, affiche les alertes, simule les&lt;br&gt;demandes et permet d’exporter le plan en JSON." vertex="1">
+          <mxGeometry height="108" width="536" x="347" y="6" as="geometry" />
+        </mxCell>
+        <mxCell id="api_cours" parent="1" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#ffffff;fontSize=18;spacing=0;fontFamily=Arial;fontColor=#000000;" value="&lt;b style=&quot;font-size:21px&quot;&gt;API de cours (Planifium)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Fournit les programmes et les fiches&lt;br&gt;de cours." vertex="1">
+          <mxGeometry height="104" width="402" x="119" y="853" as="geometry" />
+        </mxCell>
+        <mxCell id="bdd" parent="1" style="rounded=0;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#ffffff;fontSize=18;spacing=0;fontFamily=Arial;fontColor=#000000;" value="&lt;b style=&quot;font-size:21px&quot;&gt;Base de données locale (SQLite)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Conserve les profils, cours réussis,&lt;br&gt;plans, horaires et demandes." vertex="1">
+          <mxGeometry height="104" width="402" x="722" y="853" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="app_web" style="edgeStyle=none;rounded=0;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endSize=10;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="planification" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="catalogue" style="edgeStyle=none;rounded=0;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endSize=10;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="api_cours" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="planification" style="edgeStyle=none;rounded=0;strokeColor=#000000;strokeWidth=1.4;endArrow=none;endSize=10;dashed=1;exitX=0.8125;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endFill=0;" target="gestion_etat" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="365" />
+              <mxPoint x="923" y="365" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="stockage" style="edgeStyle=none;rounded=0;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endSize=10;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" target="bdd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reval" edge="1" parent="1" source="gestion_etat" style="edgeStyle=none;rounded=0;strokeColor=#000000;strokeWidth=1.4;endArrow=block;endSize=10;dashed=1;exitX=0.0;exitY=0.4957983193277311;exitPerimeter=0;entryX=1.0;entryY=0.4957983193277311;entryPerimeter=0;" target="conformite" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="getcat" edge="1" parent="1" source="planification" style="edgeStyle=none;rounded=0;strokeColor=#000000;strokeWidth=1.4;endArrow=none;endSize=10;dashed=1;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5089285714285714;entryPerimeter=0;endFill=0;" target="catalogue" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="65" y="278" />
+              <mxPoint x="65" y="674" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="write" edge="1" parent="1" source="gestion_etat" style="edgeStyle=none;rounded=0;strokeColor=#000000;strokeWidth=1.4;endArrow=none;endSize=10;dashed=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endFill=0;" target="stockage" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-20" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=0;fontFamily=Arial;fontColor=#000000;" value="Vérifie le plan" vertex="1">
+          <mxGeometry height="23" width="112" x="341" y="353.5" as="geometry" />
+        </mxCell>
+        <mxCell id="ta5329-xpGOzsQY0wKr8-22" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=0;fontFamily=Arial;fontColor=#000000;" value="Consulte les cours" vertex="1">
+          <mxGeometry height="23" width="149" x="245.5" y="558.5" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_label" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=21;fontStyle=1;fontFamily=Arial;fontColor=#000000;" value="API applicative [conteneur FastAPI]" vertex="1">
+          <mxGeometry height="27" width="365" x="45.5" y="182.5" as="geometry" />
+        </mxCell>
+        <mxCell id="e1l" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=0;fontFamily=Arial;fontColor=#000000;" value="Envoie les choix de l’étudiant" vertex="1">
+          <mxGeometry height="23" width="227" x="501.5" y="133.5" as="geometry" />
+        </mxCell>
+        <mxCell id="e5l" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=0;fontFamily=Arial;fontColor=#000000;" value="Requêtes HTTPS" vertex="1">
+          <mxGeometry height="23" width="143" x="248.5" y="798.5" as="geometry" />
+        </mxCell>
+        <mxCell id="e8l" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=0;fontFamily=Arial;fontColor=#000000;" value="Lit ou modifie le profil" vertex="1">
+          <mxGeometry height="23" width="168" x="746" y="353.5" as="geometry" />
+        </mxCell>
+        <mxCell id="e9l" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=0;fontFamily=Arial;fontColor=#000000;" value="Requêtes SQL" vertex="1">
+          <mxGeometry height="23" width="121" x="862.5" y="798.5" as="geometry" />
+        </mxCell>
+        <mxCell id="R_K3TEkNyV-s3V9pF7qX-1" edge="1" parent="1" source="revtext" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="conformite" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="revtext" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=0;fontFamily=Arial;fontColor=#000000;" value="Revérifie le plan" vertex="1">
+          <mxGeometry height="23" width="131" x="554.5" y="454.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cataloglabel" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=0;fontFamily=Arial;fontColor=#000000;" value="Charge le catalogue" vertex="1">
+          <mxGeometry height="23" width="161" x="136.5" y="266.5" as="geometry" />
+        </mxCell>
+        <mxCell id="writetext" parent="1" style="text;html=0;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;spacing=0;fontSize=17;fontStyle=0;fontFamily=Arial;fontColor=#000000;" value="Lit ou enregistre les choix" vertex="1">
+          <mxGeometry height="23" width="201" x="822.5" y="558.5" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
