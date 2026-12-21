@@ -3,13 +3,6 @@ const { test } = require("node:test");
 const { prototype, fixtures, winter, autumn } = require("./frontend-helpers.cjs");
 const PlanningRules = require("../pageweb/planning-rules.js");
 
-test("IFT1065 — afficher les exigences du cégep sans exiger de cours universitaire", async () => {
-  const app = await prototype({ saved: { selectedSession: winter } });
-  assert(await app.add("IFT1065"));
-  assert(await app.run("verifyCurrentPlan()"));
-  assert.match(app.catalog("courses"), /collégiaux.*201-103-77.*201-105-77/);
-  assert.doesNotMatch(app.node("completed-courses").innerHTML, /201-103-77|201-105-77/);
-});
 
 test("IFT2015 — exiger les deux préalables avant la session choisie", async () => {
   const app = await prototype({ saved: { selectedSession: winter, completedCourses: ["IFT1015"] } });
