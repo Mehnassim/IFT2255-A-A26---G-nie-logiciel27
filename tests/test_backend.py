@@ -69,6 +69,59 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.status_code, 422)
         self.assertIn("Préalable", response.json()["reason"])
 
+    async def test_ift2015_requires_both_prior_courses(self):
+        self.catalog.courses = (await CatalogService(fetch=fixture_fetch).get_catalog("117510"))["courses"]
+        for completed, expected in [([], 422), (["IFT1065"], 422), (["IFT1025"], 422),
+                                    (["IFT1025", "IFT1065"], 200)]:
+            with self.subTest(completed=completed):
+                data = input_plan(["IFT2015"], completedCourses=completed)
+                response = await self.client.post("/api/plans/validate", json=data)
+                self.assertEqual(response.status_code, expected, response.json())
+
+        # La sauvegarde directe doit aussi refuser deux préalables simultanés.
+        await self.client.get("/api/state")
+        state = default_state()
+        state["completedCourses"] = ["IFT1015"]
+        state["sessionPlans"]["hiver-2027"] = ["IFT1025", "IFT1065", "IFT2015"]
+        response = await self.client.put("/api/state", json={"state": state, "revision": 0})
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("Préalable", response.json()["reason"])
+        self.assertIsNone((await self.client.get("/api/state")).json()["state"])
+
+    async def test_ift2125_corequisites(self):
+        self.catalog.courses = (await CatalogService(fetch=fixture_fetch).get_catalog("117510"))["courses"]
+        for completed, current, expected in [
+            ([], ["IFT1015", "IFT1215", "IFT1575", "IFT2125"], 422),
+            (["MAT1978"], ["IFT2125"], 422),
+            (["IFT2015"], ["IFT2125"], 422),
+            (["IFT2015", "MAT1720"], ["IFT2125"], 200),
+            (["IFT1025", "IFT1065"], ["IFT2125", "IFT2015", "MAT1978"], 200),
+            (["IFT2015"], ["MAT1720", "IFT2125"], 200),
+        ]:
+            with self.subTest(completed=completed, current=current):
+                data = input_plan(current, completedCourses=completed)
+                response = await self.client.post("/api/plans/validate", json=data)
+                self.assertEqual(response.status_code, expected, response.json())
+                if expected == 422:
+                    self.assertIn("Concomitant", response.json()["reason"])
+
+        data = input_plan(["IFT2125"], mode="check", completedCourses=["IFT1025", "IFT1065"])
+        data["sessionPlans"]["automne-2027"] = ["IFT2015", "MAT1978"]
+        self.assertEqual((await self.client.post("/api/plans/validate", json=data)).status_code, 422)
+        data["sessionPlans"]["hiver-2027"], data["sessionPlans"]["automne-2027"] = ["IFT2015", "MAT1978"], ["IFT2125"]
+        data["sessionId"] = "automne-2027"
+        self.assertEqual((await self.client.post("/api/plans/validate", json=data)).status_code, 200)
+
+    async def test_ift2125_direct_save_rejected(self):
+        self.catalog.courses = (await CatalogService(fetch=fixture_fetch).get_catalog("117510"))["courses"]
+        await self.client.get("/api/state")
+        state = default_state()
+        state["sessionPlans"]["hiver-2027"] = ["IFT2125"]
+        response = await self.client.put("/api/state", json={"state": state, "revision": 0})
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("IFT2125", response.json()["reason"])
+        self.assertIsNone((await self.client.get("/api/state")).json()["state"])
+
     async def test_validation_conflicts_and_forged_schedule(self):
         for plan, reason in [
             (input_plan(["IFT1015"], selectedSchedules={"IFT1015": "Ven 15:00-18:00"}), "Horaire non autorisé"),

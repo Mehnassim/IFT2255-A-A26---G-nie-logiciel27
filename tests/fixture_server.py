@@ -15,7 +15,13 @@ async def fixture_fetch(path, params=None):
                 **(FIXTURES["structureInformatique"] if program == "117510" else {})}
     courses = []
     for code in params["courses_sigle"].split(","):
+        if code not in FIXTURES["cours"]:
+            continue
         course = {"id": code, "name": FIXTURES["cours"][code], "credits": 3, "prerequisite_courses": []}
+        if code == "IFT1065":
+            course["prerequisite_courses"] = ["201-103-77", "201-105-77"]
+            course["requirements"] = {"prerequisites": {"type": "all",
+                "items": [{"type": "course", "id": c} for c in course["prerequisite_courses"]]}}
         if code == "IFT2255":
             course["available_terms"] = {"winter": False, "autumn": True}
         if code == "IFT1025":

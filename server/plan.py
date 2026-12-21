@@ -25,7 +25,7 @@ def valid_schedules(value):
         is_code(k) and isinstance(v, str) and len(v) <= 100 for k, v in value.items())
 
 
-def satisfies_prerequisites(course, eligible):
+def satisfies_rule(rule, eligible):
     def evaluate(rule):
         if not isinstance(rule, dict):
             return False
@@ -40,9 +40,18 @@ def satisfies_prerequisites(course, eligible):
             return all(evaluate(item) for item in items)
         return False
 
+    return evaluate(rule)
+
+
+def satisfies_prerequisites(course, eligible):
     return course.get("prereqsKnown") and (
-        evaluate(course["prerequisiteRule"]) if course.get("prerequisiteRule")
+        satisfies_rule(course["prerequisiteRule"], eligible) if course.get("prerequisiteRule")
         else all(code in eligible for code in course.get("prereqs", [])))
+
+
+def satisfies_corequisites(course, eligible, plan):
+    rule = course.get("corequisiteRule")
+    return not rule or satisfies_rule(rule, eligible + plan)
 
 
 def is_offered(course, session):
@@ -80,8 +89,9 @@ class PlanService:
     def eligible_courses(self, data, courses):
         eligible = list(data["completedCourses"])
         for session in SESSION_IDS[:SESSION_IDS.index(data["sessionId"])]:
-            eligible.extend([code for code in data["sessionPlans"][session] if code in courses
-                             and is_offered(courses[code], session) and satisfies_prerequisites(courses[code], eligible)])
+            earlier = [code for code in data["sessionPlans"][session] if code in courses
+                       and is_offered(courses[code], session) and satisfies_prerequisites(courses[code], eligible)]
+            eligible.extend([code for code in earlier if satisfies_corequisites(courses[code], eligible, earlier)])
         return eligible
 
     async def validate(self, data):
@@ -110,6 +120,9 @@ class PlanService:
             return reject("Préalables non disponibles.")
         if any(not satisfies_prerequisites(course, eligible) for course in courses):
             return reject("Préalable manquant.")
+        for course in courses:
+            if not satisfies_corequisites(course, eligible, plan):
+                return reject(f"Concomitant manquant pour {course['code']}.")
         if sum(course["credits"] for course in courses) > MAX_SESSION_CREDITS:
             return reject("Le plafond de 18 crédits est dépassé.")
         if mode == "add" and len(courses) * 3 > DIFFICULTY_LIMITS[data["difficulty"]]:

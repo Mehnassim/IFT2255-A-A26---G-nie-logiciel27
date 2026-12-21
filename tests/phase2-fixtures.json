@@ -1,6 +1,7 @@
 {
   "programmes": {
-    "117510": ["IFT3275", "IFT1015", "IFT1025", "IFT1005", "IFT1065", "IFT2015", "IFT2245", "IFT3913", "IFT2255"],
+    "117510": ["BIO1203", "COM2001", "ECN1050", "IFT3275", "IFT1015", "IFT1025", "IFT1005", "IFT1065", "IFT2015", "IFT2245", "IFT3913", "IFT2255",
+               "IFT1215", "IFT1575", "IFT2125", "MAT1978", "MAT1720"],
     "119010": ["MAT1400"]
   },
   "structureInformatique": {
@@ -11,19 +12,28 @@
     "segments": [
       { "id": "commun", "blocs": [
         { "type": "Obligatoire", "courses": ["IFT1015", "IFT1025", "IFT1065"] },
-        { "type": "Option", "courses": ["IFT3913"] }
+        { "type": "Option", "courses": ["IFT3913"] },
+        { "id": "01Y", "type": "Option", "courses": [{"id": "BIO1203"}, "COM2001", "ECN1050"] }
       ] },
       { "id": "orientation-a", "blocs": [{ "type": "Obligatoire", "courses": ["IFT3275"] }] },
       { "id": "orientation-b", "blocs": [] }
     ]
   },
   "cours": {
+    "BIO1203": "Introduction à la génétique",
+    "COM2001": "Communication et mondialisation",
+    "ECN1050": "Introduction à la macroéconomie",
     "IFT1015": "Programmation 1",
     "IFT1016": "Programmation 1 (variante d’essai)",
     "IFT1025": "Programmation 2",
     "IFT1005": "Design et développement Web",
     "IFT1065": "Structures discrètes en informatique",
     "IFT2015": "Structures de données",
+    "IFT1215": "Introduction aux systèmes informatiques",
+    "IFT1575": "Modèles de recherche opérationnelle",
+    "IFT2125": "Introduction à l'algorithmique",
+    "MAT1978": "Probabilités",
+    "MAT1720": "Cours de mathématiques (essai)",
     "IFT2245": "Systèmes d’exploitation",
     "IFT3275": "Génie logiciel avancé",
     "IFT3913": "Qualité du logiciel",
@@ -31,7 +41,7 @@
     "MAT1400": "Calcul 1"
   },
   "plafond": {
-    "plan": ["IFT1005", "IFT1015", "IFT1065", "IFT2015", "IFT2245"],
+    "plan": ["IFT1005", "IFT1015", "IFT1065", "IFT1575", "IFT2245"],
     "ajout18": "IFT3913",
     "refus21": "IFT3275"
   },

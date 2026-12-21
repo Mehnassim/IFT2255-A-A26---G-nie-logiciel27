@@ -1,7 +1,7 @@
 let courses = [];
 const catalogByCode = new Map();
 const { REFERENCE_SESSION, UNKNOWN_SCHEDULE, MAX_SESSION_CREDITS, difficultyLimits,
-  satisfiesPrerequisites, getScheduleSlot, schedulesOverlap } = PlanningRules;
+  satisfiesPrerequisites, satisfiesCorequisites, describeRule, getScheduleSlot, schedulesOverlap } = PlanningRules;
 let catalogLoad = 0;
 
 const API_BASE_URL = "/api";
@@ -262,7 +262,7 @@ function earlierCourses(sessionId = selectedSession) {
       const course = programCourses.get(code);
       return course && isOfferedInSession(course, id) && satisfiesPrerequisites(course, eligible);
     });
-    eligible.push(...earlier);
+    eligible.push(...earlier.filter((code) => satisfiesCorequisites(programCourses.get(code), eligible, earlier)));
   }
   return eligible;
 }
@@ -276,7 +276,7 @@ function plannedAnywhere(code) {
 }
 
 function renderCompletedCourses() {
-  const codes = new Set([...completedCourses, ...courses.flatMap((course) => [course.code, ...course.prereqs])]);
+  const codes = new Set([...completedCourses, ...courses.flatMap((course) => [course.code, ...course.prereqs, ...(course.coreqs || [])])]);
   completedCoursesList.innerHTML = getPlannedCourses([...codes]).map((course) =>
     `<label class="completed-course"><input type="checkbox" data-completed-code="${course.code}" ${completedCourses.includes(course.code) ? "checked" : ""}><span><strong>${course.code}</strong> ${escapeHtml(course.name)}</span></label>`
   ).join("");
@@ -457,12 +457,26 @@ function getCompatibleSchedule(course, plan, schedules = selectedSchedules) {
     !schedulesOverlap(schedule, schedules[planned.code] || planned.schedules[0]))) || null;
 }
 
+function prerequisiteProblem(course, eligible) {
+  if (!course.prereqsKnown) return "Préalables non disponibles";
+  if (satisfiesPrerequisites(course, eligible)) return "";
+  const missing = course.prereqs.filter((code) => !eligible.includes(code));
+  const detail = course.prerequisiteRule ? describeRule(course.prerequisiteRule) : missing.join(" et ");
+  return detail ? `Préalable manquant pour ${course.code} : ${detail}` : "Préalable manquant";
+}
+
+function corequisiteProblem(course, eligible, plan) {
+  if (satisfiesCorequisites(course, eligible, plan)) return "";
+  return `${course.code} — Concomitants requis avant ou pendant cette session : ${describeRule(course.corequisiteRule)}`;
+}
+
 function courseBlockReason(course, plan, schedules = selectedSchedules) {
   if (isPlanningClosed()) return "Choisissez une session future";
   if (plannedAnywhere(course.code)) return "Déjà pris ou réussi";
   if (!isOfferedInSession(course)) return "Cours absent de cette session";
-  if (!course.prereqsKnown) return "Préalables non disponibles";
-  if (!satisfiesPrerequisites(course, earlierCourses())) return "Préalable manquant";
+  const eligible = earlierCourses();
+  const problem = prerequisiteProblem(course, eligible) || corequisiteProblem(course, eligible, plan);
+  if (problem) return problem;
   const { credits, hours } = getPlanMetrics(plan);
   if (credits + course.credits > MAX_SESSION_CREDITS) return "Le plafond de 18 crédits serait dépassé";
   if (hours + 3 > difficultyLimits[difficulty]) return "Limite de charge de cette session atteinte";
@@ -471,11 +485,13 @@ function courseBlockReason(course, plan, schedules = selectedSchedules) {
 }
 
 function describePrerequisites(course) {
+  if (course.collegePrereqs?.length) {
+    return "Préalables collégiaux (non vérifiés) : " + course.collegePrereqs.join(" et ");
+  }
   if (!course.prereqsKnown) return "Préalables non disponibles";
-  const items = course.prerequisiteRule?.items;
-  const alternatives = course.prerequisiteRule?.type === "any" && items?.every((item) => item.type === "course");
+  if (course.prerequisiteRule) return "Préalables : " + describeRule(course.prerequisiteRule);
   return course.prereqs.length
-    ? "Préalables : " + course.prereqs.join(alternatives ? " ou " : ", ")
+    ? "Préalables : " + course.prereqs.join(" et ")
     : "Aucun préalable";
 }
 
@@ -549,7 +565,7 @@ async function commitValidatedPlan(next, schedules) {
 
 async function addCourse(course) {
   const plan = sessionPlans[selectedSession];
-  const existingProblem = getPlanProblem();
+  const existingProblem = getPlanProblem(selectedSession, course.code);
   const reason = existingProblem || courseBlockReason(course, plan);
   if (reason) {
     planStatus.textContent = reason;
@@ -571,12 +587,23 @@ async function fillPlan() {
   }
   const next = [...sessionPlans[selectedSession]];
   const schedules = { ...selectedSchedules };
-  for (const course of getAvailableCourses()) {
-    if (courseBlockReason(course, next, schedules)) continue;
-    const schedule = getCompatibleSchedule(course, next, schedules);
-    if (!schedule) continue;
+  const catalog = getAvailableCourses();
+  const earlier = earlierCourses();
+  // Le bloc 01Y complète le cheminement, sans restreindre les ajouts manuels.
+  const blockYLimit = 6;
+  let blockYCredits = catalog.filter((item) => item.otherDiscipline && plannedAnywhere(item.code))
+    .reduce((sum, item) => sum + item.credits, 0);
+  while (next.length < catalog.length) {
+    const scores = PlanningRules.coursePriorities(catalog, [...earlier, ...next]);
+    const course = catalog.filter((item) => scores.has(item.code) &&
+        (!item.otherDiscipline || blockYCredits + item.credits <= blockYLimit))
+      .sort((a, b) => Number(a.otherDiscipline) - Number(b.otherDiscipline) ||
+        scores.get(b.code) - scores.get(a.code) || Number(b.required) - Number(a.required))
+      .find((item) => !courseBlockReason(item, next, schedules));
+    if (!course) break;
+    if (course.otherDiscipline) blockYCredits += course.credits;
+    schedules[course.code] = getCompatibleSchedule(course, next, schedules);
     next.push(course.code);
-    schedules[course.code] = schedule;
   }
   if (next.length > sessionPlans[selectedSession].length) await commitValidatedPlan(next, schedules);
   render();
@@ -618,10 +645,11 @@ function renderCourses() {
       : course.prereqs.filter((code) => !completedCourses.includes(code) && earlierCourses().includes(code));
     return `<article class="course-card ${reason ? "locked" : ""}">
       <div class="course-info"><div class="course-code">${course.code}</div><div class="course-name">${escapeHtml(course.name)}</div>
-        <div>${course.credits} crédits${course.required ? " · Obligatoire (tronc commun)" : ""}</div>
-        <div class="prereq">${describePrerequisites(course)}</div>
+        <div>${course.credits} crédits${course.required ? " · Obligatoire (tronc commun)" : course.otherDiscipline ? " · Autres disciplines (bloc 01Y)" : ""}</div>
+        <div class="prereq">${escapeHtml(describePrerequisites(course))}</div>
         ${plannedPrereqs.length ? `<div class="prereq">Préalables planifiés : ${plannedPrereqs.join(", ")}</div>` : ""}
-        ${reason ? `<div class="lock-note">${reason}</div>` : ""}
+        ${course.corequisiteRule && !reason.includes("Concomitants requis") ? `<div class="prereq">Concomitants : ${escapeHtml(describeRule(course.corequisiteRule))}</div>` : ""}
+        ${reason ? `<div class="lock-note">${escapeHtml(reason)}</div>` : ""}
         <label class="schedule-picker">Horaire<select data-schedule-code="${course.code}">${options}</select></label>
       </div>
       <button class="add-button" data-code="${course.code}" ${reason ? "disabled" : ""} aria-label="Ajouter ${course.code}">${plan.includes(course.code) ? "✓" : "＋"}</button>
@@ -668,7 +696,7 @@ async function removeCourse(code) {
   return true;
 }
 
-function getPlanProblem(sessionId = selectedSession) {
+function getPlanProblem(sessionId = selectedSession, proposedCode = null) {
   const plan = sessionPlans[sessionId];
   if (!plan.length) return "";
   if (coursesLoading || apiStatus.dataset.state === "error") return "Validation en attente du catalogue.";
@@ -680,8 +708,13 @@ function getPlanProblem(sessionId = selectedSession) {
   const otherCodes = [...completedCourses, ...sessions.filter(({ id }) => id !== sessionId).flatMap(({ id }) => sessionPlans[id])];
   if (new Set(plan).size !== plan.length || plan.some((code) => otherCodes.includes(code))) return "Déjà pris ou réussi.";
   const eligibleCodes = earlierCourses(sessionId);
-  const missing = plan.filter((code) => !satisfiesPrerequisites(available.get(code), eligibleCodes));
-  if (missing.length) return `Préalables à vérifier : ${missing.join(", ")}.`;
+  // Un ajout peut rétablir un concomitant, mais pas un préalable de cette session.
+  const concurrent = proposedCode ? [...plan, proposedCode] : plan;
+  for (const code of plan) {
+    const course = available.get(code);
+    const problem = prerequisiteProblem(course, eligibleCodes) || corequisiteProblem(course, eligibleCodes, concurrent);
+    if (problem) return problem;
+  }
   if (getPlanMetrics(plan).credits > MAX_SESSION_CREDITS) return "Le plafond de 18 crédits est dépassé.";
   const conflicts = getPlannedCourses(plan).filter((course) => hasScheduleConflict(getSchedule(course), plan, course.code));
   if (conflicts.length) return `Conflit d’horaire : ${conflicts.map(({ code }) => code).join(", ")}.`;
@@ -698,7 +731,7 @@ function renderValidation() {
   const icon = problem ? "!" : populated ? "✓" : "i";
   const label = problem ? "Plan à vérifier" : populated ? "Session conforme" : "Vérification du plan";
   const detail = problem || (populated ? "Vérifié selon les données disponibles." : "Ajoutez un cours pour commencer.");
-  validation.innerHTML = `<span class="validation-icon">${icon}</span><div><strong>${label}</strong><p>${detail}</p></div>`;
+  validation.innerHTML = `<span class="validation-icon">${icon}</span><div><strong>${label}</strong><p>${escapeHtml(detail)}</p></div>`;
 }
 
 function render() {
