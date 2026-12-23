@@ -128,12 +128,12 @@ Une sauvegarde met à jour les tables concernées au sein d'une transaction SQLi
 
 ## Tests automatisés
 
-La commande `python -m tests.run_tests` lance les 48 tests. Pour exécuter une seule phase, utiliser la commande correspondante.
+La commande `python -m tests.run_tests` lance les 47 tests. Pour exécuter une seule phase, utiliser la commande correspondante.
 
 | Phase | Fichiers | Commande |
 | --- | --- | --- |
 | Phase 2 — 19 cas de B3 (T01 à T19) | `tests/phase2.test.cjs` | `python -m tests.run_tests --phase 2` |
-| Phase 3 — 29 tests supplémentaires | `tests/phase3.test.cjs` (15) et `tests/test_backend.py` (14) | `python -m tests.run_tests --phase 3` |
+| Phase 3 — 28 tests supplémentaires | `tests/phase3.test.cjs` (14) et `tests/test_backend.py` (14) | `python -m tests.run_tests --phase 3` |
 
 Les tests utilisent un serveur FastAPI de test, une base SQLite temporaire et un catalogue Planifium simulé. T10 et T13 vérifient la conservation en SQLite. T11 et T12 utilisent des dates injectées.
 
@@ -152,9 +152,9 @@ ChatGPT : aide à la création du frontend, au développement et à la migration
 Les sources modifiables avec Draw.io et leurs images sont dans [Diagrammes/Phase3](Diagrammes/Phase3). Les [diagrammes des phases précédentes](Diagrammes) sont conservés.
 
 | Diagramme | Source Draw.io | Image |
-| --- | --- | --- |
-| B1 – Composants du serveur | [Source](Diagrammes/Phase3/B1-Composants.drawio) | [PNG](Diagrammes/Phase3/B1-Composants.png) |
-| B2 – Classes et données du domaine | [Source](Diagrammes/Phase3/B2-Classes.drawio) | [PNG](Diagrammes/Phase3/B2-Classes.png) |
-| D3.1 – Chercher un cours et voir son détail | [Source](Diagrammes/Phase3/D3-1-Recherche.drawio) | [PNG](Diagrammes/Phase3/D3-1-Recherche.png) |
-| D3.2 – Ajouter un cours à une session | [Source](Diagrammes/Phase3/D3-2-Ajout.drawio) | [PNG](Diagrammes/Phase3/D3-2-Ajout.png) |
-| D3.3 – Retirer une activité du plan | [Source](Diagrammes/Phase3/D3-3-Retrait.drawio) | [PNG](Diagrammes/Phase3/D3-3-Retrait.png) |
+|---|---|---|
+| B1 – Composants du serveur | [Source](Diagrammes/Phase3/B1-phase3.drawio) | [PNG](Diagrammes/Phase3/B1-phase3.drawio.png) |
+| B2 – Classes et données du domaine | [Source](Diagrammes/Phase3/B2-phase3.drawio) | [PNG](Diagrammes/Phase3/B2-phase3.drawio.png) |
+| D3.1 – Chercher un cours et voir son détail | [Source](Diagrammes/Phase3/D31-phase3.drawio) | [PNG](Diagrammes/Phase3/D31.drawio.png) |
+| D3.2 – Ajouter un cours à une session | [Source](Diagrammes/Phase3/D32.drawio) | [PNG](Diagrammes/Phase3/D32.drawio.png) |
+| D3.3 – Retirer une activité du plan | [Source](Diagrammes/Phase3/D3.3%20.drawio) | [PNG](Diagrammes/Phase3/D3.3.drawio.png) |
